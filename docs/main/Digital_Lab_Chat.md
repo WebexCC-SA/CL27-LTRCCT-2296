@@ -45,7 +45,7 @@ Your mission is to:
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
         - **Autosave** toggle at the bottom right of the page should also be turned on. If it is off, turn it on.
 
-    ![profiles](../graphics/Digital_TRack/Chat_Flow_Canvas.gif)
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Canvas.gif)
 
 6.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
@@ -57,7 +57,7 @@ Your mission is to:
     >
     > - Name - **topic**, Variable type - **String**
 
-    ![profiles](../graphics/Digital_TRack/Chat_Flow_Variables.gif)
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Variables.gif)
 
 8. Add **Send Chat** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
@@ -66,6 +66,15 @@ Your mission is to:
     > - Message Type: **Form**
     >
     > - Form:
+
+    !!! Note
+        The JSON code below represents a simple web form with three fields:
+
+        - **Full Name** [text]
+        - **Email** [text]
+        - **Request topic** [drop-down list]
+        
+        In this lab, once the customer initiates the chat, this will trigger the flow and **Send Chat** node will show them the form and ask to fill in those three fields one-by-one.
     >
         ``` JSON
         { 
@@ -101,21 +110,12 @@ Your mission is to:
             ]
         }
         ```
-
-    !!! Note
-        The JSON code above represents a simple web form with three fields:
-
-        - **Full Name** [text]
-        - **Email** [text]
-        - **Request topic** [drop-down list]
-        
-        In this lab, once the customer initiates the chat, this will trigger the flow and **Send Chat** node will show them the form and ask to fill in those three fields one-by-one.
     >
     > - Append message to transcript: **Enabled**
     >
     > Connect **Start Chat** node output to this node.
 
-
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Send_Form.gif)
 
 9. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
@@ -147,6 +147,8 @@ Your mission is to:
     >
     > Connect **SendForm** node output to this node.
 
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Receive_Form.gif)
+
 10. Add **Set Customer Identity** node from the **Activities** pane and set the following node settings:
     
     >  **Customer identity settings** section:
@@ -160,6 +162,8 @@ Your mission is to:
     !!! Note
         Customer identity settings configured in this node will be presented to the agent once they accept chat request in agent desktop.
 
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Set_Identity.gif)
+
 11. Add one more **Send Chat** node to the flow and set the following node settings:
 
     > - Activity label: **SendSuccessResponse**
@@ -172,6 +176,8 @@ Your mission is to:
     >
     > Connect **Set Customer Identity** node output to this node.
 
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Send_Success.gif)
+
 12. Add one more **Send Chat** node to the flow and set the following node settings:
 
     > - Activity label: **SendErrorResponse**
@@ -183,6 +189,8 @@ Your mission is to:
     > - Append message to transcript: **Enabled**
     >
     > Connect all **Timeout** and **Undefined Error** outputs of **SendForm**, **ReceiveForm** and **Set Customer Identity** nodes to this node.
+
+    ![Chat Flow - Send Error Node](../graphics/Digital_Track/Chat_Flow_Send_Error.gif)
 
 13. Add **Queue Contact** node to the flow and configure it in the following way:
 
@@ -197,7 +205,11 @@ Your mission is to:
     !!! Note
         As mentioned in **Getting Started**, all queues have been preconfigured so you don't need to change any of them at this step.
 
+    ![profiles](../graphics/Digital_Track/Chat_Flow_Queue.gif)
+
 14. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
+
+    ![profiles](../graphics/Digital_Track/Chat_Flow_End_Flow.gif)
 
 15. Validate and publish the flow:
 
