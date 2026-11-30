@@ -25,26 +25,31 @@ Your mission is to:
 ## Build
 
 1. Log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your Admin profile. 
-   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. You will see another login screen with the Webex logo on it where you may need to enter the email address again and the password provided to you.
-
-    ![profiles](../graphics/Lab1/L1M1_Admin_Login.gif)
-
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
+   
     !!! Note
-        Remember to take up the offer from Chrome to save your password.
+        - You will see another login screen with the Webex logo on it where you may need to enter the email address again and the password provided to you.
+        - Remember to take up the offer from Chrome to save your password.
 
-2. Click on the **Contact Center** item under the **SERVICES** section on the left pane.
+    ![profiles](../graphics/Common/Common_CH_Login.gif)
 
-3. Navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
+2. Click on the **Contact Center** item under the **SERVICES** section on the left pane. Then navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
+
+    ![profiles](../graphics/Common/Common_CH_Create_Flow.gif)
 
 4. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-5. On the **Flow confiduration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+5. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
         - **Autosave** toggle at the bottom right of the page should also be turned on. If it is off, turn it on.
 
-6.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
+    ![profiles](../graphics/Digital_TRack/Chat_Flow_Canvas.gif)
+
+6.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
+
+7. Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
 
     > - Name - **name**, Variable type - **String**
     >
@@ -52,7 +57,7 @@ Your mission is to:
     >
     > - Name - **topic**, Variable type - **String**
 
-7. Scroll down and turn on **Enable decryption** toggle on the same **Global flow properties** tab.
+    ![profiles](../graphics/Digital_TRack/Chat_Flow_Variables.gif)
 
 8. Add **Send Chat** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
@@ -109,6 +114,8 @@ Your mission is to:
     > - Append message to transcript: **Enabled**
     >
     > Connect **Start Chat** node output to this node.
+
+
 
 9. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
