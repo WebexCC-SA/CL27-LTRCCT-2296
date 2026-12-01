@@ -24,7 +24,7 @@ Your mission is to:
 
 ## Build
 
-1. Log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your Admin profile. 
+1. Log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
    
     !!! Note
@@ -230,12 +230,14 @@ Your mission is to:
     ![Chat Channel - Map Flow to Entry Point](../graphics/Digital_Track/Chat_Channel_Map_Flow_To_Entry_Point.gif)
 
 ## Testing
-    
-1. If you have already logged in to **Webex CC agent desktop**, skip steps 1-4 below. Otherwise, launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
+
+**<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from step #1.</span>**
+
+1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
     ![Common - Login to Agent Desktop](../graphics/Lab1/RunAgentDesktop.gif)
 
-2. Select Team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
+2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
 3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
 
