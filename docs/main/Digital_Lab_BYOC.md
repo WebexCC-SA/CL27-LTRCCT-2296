@@ -43,7 +43,7 @@ Your mission is to:
 
     ``` JSON
     {
-        "name": "[Your Attendee ID]-Event-Sub",
+        "name": "<Your Attendee ID>-Event-Sub",
         "eventTypes": [
             "task:new",
             "task:failed",
@@ -57,9 +57,9 @@ Your mission is to:
     }
     ```
     
-    > **<details><summary>Example of an Event Subscription JSON body</summary>**
+    > **<details><summary>Example of **Event Subscription** request</summary>**
     >
-    > Here is the example of **event subscription** JSON body for attendee **133** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of an **Event Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
     >
       ``` JSON
       {
@@ -83,7 +83,8 @@ Your mission is to:
 
     Make sure your **event subscription** has been successfully registered, and you received **Response code - 201**.
     
-    > **<details><summary>Example of a JSON body for a successful API response for the Event Subscription</summary>**
+    > **<details><summary>Example of **Event Subscription** response</summary>**
+    > Here is the example of a successful **Event Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
     >
       ``` JSON
       {
@@ -136,9 +137,9 @@ Your mission is to:
     }
     ```
 
-    > **<details><summary>Example of an Event Subscription JSON body</summary>**
+    > **<details><summary>Example of **Message Subscription** request</summary>**
     >
-    > Here is the example of **message subscription** JSON body for attendee **133** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a **Message Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
     >
       ``` JSON
       {
@@ -160,7 +161,9 @@ Your mission is to:
 
     Make sure your **message subscription** has been successfully registered, and you received **Response code - 201**.
     
-    > **<details><summary>Example of a JSON body for a successful API response for the Message Subscription</summary>**
+    > **<details><summary>Example of **Message Subscription** response</summary>**
+    >
+    > Here is the example of a successful **Message Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
     >
       ``` JSON
       {
@@ -201,7 +204,7 @@ Your mission is to:
 
 7. Set the following parameters in the **Webhook** section of asset settings and save changes:
 
-    > - Messaging webhook URL: **[webhook URL from step 1]**
+    > - Messaging webhook URL: **webhook URL from step 1**
     >
     > - Messaging webhook secret: **secret-string-to-sign-event-payloads**<span class="copy-static" title="Click to copy!" data-copy-text="secret-string-to-sign-event-payloads"><span class="copy"></span></span>
 
@@ -380,9 +383,9 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **[The email from your Webex CC lab Admin account]** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
-        - **[The name of your BYOC Entry Point]** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
-        - **[Current time in EPOCH format with milliseconds]** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, 1795636326000
+        - **<The email from your Webex CC lab admin account>** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
+        - **<The name of your BYOC Entry Point>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
+        - **<Current time in EPOCH format with milliseconds>** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, **1795636326000**
 
     ``` JSON
     {
@@ -392,24 +395,50 @@ Your mission is to:
             "type": "customerAddress"
         },
         "destination": {
-            "address": "[The email from your Webex CC lab Admin account]",
+            "address": "<The email from your Webex CC lab admin account>",
             "name": "Webex CC Inc.",
             "type": "businessAddress"
         },
         "channelProperties": {
             "channelType": "customMessaging",
-            "channel": "[The name of your BYOC Entry Point]",
+            "channel": "<The name of your BYOC Entry Point>",
             "message": {
                 "direction": "inbound",
                 "type": "text",
                 "text": "Hello, I need help with my order.",
-                "timestampEpoch": "[Current time in EPOCH format in milliseconds]"
+                "timestampEpoch": "<Current time in EPOCH format in milliseconds>"
             }
         }
     }
     ```    
 
+    > **<details><summary>Example of Create Task API request</summary>**
+    >
+    > Here is the example of **Create Task API** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    >
+      ``` JSON
+      {
+          "placeholder": "placeholder"
+      }
+      ```
+    >
+    > </details>
+
     ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
+
+    Make sure your task has been successfully created, and you received **Response code - 201**.
+    
+    > **<details><summary>Example of Create Task API response</summary>**
+    >
+    > Here is the example of a successful **Create Task API** response JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    >
+      ``` JSON
+      {
+          "placeholder": "placeholder"
+      }
+      ```
+    >
+    > </details>
 
 7. After your flow receives initial message, it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. Both messages will be sent to webhook URL provided during subscription registration above. Therefore, switch to the Webhook website tab in your browser and make sure you see both messages there.
 
@@ -425,25 +454,51 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **[The name of your BYOC Entry Point]** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
-        - **[Current time in EPOCH format with milliseconds]** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, 1795636326000
+        - **<The name of your BYOC Entry Point>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
+        - **<Current time in EPOCH format with milliseconds>** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, **1795636326000**
 
     ``` JSON
     {
         "channelProperties": {
             "channelType": "customMessaging",
-            "channel": "[The name of your BYOC Entry Point]",
+            "channel": "<The name of your BYOC Entry Point>",
             "message": {
                 "direction": "inbound",
                 "type": "text",
                 "text": "123456",
-                "timestampEpoch": "[Current time in EPOCH format in milliseconds]"
+                "timestampEpoch": "<Current time in EPOCH format in milliseconds>"
             }
         }
     }
     ```
 
-    ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
+    > **<details><summary>Example of Append Task API request</summary>**
+    >
+    > Here is the example of **Append Task API** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    >
+      ``` JSON
+      {
+          "placeholder": "placeholder"
+      }
+      ```
+    >
+    > </details>
+
+  ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
+
+    Make sure your task has been successfully created, and you received **Response code - 201**.
+    
+    > **<details><summary>Example of Append Task API response</summary>**
+    >
+    > Here is the example of a successful **Append Task API** response JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    >
+      ``` JSON
+      {
+          "placeholder": "placeholder"
+      }
+      ```
+    >
+    > </details>
 
 9. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
 
