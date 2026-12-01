@@ -26,10 +26,12 @@ Your mission is to:
 1. Open your web browser or a new tab in an existing web browser window and navigate to **[UseWebhook site](https://usewebhook.com/){:target="_blank"}**. Then click on the **Copy URL** button next to the webhook URL at the top of the page to make a copy of the URL.
 **<span style="color: red;">Please keep this browser tab open to avoid changing your unique webhook URL.</span>**
 
-    ![profiles](../graphics/Lab1/L1M3_Webhook_Site.gif)
+    ![BYOC Channel - Get Webhook URL](../graphics/Digital_Track/Get_Webhook_URL.gif)
 
-2. Log in to [Webex Contact Center Developer Portal](https://developer.webex.com/webex-contact-center/docs/webex-contact-center){:target="_blank"} by using your Admin profile.
-   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you did not sign in to the Collaboration Control Hub or the other resource under the same admin account in the same web browser session yet, you will see another login screen with the Webex logo on it where you may need to enter the email address again and the password provided to you.
+2. Log in to [Webex Contact Center Developer Portal](https://developer.webex.com/webex-contact-center/docs/webex-contact-center){:target="_blank"} by using your admin account.
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you did not sign in to the Collaboration Control Hub or the other resource under the same admin account in the same web browser session yet, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
+
+    ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
 3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal**. Switch to **Request Body (JSON)** tab in the window on the right-hand side, then copy the JSON body below, paste it there, scroll down and press the **Run** button: 
 
@@ -77,7 +79,7 @@ Your mission is to:
     >
     > </details>
 
-    ![profiles](../graphics/Digital_Track/BYOP_Channel_.gif)
+    ![BYOC Channel - Register Events Webhook](../graphics/Digital_Track/BYOC_Channel_Register_Events_Webhook.gif)
 
     Make sure your **event subscription** has been successfully registered, and you received **Response code - 201**.
     
@@ -154,6 +156,8 @@ Your mission is to:
     >
     > </details>
 
+    ![BYOC Channel - Register Messages Webhook](../graphics/Digital_Track/BYOC_Channel_Register_Messages_Webhook.gif)
+
     Make sure your **message subscription** has been successfully registered, and you received **Response code - 201**.
     
     > **<details><summary>Example of a JSON body for a successful API response for the Message Subscription</summary>**
@@ -185,10 +189,10 @@ Your mission is to:
     >
     > </details>
 
-5. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your Admin profile. 
-   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
+5. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you did not sign in to the Collaboration Control Hub or the other resource under the same admin account in the same web browser session yet, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
 
-    ![profiles](../graphics/Lab1/L1M1_Admin_Login.gif)
+    ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_Login_Collaboration_Control_Hub.gif)
 
     !!! Note
         Remember to take up the offer from Chrome to save your password.
@@ -201,7 +205,11 @@ Your mission is to:
     >
     > - Messaging webhook secret: **secret-string-to-sign-event-payloads**<span class="copy-static" title="Click to copy!" data-copy-text="secret-string-to-sign-event-payloads"><span class="copy"></span></span>
 
+    ![BYOC Channel - Modify Custom Messaging Asset](../graphics/Digital_Track/BYOC_Channel_Modify_Custom_Messaging_Asset.gif)
+
 8. Navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
+
+    ![Create Chat Flow in Collaboration Control Hub](../graphics/Common/Common_CH_Create_Flow.gif)
 
 9. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
@@ -211,11 +219,15 @@ Your mission is to:
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
         - **Autosave** toggle at the bottom right of the page should also be turned on. If it is off, turn it on.
 
+    ![BYOC Channel - Flow Canvas](../graphics/Digital_Track/BYOC_Channel_Flow_Canvas.gif)
+
 11.  Click on any empty point on the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down to the **Configuration - Flow Variables** and create the following variables by pressing the **Create flow variable** button:
 
     > - Name - **order**, Variable type - **String**, Agent viewable - **On**, Desktop label - **Order number**
 
 12. Scroll down and turn on **Enable decryption** toggle on the same **Global flow properties** tab.
+
+    ![BYOC Channel - Flow - Create Variables](../graphics/Digital_Track/BYOC_Channel_Flow_Create_Variables.gif)
 
 13. Add **Send Custom Message** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
@@ -234,6 +246,8 @@ Your mission is to:
     > - Append message to transcript: **Enabled**
     >
     > Connect **Start Flow** node output to this node.
+
+    ![BYOC Channel - Flow - Send Hello](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Hello.gif)
 
 14. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
@@ -257,6 +271,8 @@ Your mission is to:
     >
     > Connect **SendHello** node output to this node.
 
+    ![BYOC Channel - Flow - Receive Order Number](../graphics/Digital_Track/BYOC_Channel_Flow_Receive_Order_Number.gif)
+
 15. Add one more **Send Custom Message** node to the flow and set the following node settings:
 
     > - Activity label: **SendSuccessResponse**
@@ -274,6 +290,8 @@ Your mission is to:
     > - Append message to transcript: **Enabled**
     > 
     > Connect **ReceiveOrder** node output to this node.
+
+    ![BYOC Channel - Flow - Send Success Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Success_Response.gif)
 
 16. Add one more **Send Custom Message** node to the flow and set the following node settings:
 
@@ -293,6 +311,8 @@ Your mission is to:
     >
     > Connect all **Timeout** and **Undefined Error** outputs of **SendHello** and **ReceiveOrder** nodes to this node.
 
+    ![BYOC Channel - Flow - Send Error Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Error_Response.gif)
+
 17. Add **Queue Contact** node to the flow and configure it in the following way:
 
     > - Channel type: **Custom messaging**
@@ -306,6 +326,8 @@ Your mission is to:
     !!! Note
         As mentioned in **Getting Started**, all queues have been preconfigured so you don't need to change any of them at this step.
 
+    ![BYOC Channel - Flow - Queue Contact](../graphics/Digital_Track/BYOC_Channel_Flow_Queue_Contact.gif)
+
 18. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
 
 19. Validate and publish the flow:
@@ -316,19 +338,34 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
 
-20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>** and click on it.
+    ![BYOC Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/BYOC_Channel_Flow_End_Validate_Publish.gif)
 
-21. In **Entry Point** settings section change the following, then click **Save** button:
+20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Version label: **Latest**
 
+    ![BYOC Channel - Map Flow to Entry Point](../graphics/Digital_Track/BYOC_Channel_Map_Flow_To_Entry_Point.gif)
+
 ## Testing
     
-1. Make sure you're logged in to the Webex CC agent desktop as an agent and set the status as **Available** for all channels.
+1. If you have already logged in to **Webex CC agent desktop**, skip steps 1-4 below. Otherwise, launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
-2. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your Admin profile. Then switch to **Request Body (JSON)** tab in the window on the right-hand side.
+    ![Common - Login to Agent Desktop](../graphics/Lab1/RunAgentDesktop.gif)
+
+2. Select Team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
+
+3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
+
+4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
+
+    !!! Note
+        - Remember that your **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** admin user has a Premium Agent license assigned, hence can play 2 roles in your lab - an admin and an agent.<br>
+        - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
+        - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
+
+5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account. Then switch to **Request Body (JSON)** tab in the window on the right-hand side.
 
     !!! Note
         As mentioned at the beginning of this mission, we will use **Create Task API** for two purposes:
@@ -336,9 +373,9 @@ Your mission is to:
         - Initiate a new request via custom channel on behalf of customer and trigger Webex CC flow starting a conversation.
         - Append message to the existing conversation on behalf of customer.
         
-        In other words, we will use **Create Task API** to simulate custom channel interface on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
+        In other words, we will use **Create Task API** to simulate sending message interface on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
 
-3. Firstly, let's initiate a new request on behalf of the end customer to trigger Webex CC flow we created above. Copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button. This will send a message **Hello, I need help with my order.** to Webex CC and call your flow. 
+6. Firstly, let's initiate a new request on behalf of the end customer to trigger Webex CC flow we created above. Copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button. This will send a message **Hello, I need help with my order.** to Webex CC and call your flow. 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
@@ -372,9 +409,13 @@ Your mission is to:
     }
     ```    
 
-4. After your flow receives initial message, it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. Both messages will be sent to webhook URL provided during subscription registration above. Therefore, switch to the Webhook website tab in your browser and make sure you see both messages there.
+    ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
 
-5. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
+7. After your flow receives initial message, it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. Both messages will be sent to webhook URL provided during subscription registration above. Therefore, switch to the Webhook website tab in your browser and make sure you see both messages there.
+
+    ![BYOC Channel - Check Create Task](../graphics/Digital_Track/BYOC_Channel_Check_Create_Task.gif)
+
+8. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
 
     !!! Note
         To simplify lab task and flow logic, we do not make any verification within the flow whether provided value really matches order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
@@ -402,11 +443,19 @@ Your mission is to:
     }
     ```
 
-6. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
+    ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
 
-7. Switch to the agent desktop browser tab and accept incoming request.
+9. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
 
-8. Send messages from the customer to the agent (via **Append Task Message API**) and vice versa (from the agent desktop) to make sure bidirectional message exchange works correctly. Make sure you see all those messages on the Webhook webpage. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+    ![BYOC Channel - Check Append Task](../graphics/Digital_Track/BYOC_Channel_Check_Append_Task.gif)
+
+10. Switch to the agent desktop browser tab and accept incoming request.
+
+    ![BYOC Channel - Accept Task](../graphics/Digital_Track/BYOC_Channel_Accept_Task.gif)
+
+11. Send messages from the customer to the agent (via **Append Task Message API**) and vice versa (from the agent desktop) to make sure bidirectional message exchange works correctly. Make sure you see all those messages on the Webhook webpage. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+
+    ![BYOC Channel - End Task](../graphics/Digital_Track/BYOC_Channel_End_Task.gif)
 
 ---
 <p style="text-align:center"><strong>Congratulations, you have successfully completed Bring Your Own Channel mission! 🎉🎉 </strong></p>
