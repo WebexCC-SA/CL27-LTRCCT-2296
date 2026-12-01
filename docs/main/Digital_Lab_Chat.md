@@ -37,9 +37,9 @@ Your mission is to:
 
     ![Create Chat Flow in Collaboration Control Hub](../graphics/Common/Common_CH_Create_Flow.gif)
 
-4. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
+3. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-5. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
@@ -47,9 +47,9 @@ Your mission is to:
 
     ![Chat Flow - Beginning](../graphics/Digital_Track/Chat_Flow_Canvas.gif)
 
-6.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
+5.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
-7. Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
+6. Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
 
     > - Name - **name**, Variable type - **String**
     >
@@ -59,7 +59,7 @@ Your mission is to:
 
     ![Chat Flow - Create Flow Variables](../graphics/Digital_Track/Chat_Flow_Variables.gif)
 
-8. Add **Send Chat** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
+7. Add **Send Chat** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
     > - Activity label: **SendForm**
     >
@@ -117,7 +117,7 @@ Your mission is to:
 
     ![Chat Flow - Send Form](../graphics/Digital_Track/Chat_Flow_Send_Form.gif)
 
-9. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
+8. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
     > - Activity label: **ReceiveFrom**
     >
@@ -149,7 +149,7 @@ Your mission is to:
 
     ![Chat Flow - Receive Form](../graphics/Digital_Track/Chat_Flow_Receive_Form.gif)
 
-10. Add **Set Customer Identity** node from the **Activities** pane and set the following node settings:
+9. Add **Set Customer Identity** node from the **Activities** pane and set the following node settings:
     
     >  **Customer identity settings** section:
     >
@@ -164,7 +164,7 @@ Your mission is to:
 
     ![Chat Flow - Send Customer Identity](../graphics/Digital_Track/Chat_Flow_Set_Identity.gif)
 
-11. Add one more **Send Chat** node to the flow and set the following node settings:
+10. Add one more **Send Chat** node to the flow and set the following node settings:
 
     > - Activity label: **SendSuccessResponse**
     >
@@ -178,7 +178,7 @@ Your mission is to:
 
     ![Chat Flow - Send Success Response](../graphics/Digital_Track/Chat_Flow_Send_Success_Response.gif)
 
-12. Add one more **Send Chat** node to the flow and set the following node settings:
+11. Add one more **Send Chat** node to the flow and set the following node settings:
 
     > - Activity label: **SendErrorResponse**
     >
@@ -192,7 +192,7 @@ Your mission is to:
 
     ![Chat Flow - Send Error Response](../graphics/Digital_Track/Chat_Flow_Send_Error_Response.gif)
 
-13. Add **Queue Contact** node to the flow and configure it in the following way:
+12. Add **Queue Contact** node to the flow and configure it in the following way:
 
     > - Channel type: **Chat**
     >
@@ -207,11 +207,11 @@ Your mission is to:
 
     ![Chat Flow - Queue Contact](../graphics/Digital_Track/Chat_Flow_Queue_Contact.gif)
 
-14. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
+13. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
 
     > Connect **all** outputs of **Queue Contact** node to this node.
 
-15. Validate and publish the flow:
+14. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -221,9 +221,7 @@ Your mission is to:
 
     ![Chat Flow - End Validate Publish](../graphics/Digital_Track/Chat_Flow_End_Validate_Publish.gif)
 
-16. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it.
-
-17. In **Entry Point** settings section change the following, then click **Save** button:
+15. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: replace current value by **Chat_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
@@ -270,11 +268,11 @@ Your mission is to:
         - There is no need to provide your real name or email in the form. Feel free to enter fictitious data.
         - Click on the **>** button next to the field after providing a value for it instead of pressing **Enter** on the keyboard.
 
-10. Once the web form is completed, your chat request will be queued and then routed to the agent. Switch to the browser tab with the agent desktop and accept incoming chat request.
+10. Once the web form is completed, your chat request will be queued and then routed to the agent. Switch to the browser tab with the agent desktop and accept incoming chat request. Then send messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly.
 
     ![Chat Flow - Initiate Chat](../graphics/Digital_Track/Chat_Flow_Initiate_Chat.gif)
 
-11. Send messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+11.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
 ---
 <p style="text-align:center"><strong>Congratulations, you have successfully completed Web Chat Channel mission! 🎉🎉 </strong></p>
