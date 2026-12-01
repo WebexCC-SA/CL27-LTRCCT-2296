@@ -233,30 +233,48 @@ Your mission is to:
 
 ## Testing
     
-1. Make sure you're logged in to the Webex CC agent desktop as an agent and set the status as **Available** for all channels.
+1. If you have already logged in to **Webex CC agent desktop**, skip steps 1-4 below. Otherwise, launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
-2. Navigate to the **Contact Center** on Collaboration Control Hub. Then click **Assets** under the **DIGITAL SETTINGS** on the left pane and find your web chat asset **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Asset">Your_Attendee_ID</span>_Chat_Asset<span class="copy" title="Click to copy!"></span></span>**.
+    ![Common - Login to Agent Desktop](../graphics/Lab1/RunAgentDesktop.gif)
 
-3. Click on the chat asset you found, go to **Installation** tab and press **Copy** button under the **Installation Script** field to copy the script to the clipboard.
+2. Select Team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
-4. Open a new tab in your web browser and navigate to a [**Website Template**](https://www.w3schools.com/html/tryit.asp?filename=tryhtml_intro){:target="_blank"}.
+3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
 
-5. Paste the installation script you copied above between the paragraph closing HTML tag **`</p>`** and body closing tag **`</body>`** in the left window. Then press **Run >** button at the top of it and wait for a few seconds. Chat widget bubble will appear in the bottom right corner of the right window.
+4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
 
     !!! Note
-        If chat bubble did not appear, check and make sure the script is pasted to the proper place of the window on the left-hand side and press **Run >** button again. If this does not help, please ask lab proctor for assistance.
+        - Remember that your **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** admin user has a Premium Agent license assigned, hence can play 2 roles in your lab - an admin and an agent.<br>
+        - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
+        - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
 
-6. Click on the chat bubble to open the widget and press **Start Chat** button there to initiate a chat.
+5. Navigate to the **Contact Center** on Collaboration Control Hub. Then click **Assets** under the **DIGITAL SETTINGS** on the left pane and find your web chat asset **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Asset">Your_Attendee_ID</span>_Chat_Asset<span class="copy" title="Click to copy!"></span></span>**.
 
-7. You should receive the web form asking you to provide **Full Name**, **Email**, and **Request Topic** (you need to select one of the pre-defined topics from the drop-down list) one-by-one.
+6. Click on the chat asset you found, go to **Installation** tab and press **Copy** button under the **Installation Script** field to copy the script to the clipboard.
+
+    ![Chat Flow - Copy Installation Script](../graphics/Digital_Track/Chat_Flow_Copy_Installation_Script.gif)
+
+7. Open a new tab in your web browser and navigate to a [**Website Template**](https://www.w3schools.com/html/tryit.asp?filename=tryhtml_intro){:target="_blank"}.
+
+8. Paste the installation script you copied above between the paragraph closing HTML tag **`</p>`** and body closing tag **`</body>`** in the left window. Then press **Run >** button at the top of it and wait for a few seconds. Chat widget bubble will appear in the bottom right corner of the right window.
+
+    !!! Note
+        - If chat bubble did not appear, check and make sure the script is pasted to the proper place of the window on the left-hand side and press **Run >** button again. If this does not help, please ask lab proctor for assistance.
+        - For clarity, we placed the agent desktop on the left-hand side and the website template on the right-hand side in the image below. You can open each of them in full-screen mode during the lab for your convenience.
+
+    ![Chat Flow - Install Script](../graphics/Digital_Track/Chat_Flow_Install_Script.gif)
+
+9. Click on the chat bubble to open the widget and press **Start Chat** button there to initiate a chat. You should receive the web form asking you to provide **Full Name**, **Email**, and **Request Topic** (you need to select one of the pre-defined topics from the drop-down list) one-by-one.
 
     !!! Note
         - There is no need to provide your real name or email in the form. Feel free to enter fictitious data.
         - Click on the **>** button next to the field after providing a value for it instead of pressing **Enter** on the keyboard.
 
-8. Once the web form is completed, your chat request will be queued and then routed to the agent. Switch to the browser tab with the agent desktop and accept incoming chat request.
+10. Once the web form is completed, your chat request will be queued and then routed to the agent. Switch to the browser tab with the agent desktop and accept incoming chat request.
 
-9. Send messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+    ![Chat Flow - Initiate Chat](../graphics/Digital_Track/Chat_Flow_Initiate_Chat.gif)
+
+11. Send messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
 ---
 <p style="text-align:center"><strong>Congratulations, you have successfully completed Web Chat Channel mission! 🎉🎉 </strong></p>
