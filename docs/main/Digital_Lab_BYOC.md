@@ -77,6 +77,8 @@ Your mission is to:
     >
     > </details>
 
+    ![profiles](../graphics/Digital_Track/BYOP_Channel_.gif)
+
     Make sure your **event subscription** has been successfully registered, and you received **Response code - 201**.
     
     > **<details><summary>Example of a JSON body for a successful API response for the Event Subscription</summary>**
