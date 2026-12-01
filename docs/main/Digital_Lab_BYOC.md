@@ -36,8 +36,8 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **[Your Attendee ID]** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
-        - **[webhook URL from step 1]** - paste your webhook URL
+        - **<Your Attendee ID>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
+        - **<Webhook URL from step 1>** - paste your webhook URL
 
     ``` JSON
     {
@@ -48,7 +48,7 @@ Your mission is to:
 		    "task:connected",
 		    "task:ended"
         ],
-        "destinationUrl": "[webhook URL from step 1]",
+        "destinationUrl": "<Webhook URL from step 1>",
         "secret": "secret-string-to-sign-event-payloads",
         "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "resourceVersion": "task:1.0.0"
@@ -115,17 +115,17 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **[Your Attendee ID]** - **<span id="display-attendee">No ID stored</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
-        - **[webhook URL from step 1]** - paste your webhook URL
+        - **<Your Attendee ID>** - **<span id="display-attendee">No ID stored</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
+        - **<Webhook URL from step 1>** - paste your webhook URL
 
     ``` JSON
     {
-        "name": "[Your Attendee ID]-Message-Sub",
+        "name": "<Your Attendee ID>-Message-Sub",
         "eventTypes": [
             "task-message:appended",
             "task-message:append-failed"
         ],
-        "destinationUrl": "[webhook URL from step 1]",
+        "destinationUrl": "<Webhook URL from step 1>",
         "secret": "secret-string-to-sign-event-payloads",
         "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "resourceVersion": "task:1.0.0"

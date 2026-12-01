@@ -45,7 +45,7 @@ Your mission is to:
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
         - **Autosave** toggle at the bottom right of the page should also be turned on. If it is off, turn it on.
 
-    ![Chat Flow - Beginning](../graphics/Digital_Track/Chat_Flow_Canvas.gif)
+    ![Chat Channel - Flow Canvas](../graphics/Digital_Track/Chat_Channel_Flow_Canvas.gif)
 
 5.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
@@ -57,7 +57,7 @@ Your mission is to:
     >
     > - Name - **topic**, Variable type - **String**
 
-    ![Chat Flow - Create Flow Variables](../graphics/Digital_Track/Chat_Flow_Variables.gif)
+    ![Chat Channel - Flow - Create Variables](../graphics/Digital_Track/Chat_Channel_Flow_Create_Variables.gif)
 
 7. Add **Send Chat** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
@@ -115,7 +115,7 @@ Your mission is to:
     >
     > Connect **Start Chat** node output to this node.
 
-    ![Chat Flow - Send Form](../graphics/Digital_Track/Chat_Flow_Send_Form.gif)
+    ![Chat Channel - Flow - Send Form](../graphics/Digital_Track/Chat_Channel_Flow_Send_Form.gif)
 
 8. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
@@ -147,7 +147,7 @@ Your mission is to:
     >
     > Connect **SendForm** node output to this node.
 
-    ![Chat Flow - Receive Form](../graphics/Digital_Track/Chat_Flow_Receive_Form.gif)
+    ![Chat Channel - Flow - Receive Form](../graphics/Digital_Track/Chat_Channel_Flow_Receive_Form.gif)
 
 9. Add **Set Customer Identity** node from the **Activities** pane and set the following node settings:
     
@@ -162,7 +162,7 @@ Your mission is to:
     !!! Note
         Customer identity settings configured in this node will be presented to the agent once they accept chat request in agent desktop.
 
-    ![Chat Flow - Send Customer Identity](../graphics/Digital_Track/Chat_Flow_Set_Identity.gif)
+    ![Chat Channel - Flow - Set Identity](../graphics/Digital_Track/Chat_Channel_Flow_Set_Identity.gif)
 
 10. Add one more **Send Chat** node to the flow and set the following node settings:
 
@@ -176,7 +176,7 @@ Your mission is to:
     >
     > Connect **Set Customer Identity** node output to this node.
 
-    ![Chat Flow - Send Success Response](../graphics/Digital_Track/Chat_Flow_Send_Success_Response.gif)
+    ![Chat Channel - Flow - Send Success Response](../graphics/Digital_Track/Chat_Channel_Flow_Send_Success_Response.gif)
 
 11. Add one more **Send Chat** node to the flow and set the following node settings:
 
@@ -190,7 +190,7 @@ Your mission is to:
     >
     > Connect all **Timeout** and **Undefined Error** outputs of **SendForm**, **ReceiveForm** and **Set Customer Identity** nodes to this node.
 
-    ![Chat Flow - Send Error Response](../graphics/Digital_Track/Chat_Flow_Send_Error_Response.gif)
+    ![Chat Channel - Flow - Send Error Response](../graphics/Digital_Track/Chat_Channel_Flow_Send_Error_Response.gif)
 
 12. Add **Queue Contact** node to the flow and configure it in the following way:
 
@@ -205,7 +205,7 @@ Your mission is to:
     !!! Note
         As mentioned in **Getting Started**, all queues have been preconfigured so you don't need to change any of them at this step.
 
-    ![Chat Flow - Queue Contact](../graphics/Digital_Track/Chat_Flow_Queue_Contact.gif)
+    ![Chat Channel - Flow - Queue Contact](../graphics/Digital_Track/Chat_Channel_Flow_Queue_Contact.gif)
 
 13. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
 
@@ -219,7 +219,7 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
 
-    ![Chat Flow - End Validate Publish](../graphics/Digital_Track/Chat_Flow_End_Validate_Publish.gif)
+    ![Chat Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/Chat_Channel_Flow_End_Validate_Publish.gif)
 
 15. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
@@ -227,7 +227,7 @@ Your mission is to:
     >
     > - Version label: **Latest**
 
-    ![Chat Flow - Map to Entry Point](../graphics/Digital_Track/Chat_Flow_Map_To_Entry_Point.gif)
+    ![Chat Channel - Map Flow to Entry Point](../graphics/Digital_Track/Chat_Channel_Map_Flow_To_Entry_Point.gif)
 
 ## Testing
     
@@ -250,7 +250,7 @@ Your mission is to:
 
 6. Click on the chat asset you found, go to **Installation** tab and press **Copy** button under the **Installation Script** field to copy the script to the clipboard.
 
-    ![Chat Flow - Copy Installation Script](../graphics/Digital_Track/Chat_Flow_Copy_Installation_Script.gif)
+    ![Chat Channel - Copy Installation Script](../graphics/Digital_Track/Chat_Channel_Copy_Installation_Script.gif)
 
 7. Open a new tab in your web browser and navigate to a [**Website Template**](https://www.w3schools.com/html/tryit.asp?filename=tryhtml_intro){:target="_blank"}.
 
@@ -260,7 +260,7 @@ Your mission is to:
         - If chat bubble did not appear, check and make sure the script is pasted to the proper place of the window on the left-hand side and press **Run >** button again. If this does not help, please ask lab proctor for assistance.
         - For clarity, we placed the agent desktop on the left-hand side and the website template on the right-hand side in the image below. You can open each of them in full-screen mode during the lab for your convenience.
 
-    ![Chat Flow - Install Script](../graphics/Digital_Track/Chat_Flow_Install_Script.gif)
+    ![Chat Channel - Install Script](../graphics/Digital_Track/Chat_Channel_Install_Script.gif)
 
 9. Click on the chat bubble to open the widget and press **Start Chat** button there to initiate a chat. You should receive the web form asking you to provide **Full Name**, **Email**, and **Request Topic** (you need to select one of the pre-defined topics from the drop-down list) one-by-one.
 
@@ -270,7 +270,7 @@ Your mission is to:
 
 10. Once the web form is completed, your chat request will be queued and then routed to the agent. Switch to the browser tab with the agent desktop and accept incoming chat request. Then send messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly.
 
-    ![Chat Flow - Initiate Chat](../graphics/Digital_Track/Chat_Flow_Initiate_Chat.gif)
+    ![Chat Channel - Initiate Chat](../graphics/Digital_Track/Chat_Channel_Initiate_Chat.gif)
 
 11.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
