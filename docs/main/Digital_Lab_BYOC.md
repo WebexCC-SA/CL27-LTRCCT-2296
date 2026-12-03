@@ -38,8 +38,8 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **\<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full "secret" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
-        - **\<Webhook URL from step 1\>** - paste your webhook URL
+        - **<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
     {
@@ -120,8 +120,8 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **\<Your Attendee ID\>** - **<span id="display-attendee">No ID stored</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full "secret" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
-        - **\<Webhook URL from step 1\>** - paste your webhook URL
+        - **<Your Attendee ID\>** - **<span id="display-attendee">No ID stored</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Message-Sub">Your_Attendee_ID</span>-Message-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
     {
