@@ -117,7 +117,7 @@ Your mission is to:
     > </details>
 -->
 
-4. Let's now subscribe the same webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. We will use the same [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} API call again. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
+3. Let's subscribe your webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
@@ -194,7 +194,7 @@ Your mission is to:
     >
     > </details>
 
-5. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
+4. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you are not signed in to the **Collaboration Control Hub**, **Webex Developer Portal** or **Webex CC Agent Desktop** under the same admin account in the same web browser session, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
 
     ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_CH_Login.gif)
@@ -202,21 +202,21 @@ Your mission is to:
     !!! Note
         Remember to take up the offer from Chrome to save your password.
 
-6. Click on the **Contact Center** item under the **SERVICES** section on the left pane. Then go to **Assets** under **DIGITAL SETTINGS** section on the left. Click on **Custom messaging** tab at the top, search for your asset **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Asset">Your_Attendee_ID</span>_BYOC_Asset<span class="copy" title="Click to copy!"></span></span>** and click on it to go to the asset settings.
+5. Click on the **Contact Center** item under the **SERVICES** section on the left pane. Then go to **Assets** under **DIGITAL SETTINGS** section on the left. Click on **Custom messaging** tab at the top, search for your asset **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Asset">Your_Attendee_ID</span>_BYOC_Asset<span class="copy" title="Click to copy!"></span></span>** and click on it to go to the asset settings.
 
-7. Set the following parameters in the **Webhook** section of asset settings and save changes:
+6. Set the following parameters in the **Webhook** section of asset settings and save changes:
 
     > - Messaging webhook URL: **<Webhook URL from step 1\>**
     
     ![BYOC Channel - Modify Custom Messaging Asset](../graphics/Digital_Track/BYOC_Channel_Modify_Custom_Messaging_Asset.gif)
 
-8. Navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
+7. Navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
 
     ![Create Chat Flow in Collaboration Control Hub](../graphics/Common/Common_CH_Create_Flow.gif)
 
-9. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
+8. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-10. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**BYOC_Flow_<span class="attendee-id-placeholder" data-prefix="BYOC_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_BYOC_Channel** as a channel type and click on **Create Flow**. The new flow, with only the **Start Flow** node on the flow canvas will be created.
+9. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**BYOC_Flow_<span class="attendee-id-placeholder" data-prefix="BYOC_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_BYOC_Channel** as a channel type and click on **Create Flow**. The new flow, with only the **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
@@ -224,15 +224,15 @@ Your mission is to:
 
     ![BYOC Channel - Flow Canvas](../graphics/Digital_Track/BYOC_Channel_Flow_Canvas.gif)
 
-11. Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
+10. Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
-12.  Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
+11.  Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
 
     > - Name - **order**, Variable type - **String**, Default value - **N/A**, Agent viewable - **On**, Desktop label - **Order number**
 
     ![BYOC Channel - Flow - Create Variables](../graphics/Digital_Track/BYOC_Channel_Flow_Create_Variables.gif)
 
-13. Add **Send Custom Message** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
+12. Add **Send Custom Message** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
     > - Activity label: **SendHello**
     >
@@ -252,7 +252,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Send Hello](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Hello.gif)
 
-14. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
+13. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
 
     > - Activity label: **ReceiveOrder**
     >
@@ -276,7 +276,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Receive Order Number](../graphics/Digital_Track/BYOC_Channel_Flow_Receive_Order_Number.gif)
 
-15. Add one more **Send Custom Message** node to the flow and set the following node settings:
+14. Add one more **Send Custom Message** node to the flow and set the following node settings:
 
     > - Activity label: **SendSuccessResponse**
     >
@@ -296,7 +296,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Send Success Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Success_Response.gif)
 
-16. Add one more **Send Custom Message** node to the flow and set the following node settings:
+15. Add one more **Send Custom Message** node to the flow and set the following node settings:
 
     > - Activity label: **SendErrorResponse**
     >
@@ -316,7 +316,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Send Error Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Error_Response.gif)
 
-17. Add **Queue Contact** node to the flow and configure it in the following way:
+16. Add **Queue Contact** node to the flow and configure it in the following way:
 
     > - Channel type: **Custom messaging**
     >
@@ -331,9 +331,9 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Queue Contact](../graphics/Digital_Track/BYOC_Channel_Flow_Queue_Contact.gif)
 
-18. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
+17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
-19. Validate and publish the flow:
+18. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -343,7 +343,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/BYOC_Channel_Flow_End_Validate_Publish.gif)
 
-20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+19. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
