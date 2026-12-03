@@ -26,20 +26,20 @@ Your mission is to:
 1. Open your web browser or a new tab in an existing web browser window and navigate to **[UseWebhook site](https://usewebhook.com/){:target="_blank"}**. Then click on the **Copy URL** button next to the webhook URL at the top of the page to make a copy of the URL.
 **<span style="color: red;">Please keep this browser tab open to avoid changing your unique webhook URL.</span>**
 
-    ![BYOC Channel - Get Webhook URL](../graphics/Digital_Track/Get_Webhook_URL.gif)
+    ![BYOC Channel - Get Webhook URL](../graphics/Digital_Track/BYOC_Channel_Get_Webhook_URL.gif)
 
 2. Log in to [Webex Contact Center Developer Portal](https://developer.webex.com/webex-contact-center/docs/webex-contact-center){:target="_blank"} by using your admin account.
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you did not sign in to the Collaboration Control Hub or the other resource under the same admin account in the same web browser session yet, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
 
     ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
-3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal**. Switch to **Request Body (JSON)** tab in the window on the right-hand side, then copy the JSON body below, paste it there, scroll down and press the **Run** button: 
+3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<Your Attendee ID>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
-        - **<Webhook URL from step 1>** - paste your webhook URL
+        - **\<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full "secret" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **\<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
     {
@@ -51,7 +51,7 @@ Your mission is to:
 		    "task:ended"
         ],
         "destinationUrl": "<Webhook URL from step 1>",
-        "secret": "secret-string-to-sign-event-payloads",
+        "secret": "<Your Attendee ID>-secret-string-to-sign-event-payloads",
         "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "resourceVersion": "task:1.0.0"
     }
@@ -59,19 +59,19 @@ Your mission is to:
     
     > **<details><summary>Example of **Event Subscription** request</summary>**
     >
-    > Here is the example of an **Event Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of an **Event Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
     >
       ``` JSON
       {
-          "name": "133-Event-Sub",
+          "name": "113-Event-Sub",
           "eventTypes": [
               "task:new",
               "task:failed",
               "task:connected",
               "task:ended"
           ],
-          "destinationUrl": "https://usewebhook.com/ac52e535e67c204214ab31283faecbc9",
-          "secret": "secret-string-to-sign-event-payloads",
+          "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
+          "secret": "113-secret-string-to-sign-event-payloads",
           "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
           "resourceVersion": "task:1.0.0"
       }
@@ -84,7 +84,7 @@ Your mission is to:
     Make sure your **event subscription** has been successfully registered, and you received **Response code - 201**.
     
     > **<details><summary>Example of **Event Subscription** response</summary>**
-    > Here is the example of a successful **Event Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a successful **Event Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
     >
       ``` JSON
       {
@@ -94,20 +94,20 @@ Your mission is to:
               "subscriptionCount": 9
           },
           "data": {
-              "id": "d4a5713d-6b3f-45cc-b507-52ea15509da0",
-              "name": "133-Event-Sub",
+              "id": "1fdb5a65-954f-4b95-9334-fd29eda1307e",
+              "name": "113-Event-Sub",
               "eventTypes": [
                   "task:failed",
                   "task:connected",
                   "task:ended",
                   "task:new"
               ],
-              "destinationUrl": "https://usewebhook.com/ac52e535e67c204214ab31283faecbc9",
-              "createdTime": 1795633055860,
-              "createdBy": "wxcclabs+admin_ID133@gmail.com",
+              "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
+              "createdTime": 1796309945206,
+              "createdBy": "wxcclabs+admin_ID113@gmail.com",
               "status": "active",
-              "lastUpdatedTime": 1795633055860,
-              "lastUpdatedBy": "wxcclabs+admin_ID133@gmail.com",
+              "lastUpdatedTime": 1796309945206,
+              "lastUpdatedBy": "wxcclabs+admin_ID113@gmail.com",
               "resourceVersion": "task:1.0.0"
           }
       }
@@ -115,13 +115,13 @@ Your mission is to:
     >
     > </details>
 
-4. Let's now subscribe the same webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} page again. Switch to **Request Body (JSON)** tab in the window on the right-hand side, then copy the JSON body below, paste it there, scroll down and press the **Run** button: 
+4. Let's now subscribe the same webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. We will use the same [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} API call again. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<Your Attendee ID>** - **<span id="display-attendee">No ID stored</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>**
-        - **<Webhook URL from step 1>** - paste your webhook URL
+        - **\<Your Attendee ID\>** - **<span id="display-attendee">No ID stored</span>**, hence the full "name" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full "secret" value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **\<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
     {
@@ -131,7 +131,7 @@ Your mission is to:
             "task-message:append-failed"
         ],
         "destinationUrl": "<Webhook URL from step 1>",
-        "secret": "secret-string-to-sign-event-payloads",
+        "secret": "<Your Attendee ID>-secret-string-to-sign-event-payloads",
         "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "resourceVersion": "task:1.0.0"
     }
@@ -139,17 +139,17 @@ Your mission is to:
 
     > **<details><summary>Example of **Message Subscription** request</summary>**
     >
-    > Here is the example of a **Message Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a **Message Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
     >
       ``` JSON
       {
-          "name": "133-Message-Sub",
+          "name": "113-Message-Sub",
           "eventTypes": [
               "task-message:appended",
               "task-message:append-failed"
           ],
-          "destinationUrl": "https://usewebhook.com/ac52e535e67c204214ab31283faecbc9",
-          "secret": "secret-string-to-sign-event-payloads",
+          "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
+          "secret": "113-secret-string-to-sign-event-payloads",
           "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
           "resourceVersion": "task-message:1.0.0"
       }
@@ -163,7 +163,7 @@ Your mission is to:
     
     > **<details><summary>Example of **Message Subscription** response</summary>**
     >
-    > Here is the example of a successful **Message Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a successful **Message Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
     >
       ``` JSON
       {
@@ -173,18 +173,18 @@ Your mission is to:
               "subscriptionCount": 10
           },
           "data": {
-              "id": "a839417e-7766-47e3-929a-7ea994cd4781",
-              "name": "133-Message-Sub",
+              "id": "653bef2a-ec3b-4951-ab2a-819b59882604",
+              "name": "113-Message-Sub",
               "eventTypes": [
                   "task-message:appended",
                   "task-message:append-failed"
               ],
-              "destinationUrl": "https://usewebhook.com/ac52e535e67c204214ab31283faecbc9",
-              "createdTime": 1795633733786,
-              "createdBy": "wxcclabs+admin_ID133@gmail.com",
+              "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
+              "createdTime": 1796311178952,
+              "createdBy": "wxcclabs+admin_ID113@gmail.com",
               "status": "active",
-              "lastUpdatedTime": 1795633733786,
-              "lastUpdatedBy": "wxcclabs+admin_ID133@gmail.com",
+              "lastUpdatedTime": 1796311178952,
+              "lastUpdatedBy": "wxcclabs+admin_ID113@gmail.com",
               "resourceVersion": "task-message:1.0.0"
           }
       }
