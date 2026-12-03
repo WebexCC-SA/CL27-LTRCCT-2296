@@ -207,9 +207,7 @@ Your mission is to:
 
     ![Chat Channel - Flow - Queue Contact](../graphics/Digital_Track/Chat_Channel_Flow_Queue_Contact.gif)
 
-13. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
-
-    > Connect **all** outputs of **Queue Contact** node to this node.
+13. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
 14. Validate and publish the flow:
 
@@ -221,7 +219,7 @@ Your mission is to:
 
     ![Chat Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/Chat_Channel_Flow_End_Validate_Publish.gif)
 
-15. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+15. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: replace current value by **Chat_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >

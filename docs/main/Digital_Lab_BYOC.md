@@ -120,7 +120,7 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<Your Attendee ID\>** - **<span id="display-attendee">No ID stored</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Message-Sub">Your_Attendee_ID</span>-Message-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Message-Sub">Your_Attendee_ID</span>-Message-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
         - **<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
@@ -193,9 +193,9 @@ Your mission is to:
     > </details>
 
 5. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
-   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you did not sign in to the Collaboration Control Hub or the other resource under the same admin account in the same web browser session yet, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you are not signed in to the **Collaboration Control Hub**, **Webex Developer Portal** or **Webex CC Agent Desktop** under the same admin account in the same web browser session, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
 
-    ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_Login_Collaboration_Control_Hub.gif)
+    ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_CH_Login.gif)
 
     !!! Note
         Remember to take up the offer from Chrome to save your password.
@@ -204,10 +204,8 @@ Your mission is to:
 
 7. Set the following parameters in the **Webhook** section of asset settings and save changes:
 
-    > - Messaging webhook URL: **webhook URL from step 1**
-    >
-    > - Messaging webhook secret: **secret-string-to-sign-event-payloads**<span class="copy-static" title="Click to copy!" data-copy-text="secret-string-to-sign-event-payloads"><span class="copy"></span></span>
-
+    > - Messaging webhook URL: **<Webhook URL from step 1\>**
+    
     ![BYOC Channel - Modify Custom Messaging Asset](../graphics/Digital_Track/BYOC_Channel_Modify_Custom_Messaging_Asset.gif)
 
 8. Navigate to **Flows** under **Customer Experience** section on the left, click on **Manage Flows** dropdown list on the top right and select **Create Flows**.
@@ -224,11 +222,11 @@ Your mission is to:
 
     ![BYOC Channel - Flow Canvas](../graphics/Digital_Track/BYOC_Channel_Flow_Canvas.gif)
 
-11.  Click on any empty point on the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down to the **Configuration - Flow Variables** and create the following variables by pressing the **Create flow variable** button:
+11. Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
-    > - Name - **order**, Variable type - **String**, Agent viewable - **On**, Desktop label - **Order number**
+12.  Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
 
-12. Scroll down and turn on **Enable decryption** toggle on the same **Global flow properties** tab.
+    > - Name - **order**, Variable type - **String**, Default value - **N/A**, Agent viewable - **On**, Desktop label - **Order number**
 
     ![BYOC Channel - Flow - Create Variables](../graphics/Digital_Track/BYOC_Channel_Flow_Create_Variables.gif)
 
@@ -244,7 +242,7 @@ Your mission is to:
     >
     > - Message type: **Text**
     >
-    > - Message text: **Hello, Please provide your order number.**
+    > - Message text: **Hello, welcome to order tracking service. Please provide your order number.**<span class="copy-static" data-copy-text="Hello, welcome to order tracking service. Please provide your order number."><span class="copy" title="Click to copy!"></span></span>
     >
     > - Append message to transcript: **Enabled**
     >
@@ -331,7 +329,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Queue Contact](../graphics/Digital_Track/BYOC_Channel_Flow_Queue_Contact.gif)
 
-18. Add **End Flow** node and connect the output of **Queue Contact** node to this node.
+18. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
 19. Validate and publish the flow:
 
@@ -343,7 +341,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/BYOC_Channel_Flow_End_Validate_Publish.gif)
 
-20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
@@ -449,7 +447,7 @@ Your mission is to:
 8. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
 
     !!! Note
-        To simplify lab task and flow logic, we do not make any verification within the flow whether provided value really matches order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
+        To simplify lab task and flow logic, we do not make any verification within the flow whether provided values really match customer name, email order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
 
     To do this, navigate to [Append Task Message API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/append-task-message){:target="_blank"} of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button:
 
