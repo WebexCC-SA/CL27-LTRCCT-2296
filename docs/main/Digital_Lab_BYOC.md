@@ -33,8 +33,8 @@ Your mission is to:
 
     ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
-<!--
-3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
+    <!--
+    3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
@@ -115,7 +115,7 @@ Your mission is to:
       ```
     >
     > </details>
--->
+    -->
 
 3. Let's subscribe your webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
@@ -357,7 +357,7 @@ Your mission is to:
 
 1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
-    ![Common - Login to Agent Desktop](../graphics/Lab1/RunAgentDesktop.gif)
+    ![Common - Login to Agent Desktop](../graphics/Common/Common_Login_Agent_Desktop.gif)
 
 2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
@@ -385,9 +385,9 @@ Your mission is to:
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<The email from your Webex CC lab admin account>** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
-        - **<The name of your BYOC Entry Point>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
-        - **<Current time in EPOCH format with milliseconds>** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, **1795636326000**
+        - **<The email from your Webex CC lab admin account\>** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
+        - **<The name of your BYOC Entry Point\>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>**
+        - **<Current time in EPOCH format with milliseconds\>** - use [Epoch Converter](https://www.epochconverter.com/){:target="_blank"} to get the timestamp in the proper format. For example, **1796330969000** for December 3, 2026 at 8:49:29 PM UTC.
 
     ``` JSON
     {
@@ -416,11 +416,30 @@ Your mission is to:
 
     > **<details><summary>Example of Create Task API request</summary>**
     >
-    > Here is the example of **Create Task API** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of **Create Task API** request JSON body for attendee ID **113** and BYOC entry point **113_BYOC_Entry_Point**:
     >
       ``` JSON
       {
-          "placeholder": "placeholder"
+          "origin": {
+              "address": "email@example.com",
+              "name": "Customer Inc.",
+              "type": "customerAddress"
+          },
+          "destination": {
+              "address": "wxcclabs+admin_ID113@gmail.com",
+              "name": "Webex CC Inc.",
+              "type": "businessAddress"
+          },
+          "channelProperties": {
+              "channelType": "customMessaging",
+              "channel": "113_BYOC_Entry_Point",
+              "message": {
+                  "direction": "inbound",
+                  "type": "text",
+                  "text": "Hello, I need help with my order.",
+                  "timestampEpoch": "1796330969000"
+              }
+          }
       }
       ```
     >
