@@ -33,7 +33,7 @@ Your mission is to:
 
     ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
-!!!eventSubscriptionComment
+<!--
 3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
@@ -115,7 +115,7 @@ Your mission is to:
       ```
     >
     > </details>
-!!!
+-->
 
 4. Let's now subscribe the same webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. We will use the same [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} API call again. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
