@@ -58,7 +58,7 @@ Flow Templates are designed to empower developers, speed up the development life
     ![profiles](../graphics/Lab1/L1M1_Admin_Login.gif)
 
     !!! Note
-        Remember to take up the offer from Chrome to save your password
+        🚨 **<span style="color: red;">**Remember to take up the offer from Chrome to save your password.**</span>
 
 2. This is the **Administration interface** for Webex Contact Center and is also known as the Control Hub. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it.
 3. Navigate to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
