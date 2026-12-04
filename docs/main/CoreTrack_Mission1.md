@@ -120,7 +120,7 @@ Flow Templates are designed to empower developers, speed up the development life
 
     ![Profiles](../graphics/Lab1/RunAgentDesktop.gif)
 
-2. Select Team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
+2. If **Set you interaction preferences** popup window appears, select Team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
 3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
 4. Make your agent **Available** and you're ready to make a call.
@@ -161,7 +161,7 @@ All supported TTS Languages and Voice Names can be found in the table here: [Tex
 
 1. Open your flow **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Make sure **Edit** toggle is **ON**.
 
-2. Navigate to the **Global Flow Properties** panel on the right-hand side.
+2. On this step you need to add **2 Global Variables** to your flow. Navigate to the **Global Flow Properties** panel on the right-hand side.
     
     > - Scroll down and Locate the **Predefined Variables** section.
     >
