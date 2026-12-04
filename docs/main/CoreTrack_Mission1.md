@@ -88,6 +88,8 @@ Flow Templates are designed to empower developers, speed up the development life
 
 10. <span style="color: orange;">[Optional]</span> Select **Play Message** node (the one which goes after **Queue** and **Play Music** nodes) and on the **Node settings** modify **Text-to-Speech Message** to any message you like. This message will be played while the caller is waiting in the queue.
 
+    ![profiles](../graphics/Lab1/3-TTS+Queue.gif)
+
 11. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -98,11 +100,11 @@ Flow Templates are designed to empower developers, speed up the development life
 
     ![profiles](../graphics/Lab1/3-Publish_BasicFlow.gif)
 
-12. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Channels**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+12. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
 13. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
-14. In **Entry Point** settings section change the following, then click **Save** button:
+14. In **Entry point settings** settings section change the following, then click **Save** button:
 
-    > - Routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Voice routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Music on hold: **defaultmusic_on_hold.wav**
     >
