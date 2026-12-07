@@ -459,7 +459,7 @@ Your mission is to:
     Make sure your task has been successfully created, and you received **Response code - 201**.
 
     **<span style="color: red;">Please copy data.id value from API response as you will need it to send more messages to the agent.</span>**
-    **<span style="color: red;">For example, the data.id value from API response below is .</span>**
+    **<span style="color: red;">For example, the data.id value from API response below is.</span>**
     
     > **<details><summary>Example of Create Task API response</summary>**
     >
