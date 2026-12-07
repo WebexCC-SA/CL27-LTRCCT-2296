@@ -51,7 +51,11 @@ layout: post
   <tr>
     <td style="background-color: #d9edf7; font-weight: bold; color: black;">Bussiness Hours</td>
     <td><span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Bussiness_Hours">Your_Attendee_ID</span>_Bussiness_Hours<span class="copy"></span></span></td>
-  </tr>     
+  </tr>  
+  <tr>
+    <td style="background-color: #d9edf7; font-weight: bold; color: black;">API Access Token</td>
+    <td><span class="attendee-id-container">Y2RlYzJlYzctNzljOC00NDU5LThiYzctZTUzYzQyMWVlZGFlNmM4YzJkMjMtYWFm_P0A1_e56f00d4-98d8-4b62-a165-d05a41243d98<span class="copy"></span></span></td>
+  </tr>    
   <tr>
     <td style="background-color: #d9edf7; font-weight: bold; color: black;">Control Hub</td>    
     <td><a href="https://admin.webex.com/" target="_blank">https://admin.webex.com/</a></td>

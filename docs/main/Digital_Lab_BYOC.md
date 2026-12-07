@@ -33,7 +33,7 @@ Your mission is to:
 
     ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
-    <!--
+  <!--
     3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
@@ -115,7 +115,7 @@ Your mission is to:
       ```
     >
     > </details>
-    -->
+  -->
 
 3. Let's subscribe your webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
@@ -357,11 +357,14 @@ Your mission is to:
 
 1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
+    !!! Note
+        Provide you admin email **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** when signing in to the agent desktop if needed.
+
     ![Common - Login to Agent Desktop](../graphics/Common/Common_Login_Agent_Desktop.gif)
 
 2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
-3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
+3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.
 
 4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
 
@@ -370,7 +373,12 @@ Your mission is to:
         - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
         - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
 
-5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account. Then switch to **Request Body (JSON)** tab in the window on the right-hand side.
+5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account and do the following steps:
+
+    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
+    - Return to **Create Task API** browser tab, then go to the **Configuration** window on the right-hand side and scroll down to **Query Params - Headers** section.
+    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
+    - Scroll up and switch from **Request Body (Form)** to **Request Body (JSON)** tab.
 
     !!! Note
         As mentioned at the beginning of this mission, we will use **Create Task API** for two purposes:
@@ -380,13 +388,14 @@ Your mission is to:
         
         In other words, we will use **Create Task API** to simulate sending message interface on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
 
-6. Firstly, let's initiate a new request on behalf of the end customer to trigger Webex CC flow we created above. Copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button. This will send a message **Hello, I need help with my order.** to Webex CC and call your flow. 
+6. Firstly, let's initiate a new request on behalf of the end customer to trigger Webex CC flow we created above.
+    
+    - Copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button. This will send a message **Hello, I need help with my order.** to Webex CC and call your flow. 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
         - **<The email from your Webex CC lab admin account\>** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
-        - **<The name of your BYOC Entry Point\>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>**
         - **<Current time in EPOCH format with milliseconds\>** - use [Epoch Converter](https://www.epochconverter.com/){:target="_blank"} to get the timestamp in the proper format. For example, **1796330969000** for December 3, 2026 at 8:49:29 PM UTC.
 
     ``` JSON
@@ -403,7 +412,7 @@ Your mission is to:
         },
         "channelProperties": {
             "channelType": "customMessaging",
-            "channel": "<The name of your BYOC Entry Point>",
+            "channel": "Common_BYOC_Channel",
             "message": {
                 "direction": "inbound",
                 "type": "text",
@@ -416,7 +425,7 @@ Your mission is to:
 
     > **<details><summary>Example of Create Task API request</summary>**
     >
-    > Here is the example of **Create Task API** request JSON body for attendee ID **113** and BYOC entry point **113_BYOC_Entry_Point**:
+    > Here is the example of **Create Task API** request JSON body for attendee ID **113**:
     >
       ``` JSON
       {
@@ -432,12 +441,12 @@ Your mission is to:
           },
           "channelProperties": {
               "channelType": "customMessaging",
-              "channel": "113_BYOC_Entry_Point",
+              "channel": "Common_BYOC_Channel",
               "message": {
                   "direction": "inbound",
                   "type": "text",
                   "text": "Hello, I need help with my order.",
-                  "timestampEpoch": "1796330969000"
+                  "timestampEpoch": "1796646138000"
               }
           }
       }
@@ -448,6 +457,9 @@ Your mission is to:
     ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
 
     Make sure your task has been successfully created, and you received **Response code - 201**.
+
+    **<span style="color: red;">Please copy data.id value from API response as you will need it to send more messages to the agent.</span>**
+    **<span style="color: red;">For example, the data.id value from API response below is .</span>**
     
     > **<details><summary>Example of Create Task API response</summary>**
     >
@@ -455,7 +467,12 @@ Your mission is to:
     >
       ``` JSON
       {
-          "placeholder": "placeholder"
+          "meta": {
+              "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
+          },
+          "data": {
+              "id": "4155f228-3d06-4989-ac2d-c533446bf80d"
+          }
       }
       ```
     >
