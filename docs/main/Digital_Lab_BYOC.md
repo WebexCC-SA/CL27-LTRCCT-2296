@@ -24,7 +24,8 @@ Your mission is to:
 ### Build
 
 1. Open your web browser or a new tab in an existing web browser window and navigate to **[UseWebhook site](https://usewebhook.com/){:target="_blank"}**. Then click on the **Copy URL** button next to the webhook URL at the top of the page to make a copy of the URL.
-**<span style="color: red;">Please keep this browser tab open to avoid changing your unique webhook URL.</span>**
+
+    **<span style="color: red;">Please keep this browser tab open to avoid changing your unique webhook URL.</span>**
 
     ![BYOC Channel - Get Webhook URL](../graphics/Digital_Track/BYOC_Channel_Get_Webhook_URL.gif)
 
@@ -272,7 +273,7 @@ Your mission is to:
 
 ## Testing
     
-**<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from step #1.</span>**
+<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from <strong>step #1</strong>.</span>
 
 1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
@@ -377,9 +378,8 @@ Your mission is to:
     ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
 
     - Make sure your task has been successfully created, and you received **Response code - 201**.
-
-    <span style="color: red;">Please copy <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from the API response and save it in a notepad, as you will need it to send additional messages to the agent later. If you miss this value, you will not be able to append this chat session with more messages.</span>
-    <span style="color: green;">For example, the <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from API response below is **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**.</span>
+    - <span style="color: red;">Please copy <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from the API response and save it in a notepad, as you will need it to send additional messages to the agent later. If you miss this value, you will not be able to append this chat session with more messages.</span>
+    - <span style="color: green;">For example, the <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from API response below is **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**.</span>
     
     > **<details><summary>Example of Create Task API response</summary>**
     >
@@ -434,7 +434,7 @@ Your mission is to:
 
     > **<details><summary>Example of Append Task API request</summary>**
     >
-    > Here is the example of **Append Task API** request JSON body for attendee ID **113** and timestamp **1796673926000**:
+    > Here is the example of **Append Task API** request JSON body with the timestamp **1796673926000**:
     >
       ``` JSON
       {
@@ -458,17 +458,22 @@ Your mission is to:
     - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
     - Scroll down and press the **Run** button.
 
-  ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
+    ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
 
-    Make sure your task has been successfully created, and you received **Response code - 201**.
+    - Make sure your task has been successfully created, and you received **Response code - 201**.
     
     > **<details><summary>Example of Append Task API response</summary>**
     >
-    > Here is the example of a successful **Append Task API** response JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a successful **Append Task API** response JSON body:
     >
       ``` JSON
       {
-          "placeholder": "placeholder"
+          "meta": {
+              "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
+          },
+          "data": {
+              "id": "b5827b26-0f35-4713-b3a0-679696aadd7c"
+          }
       }
       ```
     >
