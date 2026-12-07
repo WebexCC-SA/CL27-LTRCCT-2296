@@ -350,9 +350,9 @@ Your mission is to:
               "type": "customerAddress"
           },
           "destination": {
-              "address": "wxcclabs+admin_ID113@gmail.com",
-              "name": "Webex CC Inc.",
-              "type": "businessAddress"
+               "address": "wxcclabs+admin_ID113@gmail.com",
+               "name": "Webex CC Inc.",
+               "type": "businessAddress"
           },
           "channelProperties": {
               "channelType": "customMessaging",
@@ -361,7 +361,7 @@ Your mission is to:
                   "direction": "inbound",
                   "type": "text",
                   "text": "Hello, I need help with my order.",
-                  "timestampEpoch": "1796646138000"
+                  "timestampEpoch": "1796673588000"
               }
           }
       }
@@ -370,20 +370,20 @@ Your mission is to:
     > </details>
 
     - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
-    - Return to **Create Task API** browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
+    - Return to **Create Task** API browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
     - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
     - Scroll down and press the **Run** button.
 
     ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
 
-    Make sure your task has been successfully created, and you received **Response code - 201**.
+    - Make sure your task has been successfully created, and you received **Response code - 201**.
 
-    <span style="color: red;">Please copy **data.id** value from API response as you will need it to send more messages to the agent.</span>
-    <span style="color: red;">For example, **the data.id** value from API response below is **4155f228-3d06-4989-ac2d-c533446bf80d**.</span>
+    <span style="color: red;">Please copy <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from the API response and save it in a notepad, as you will need it to send additional messages to the agent later. If you miss this value, you will not be able to append this chat session with more messages.</span>
+    <span style="color: green;">For example, the <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from API response below is **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**.</span>
     
     > **<details><summary>Example of Create Task API response</summary>**
     >
-    > Here is the example of a successful **Create Task API** response JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of a successful **Create Task API** response JSON body with **Task ID** - **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**:
     >
       ``` JSON
       {
@@ -391,35 +391,37 @@ Your mission is to:
               "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
           },
           "data": {
-              "id": "4155f228-3d06-4989-ac2d-c533446bf80d"
+              "id": "ff8d23a1-2743-4b8d-b590-2798b2a39cd3"
           }
       }
       ```
     >
     > </details>
 
-7. After your flow receives initial message, it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. Both messages will be sent to webhook URL provided during subscription registration above. Therefore, switch to the Webhook website tab in your browser and make sure you see both messages there.
+7. After your flow receives initial message, it will send message notification to your webhook URL. Then it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. This messages will be sent to your webhook URL as well. Therefore, switch to the webhook website tab in your browser and make sure you see both messages there.
 
     ![BYOC Channel - Check Create Task](../graphics/Digital_Track/BYOC_Channel_Check_Create_Task.gif)
 
 8. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
 
     !!! Note
-        To simplify lab task and flow logic, we do not make any verification within the flow whether provided values really match customer name, email order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
+        In order to simplify lab task and flow logic, we do not make any verification within the flow whether provided values really match customer email and order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
 
-    To do this, navigate to [Append Task Message API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/append-task-message){:target="_blank"} of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button:
+    To do this, navigate to [Append Task Message API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/append-task-message){:target="_blank"} of **Webex Contact Center Developer Portal**.
+    
+    - Paste **data.id** (also known as **Task ID**) value you copied after triggering the flow into the **taskId** field in the **Configuration** window on the right-hand side.
+    - Switch to **Request Body (JSON)** tab in the same window on the right. Then copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button:
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<The name of your BYOC Entry Point>** - **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Channel">Your_Attendee_ID</span>_BYOC_Channel<span class="copy" title="Click to copy!"></span></span>**
         - **<Current time in EPOCH format with milliseconds>** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, **1795636326000**
 
     ``` JSON
     {
         "channelProperties": {
             "channelType": "customMessaging",
-            "channel": "<The name of your BYOC Entry Point>",
+            "channel": "Common_BYOC_Channel",
             "message": {
                 "direction": "inbound",
                 "type": "text",
@@ -432,15 +434,29 @@ Your mission is to:
 
     > **<details><summary>Example of Append Task API request</summary>**
     >
-    > Here is the example of **Append Task API** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/ac52e535e67c204214ab31283faecbc9**:
+    > Here is the example of **Append Task API** request JSON body for attendee ID **113** and timestamp **1796673926000**:
     >
       ``` JSON
       {
-          "placeholder": "placeholder"
+          "channelProperties": {
+              "channelType": "customMessaging",
+              "channel": "Common_BYOC_Channel",
+              "message": {
+                  "direction": "inbound",
+                  "type": "text",
+                  "text": "123456",
+                  "timestampEpoch": "1796673926000"
+              }
+          }
       }
       ```
     >
     > </details>
+
+    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
+    - Return to **Append Task Message** API browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
+    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
+    - Scroll down and press the **Run** button.
 
   ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
 
@@ -458,13 +474,11 @@ Your mission is to:
     >
     > </details>
 
-9. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
+9. Switch to the agent desktop browser tab and accept incoming request.
+
+10. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
 
     ![BYOC Channel - Check Append Task](../graphics/Digital_Track/BYOC_Channel_Check_Append_Task.gif)
-
-10. Switch to the agent desktop browser tab and accept incoming request.
-
-    ![BYOC Channel - Accept Task](../graphics/Digital_Track/BYOC_Channel_Accept_Task.gif)
 
 11. Send messages from the customer to the agent (via **Append Task Message API**) and vice versa (from the agent desktop) to make sure bidirectional message exchange works correctly. Make sure you see all those messages on the Webhook webpage. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
