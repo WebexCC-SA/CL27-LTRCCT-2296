@@ -33,96 +33,12 @@ Your mission is to:
 
     ![BYOC Channel - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
 
-  <!--
-    3. Let's subscribe your webhook URL to receive Webex Contact Center **events** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Then copy the JSON body listed below, modify necessary JSON parameters as stated below, paste it to the **Request Body (JSON)** window, scroll down and press the **Run** button: 
-
-    !!! Note
-        Please replace the following parameters in JSON body below before executing API request:
-
-        - **<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Event-Sub">Your_Attendee_ID</span>-Event-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
-        - **<Webhook URL from step 1\>** - paste your webhook URL
-
-    ``` JSON
-    {
-        "name": "<Your Attendee ID>-Event-Sub",
-        "eventTypes": [
-            "task:new",
-            "task:failed",
-		    "task:connected",
-		    "task:ended"
-        ],
-        "destinationUrl": "<Webhook URL from step 1>",
-        "secret": "<Your Attendee ID>-secret-string-to-sign-event-payloads",
-        "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
-        "resourceVersion": "task:1.0.0"
-    }
-    ```
-    
-    > **<details><summary>Example of **Event Subscription** request</summary>**
-    >
-    > Here is the example of an **Event Subscription** request JSON body for attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
-    >
-      ``` JSON
-      {
-          "name": "113-Event-Sub",
-          "eventTypes": [
-              "task:new",
-              "task:failed",
-              "task:connected",
-              "task:ended"
-          ],
-          "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
-          "secret": "113-secret-string-to-sign-event-payloads",
-          "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
-          "resourceVersion": "task:1.0.0"
-      }
-      ```
-    >
-    > </details>
-
-    ![BYOC Channel - Register Events Webhook](../graphics/Digital_Track/BYOC_Channel_Register_Events_Webhook.gif)
-
-    Make sure your **event subscription** has been successfully registered, and you received **Response code - 201**.
-    
-    > **<details><summary>Example of **Event Subscription** response</summary>**
-    > Here is the example of a successful **Event Subscription** response for the attendee ID **113** and webhook URL **https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83**:
-    >
-      ``` JSON
-      {
-          "meta": {
-              "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
-              "subscriptionLimit": 20,
-              "subscriptionCount": 9
-          },
-          "data": {
-              "id": "1fdb5a65-954f-4b95-9334-fd29eda1307e",
-              "name": "113-Event-Sub",
-              "eventTypes": [
-                  "task:failed",
-                  "task:connected",
-                  "task:ended",
-                  "task:new"
-              ],
-              "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
-              "createdTime": 1796309945206,
-              "createdBy": "wxcclabs+admin_ID113@gmail.com",
-              "status": "active",
-              "lastUpdatedTime": 1796309945206,
-              "lastUpdatedBy": "wxcclabs+admin_ID113@gmail.com",
-              "resourceVersion": "task:1.0.0"
-          }
-      }
-      ```
-    >
-    > </details>
-  -->
-
 3. Let's subscribe your webhook URL to receive Webex Contact Center **messages** via the Subscriptions API. Go to the [Register Subscription](https://developer.webex.com/webex-contact-center/docs/api/v1/subscriptions/register-subscription){:target="_blank"} section of **Webex Contact Center Developer Portal** and switch to **Request Body (JSON)** tab in the window on the right-hand side. Copy the JSON body listed below, modify necessary JSON parameters as stated below, then paste it to the same **Request Body (JSON)** window, scroll down and press the **Run** button: 
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
 
-        - **<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Message-Sub">Your_Attendee_ID</span>-Message-Sub<span class="copy" title="Click to copy!"></span></span>** and full **secret** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-secret-string-to-sign-event-payloads">Your_Attendee_ID</span>-secret-string-to-sign-event-payloads<span class="copy" title="Click to copy!"></span></span>**
+        - **<Your Attendee ID\>** - **<span class="attendee-id-placeholder">Your_Attendee_ID</span>**, hence the full **name** value should be **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="-Message-Sub">Your_Attendee_ID</span>-Message-Sub<span class="copy" title="Click to copy!"></span></span>**
         - **<Webhook URL from step 1\>** - paste your webhook URL
 
     ``` JSON
@@ -133,7 +49,7 @@ Your mission is to:
             "task-message:append-failed"
         ],
         "destinationUrl": "<Webhook URL from step 1>",
-        "secret": "<Your Attendee ID>-secret-string-to-sign-event-payloads",
+        "secret": "secret-string-to-sign-event-payloads",
         "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "resourceVersion": "task:1.0.0"
     }
@@ -151,7 +67,7 @@ Your mission is to:
               "task-message:append-failed"
           ],
           "destinationUrl": "https://usewebhook.com/02a44ea01e08dea4789fd6a8541bff83",
-          "secret": "113-secret-string-to-sign-event-payloads",
+          "secret": "secret-string-to-sign-event-payloads",
           "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
           "resourceVersion": "task-message:1.0.0"
       }
@@ -193,6 +109,9 @@ Your mission is to:
       ```
     >
     > </details>
+    
+    !!! Note
+        In production environment you also need to subscribe your webhook URL to receive Webex Contact Center **events** as described in the [Custom Messaging guide](https://developer.webex.com/webex-contact-center/docs/bring-your-own-custom-messaging-channel). However, we skip this step to simplify lab setup and reduce the amount of messages sent to your webhook URL.
 
 4. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you are not signed in to the **Collaboration Control Hub**, **Webex Developer Portal** or **Webex CC Agent Desktop** under the same admin account in the same web browser session, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
@@ -373,12 +292,7 @@ Your mission is to:
         - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
         - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
 
-5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account and do the following steps:
-
-    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
-    - Return to **Create Task API** browser tab, then go to the **Configuration** window on the right-hand side and scroll down to **Query Params - Headers** section.
-    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
-    - Scroll up and switch from **Request Body (Form)** to **Request Body (JSON)** tab.
+5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account.
 
     !!! Note
         As mentioned at the beginning of this mission, we will use **Create Task API** for two purposes:
@@ -388,9 +302,10 @@ Your mission is to:
         
         In other words, we will use **Create Task API** to simulate sending message interface on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
 
-6. Firstly, let's initiate a new request on behalf of the end customer to trigger Webex CC flow we created above.
+6. Firstly, let's initiate a new request on behalf of the end customer to send a message **Hello, I need help with my order.** to Webex CC and trigger the flow we created above.
     
-    - Copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button. This will send a message **Hello, I need help with my order.** to Webex CC and call your flow. 
+    - Go to the **Configuration** window on the right-hand side and switch from **Request Body (Form)** to **Request Body (JSON)** tab.
+    - Copy the JSON body below, modify necessary parameters and paste it to **Request Body (JSON)** tab.
 
     !!! Note
         Please replace the following parameters in JSON body below before executing API request:
@@ -454,12 +369,17 @@ Your mission is to:
     >
     > </details>
 
+    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
+    - Return to **Create Task API** browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
+    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
+    - Scroll down and press the **Run** button.
+
     ![BYOC Channel - Create Task](../graphics/Digital_Track/BYOC_Channel_Create_Task.gif)
 
     Make sure your task has been successfully created, and you received **Response code - 201**.
 
-    **<span style="color: red;">Please copy data.id value from API response as you will need it to send more messages to the agent.</span>**
-    **<span style="color: red;">For example, the data.id value from API response below is.</span>**
+    <span style="color: red;">Please copy **data.id** value from API response as you will need it to send more messages to the agent.</span>
+    <span style="color: red;">For example, **the data.id** value from API response below is **4155f228-3d06-4989-ac2d-c533446bf80d**.</span>
     
     > **<details><summary>Example of Create Task API response</summary>**
     >
