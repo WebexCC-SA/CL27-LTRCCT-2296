@@ -9,7 +9,7 @@ This mission requires configuration created in the following missions:
 
 1. **[Core Track: Mission 1 - Basic Call Routing (Flow Template, TTS, Language)](../CoreTrack_Mission1/)**<br>
 
-If this mission was not completed, some steps in current mission will not function correctly.
+If this mission was not completed, some steps in the current mission will not function correctly.
 
 ## Story
 
@@ -49,7 +49,7 @@ Your mission is to:
 1. Switch to the Flow Designer tab with your **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**, make sure **Edit** toggle is **ON**.
 
     !!! Note
-        If you closed browser tab with Flow Designer before, switch to [Webex Control Hub](https://admin.webex.com){:target="_blank"}. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on it to open it in the flow designer.
+        If you closed browser tab with Flow Designer before, switch to <a href="https://admin.webex.com" target="_blank" rel="noopener">Webex Control Hub</a>. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on it to open it in the flow designer.
 
 2. Click on **Queue** node and select **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_SBR_Queue">Your_Attendee_ID</span>_SBR_Queue<span class="copy" title="Click to copy!"></span></span>** Then scroll down to the **Skill Requirements** section and configure the following fields in the **Skill Requirement** block:
 
