@@ -21,7 +21,7 @@ If the customer wants to use a custom channel, which is not supported by Webex C
 !!! Note
     As you can see, we will simulate BYOC user interface by using Webex Developer Portal to call Webex CC API, and external Webhook URL to receive all message exchange between the customer and Webex CC flow/agent.
 
-![BYOC Channel - Lab Topology](../graphics/Common/BYOC_Channel_Lab_Topology.png)
+![BYOC Channel - Lab Topology](../graphics/Digital_Track/BYOC_Channel_Lab_Topology.png)
 
 ### Mission Details
 
