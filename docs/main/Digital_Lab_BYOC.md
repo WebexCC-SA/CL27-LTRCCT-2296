@@ -19,7 +19,7 @@ If the customer wants to use a custom channel, which is not supported by Webex C
 6. The agent and the customer can continue chatting via BYOC channel. The agent can send messages to the customer via agent desktop. The customer can send messages to the agent via Append Task Message API. Every message will be also delivered to the Webhook URL.
 
 !!! Note
-    As you can see, we will simulate BYOC user interface by using Webex Developer Portal to call Webex CC API, and external Webhook URL to receive all message exchange between the customer and Webex CC flow/agent.
+    As you can see, we will simulate BYOC user interface by using Webex CC Developer Portal to call Webex CC API, and external Webhook URL to receive all message exchange between the customer and Webex CC flow/agent.
 
 ![BYOC Channel - Lab Topology](../graphics/Digital_Track/BYOC_Channel_Lab_Topology.png)
 
