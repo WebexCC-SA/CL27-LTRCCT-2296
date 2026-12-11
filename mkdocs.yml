@@ -126,7 +126,7 @@ nav:
       - Conclusion: ./main/APITrack_Conclusion.md
   - AI FLOW TRACK:
       - Lab Guide:
-##            - "Mission 1: <text>": ./main/
+            - "Mission 2: Introduction to Developer Portal": ./main/APITrack_DeveloperPortal.md
 ##            - "Mission 1: <text>": ./main/
 ##            - "Mission 2: <text>": ./main/
 ##            - "Mission 3: <text>": ./main/
