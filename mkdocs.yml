@@ -116,23 +116,23 @@ nav:
       - Conclusion: ./main/CoreTrack_Conclusion.md
   - API TRACK:
       - Lab Guide:
-            - "Introduction to Developer Portal": ./main/APITrack_DeveloperPortal.md
-            - "Mission 1: Emergency config change": ./main/APITrack_Mission1.md
-            - "Mission 2: Routing facilitation": ./main/APITrack_Mission2.md 
-            - "Mission 3: Last Agent Routing": ./main/APITrack_Mission3.md
-            - "Mission 4: Routing Returning Callers": ./main/APITrack_Mission4.md
-            - "Mission 5: Personalized Customer Notification with Functions": ./main/APITrack_Mission5.md
-            - "Mission 6: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_Mission6_Function2.md
+            - "Mission 2: Introduction to Developer Portal": ./main/APITrack_DeveloperPortal.md
+            - "Mission 3: Emergency config change": ./main/APITrack_Mission1.md
+            - "Mission 4: Routing facilitation": ./main/APITrack_Mission2.md 
+            - "Mission 5: Last Agent Routing": ./main/APITrack_Mission3.md
+            - "Mission 6: Routing Returning Callers": ./main/APITrack_Mission4.md
+            - "Mission 7: Personalized Customer Notification with Functions": ./main/APITrack_Mission5.md
+            - "Mission 8: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_Mission6_Function2.md
       - Conclusion: ./main/APITrack_Conclusion.md
-  - CALLBACK TRACK:
+  - AI FLOW TRACK:
       - Lab Guide:
-##            - "Mission 1: Basic Call Routing (Flow Template, TTS, Language)": ./main/CallbackTrack_Mission1.md ## Same as CoreTrack Mission1
-            - "Mission 1: Adding Callback Functionality": ./main/CallbackTrack_Mission1.md ## Same as CoreTrack Mission3
-            - "Mission 2: CallBack on Global Error": ./main/CallbackTrack_Mission2.md
-            - "Mission 3: Preventing Callback Duplication": ./main/CallbackTrack_Mission3.md
-            - "Mission 4: Adding Scheduled IVR Callback": ./main/CallbackTrack_Mission4.md
-            - "Mission 5: Adding Personalized Callback": ./main/CallbackTrack_Mission5.md  
-      - Conclusion: ./main/CallbackTrack_Conclusion.md
+##            - "Mission 1: <text>": ./main/
+##            - "Mission 1: <text>": ./main/
+##            - "Mission 2: <text>": ./main/
+##            - "Mission 3: <text>": ./main/
+##            - "Mission 4: <text>": ./main/
+##            - "Mission 5: <text>": ./main/ 
+##      - Conclusion: ./main/<text>
   - DIGITAL CHANNEL TRACK:
       - Lab Guide:
             - "Mission 1: Web Chat Channel": ./main/Digital_Lab_Chat.md
