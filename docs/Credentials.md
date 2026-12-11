@@ -54,7 +54,7 @@ layout: post
   </tr>  
   <tr>
     <td style="background-color: #d9edf7; font-weight: bold; color: black;">API Access Token</td>
-    <td>Y2RlYzJlYzctNzljOC00NDU5LThiYzctZTUzYzQyMWVlZGFlNmM4YzJkMjMtYWFm_P0A1_e56f00d4-98d8-4b62-a165-d05a41243d98<span class="copy-static" data-copy-text="Y2RlYzJlYzctNzljOC00NDU5LThiYzctZTUzYzQyMWVlZGFlNmM4YzJkMjMtYWFm_P0A1_e56f00d4-98d8-4b62-a165-d05a41243d98"><span class="copy" title="Click to copy!"></span></span></td>
+    <td>Ask lab proctor<span class="copy-static" data-copy-text="Ask lab proctor"><span class="copy" title="Click to copy!"></span></span></td>
   </tr>    
   <tr>
     <td style="background-color: #d9edf7; font-weight: bold; color: black;">Control Hub</td>    
