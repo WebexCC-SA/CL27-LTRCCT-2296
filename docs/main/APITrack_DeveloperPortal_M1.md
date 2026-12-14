@@ -102,7 +102,7 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 5. On the right-hand side you find **Configuration** section where you need to fill the following:
 
-    > **orgid** is autopopulated based on your login.
+    > **orgid** is auto-populated based on your admin user login.
     >  
     > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
     >
@@ -146,9 +146,9 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 13. On the right-hand side you find **Configuration** section where you need to fill the following:
 
-    > **orgid** is autopopulated based on your login.
+    > **orgid** is auto-populated based on your admin user login.
     >  
-    > - addressBookId*: *<<paste addressBookId you copied on **Step 8**>>*
+    > - addressBookId*: <span style="color: red;">*paste addressBookId you copied on **Step 8***</span>
     >
     > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
     >
