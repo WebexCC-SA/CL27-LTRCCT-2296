@@ -12,11 +12,12 @@ If the customer wants to use a custom channel, which is not supported by Webex C
 ### Lab Topology and Call Flow Overview
 
 1. Acting as a Webex CC admin, lab attendee obtains external Webhook URL and subscribes it via Subscriptions API to receive the messages sent from the end user to Webex CC flow/agent and vice versa.
-2. Acting as a customer, lab attendee initiates new request via BYOC channel by creating a Webex CC task with initial text message via Create Task API. That task triggers BYOC flow in Webex CC. In addition, that initial message is copied by Webex CC and sent to Webhook URL registered at step #1.
+2. Acting as a customer, lab attendee prepares and initiates new request via BYOC channel by creating a Webex CC task with initial text message via Create Task API. That task triggers BYOC flow in Webex CC. In addition, that initial message is copied by Webex CC and sent to Webhook URL registered at step #1.
 3. The flow interacts with the customer and asks to provide order number. This message is also sent by Webex CC to the same Webhook URL.
 4. The customer replies to the flow with the order number via Append Task Message API. The copy of this message is also sent by Webex CC to the same Webhook URL.
 5. The flow extracts the data from customer responses, prepares necessary info for the agent, and routes the request to the queue for further assistance.
-6. The agent and the customer can continue chatting via BYOC channel. The agent can send messages to the customer via agent desktop. The customer can send messages to the agent via Append Task Message API. Every message will be also delivered to the Webhook URL.
+6. An agent takes that queued request. 
+7. The agent and the customer can continue chatting via BYOC channel. The agent can send messages to the customer via agent desktop. The customer can send messages to the agent via Append Task Message API. Every message will be also delivered to the Webhook URL.
 
 !!! Note
     As you can see, we will simulate BYOC user interface by using Webex CC Developer Portal to call Webex CC API, and external Webhook URL to receive all message exchange between the customer and Webex CC flow/agent.
@@ -28,7 +29,7 @@ If the customer wants to use a custom channel, which is not supported by Webex C
 Your mission is to:
 
 1. Get webhook URL of the external message recipient and subscribe it to the messages and events from Webex CC. </br>
-2. Build a custom messaging flow in the unified flow designer. </br>
+2. Build a custom messaging flow in Webex Contact Center unified flow designer. </br>
 3. Set up chat request routing depending on the topic. </br>
 4. Test message exchange between the customer and the agent. </br>
 
