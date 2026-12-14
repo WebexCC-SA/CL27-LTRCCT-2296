@@ -42,17 +42,17 @@ Your mission is to:
 
    1. Switch to Control Hub and navigate to **AI Features** under Desktop Experience section. Scroll down to the bottom and make    sure  **Real-time Transcriptions** feature is turned on. 
       
-       ![Profiles](../graphics/Lab1_AI_Agent/3.10.png)
+       ![Profiles](../graphics/Lab1_AI_Agent/3.10.png)<br>
        
-   2. The agent’s team has been preconfigured with the Global Layout, which already includes the AI Assistant functionality. You    can   verify it visiting the following configuration pages in Control Hub:<br/>
-      <br/><br/>a. Under User Management section click on **Teams**. Search for your team **<span class="attendee-id-container"><span  class="attendee-id-placeholder" data-suffix="_Team">Your_Attendee_ID</span>_Team<span class="copy" title="Click to copy!"></   span></span>**
-      ![Profiles](../graphics/Lab1_AI_Agent/3.41.png)   
+   2. The agent’s team has been preconfigured with the Global Layout, which already includes the AI Assistant functionality. You    can   verify it visiting the following configuration pages in Control Hub:<br>
+      <br/>a. Under User Management section click on **Teams**. Search for your team **<span class="attendee-id-container"><span  class="attendee-id-placeholder" data-suffix="_Team">Your_Attendee_ID</span>_Team<span class="copy" title="Click to copy!"></span></span>**
+        ![Profiles](../graphics/Lab1_AI_Agent/3.41.png)
       
-      <br/><br/>b. Under Desktop Experience section click on **Desktop Layout**. Search for **Global Layout**.
-      ![Profiles](../graphics/Lab1_AI_Agent/3.43.png) 
-      <br/><br/>c. Click **Download default desktop layout**.  Make sure **RT_TRANSCRIPT** widget is configured. 
-      ![Profiles](../graphics/Lab1_AI_Agent/3.11.png) 
-      <br/><br/>Or you can download Default desktop layout here:
+      <br/>b. Under Desktop Experience section click on **Desktop Layout**. Search for **Global Layout**. <br>
+      ![Profiles](../graphics/Lab1_AI_Agent/3.43.png)<br> 
+      <br/>c. Click **Download default desktop layout**.  Make sure **RT_TRANSCRIPT** widget is configured. 
+        ![Profiles](../graphics/Lab1_AI_Agent/3.11.png) <br/>
+      <br/>Or you can download Default desktop layout here:
       [Desktop Layout](https://drive.google.com/file/d/163xEgc9rbVlBRz604_-C1tLjdGiFmx6t/view?usp=sharing){:target="_blank"} 
       </details>
    </details>
@@ -60,11 +60,16 @@ Your mission is to:
 ## Build
 
 1. Open up your voice flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on **Edit**.
+2. Click on the **Event Flow**.
    ![Profiles](../graphics/Lab1_AI_Agent/3.12.gif) 
 
-2. Click on the **Event Flow**.
-3. Drag and drop **Start Media Stream** node and connect **AgentAnswer** node to the **Start Media Stream** node. 
-4. Drag and drop **End Flow** node and connect **Start Media Stream** to **End Flow**.
+3. Delete connection between **AgentAnswer** and **End Flow** nodes.
+4. Drag and drop **Start Media Stream** node and place it in between **AgentAnswer** and **End Flow** nodes.
+   
+    > Connect **AgentAnswer** node to the **Start Media Stream** node.
+    >
+    > Connect **Start Media Stream** node to **End Flow**.
+
 5. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -73,13 +78,13 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
    
-   ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
+    ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
 
-6. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Channels**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+6. Make sure the flow is still mapped to your **Entry Point**. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
 7. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
-8. In **Entry Point** settings section change the following, then click **Save** button:
+8. In **Entry point settings** settings section change the following, then click **Save** button:
 
-    > - Routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Voice routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Music on hold: **defaultmusic_on_hold.wav**
     >
@@ -87,7 +92,7 @@ Your mission is to:
 
     ![profiles](../graphics/Lab1/4-ChannelCreation.gif.gif)
 
-## Test Real-Time Transcription feature
+## Testing
 
 1. Your Agent Desktop session should still be active. If it is not, launch **Desktop** using the cross-launch link in **Control Hub**.
 

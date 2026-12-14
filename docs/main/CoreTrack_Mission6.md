@@ -33,7 +33,7 @@ Your mission is to:
 
 1. Create a Subflow from the template.
 2. Call the Subflow from the main flow with proper parameters.
-3. Override the Subflow calling parameters at the Channel level.
+3. Override the Subflow calling parameters at the Entry Point level.
 3. Make test calls and verify queue treatment done by the Subflow.
 
 ---
@@ -69,18 +69,18 @@ Your mission is to:
 8. Switch to the Flow Designer tab with your **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span></span>** opened and make sure **Edit** toggle is **ON**.
 
     !!! Note
-        If you closed browser tab with Flow Designer before, switch to [Webex Control Hub](https://admin.webex.com){:target="_blank"}. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on it to open it in the flow designer.
+        If you closed browser tab with Flow Designer before, switch to <a href="https://admin.webex.com" target="_blank" rel="noopener">Webex Control Hub</a>. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span></span>** and click on it to open it in the flow designer.
 
 9. Click on any empty place at flow canvas and make sure you see **General Settings** appeared on the right pane. The scroll down to the **Variable Definition** section and add the following two **Flow Variables** by pressing **Add Flow Variable** button:
 
-    > - Name: **subflowDuration**
+    > - Name: **subflowDuration**<span class="copy-static" data-copy-text="subflowDuration"><span class="copy" title="Click to copy!"></span></span>
     > - Variable Type: **Integer**
     > - Default Value: **5**
     > - Turn on the toggle **Enable External Override**. Make sure **Resource Type** is set as **None (default)**
     > <br/><br>
-    > - Name: **subflowMessage**
+    > - Name: **subflowMessage**<span class="copy-static" data-copy-text="subflowMessage"><span class="copy" title="Click to copy!"></span></span>
     > - Variable Type: **String**
-    > - Default Value: **Thanks for your patience. Please hold on while we find an expert for you.**
+    > - Default Value: **Thanks for your patience. Please hold on while we find an expert for you.**<span class="copy-static" data-copy-text="Thanks for your patience. Please hold on while we find an expert for you."><span class="copy" title="Click to copy!"></span></span>
     > - Turn on the toggle **Enable External Override**. Make sure **Resource Type** is set as **None (default)**
 
     ![profiles](../graphics/Lab1/L1M8_Create_Flow_Vars.gif)
@@ -104,23 +104,23 @@ Your mission is to:
     Scroll down to the **Subflow Input Variables** section and configure the following mapping:
     
     >
-    > - Current flow variable: **subflowDuration**
+    > - Current flow variable: **subflowDuration**<span class="copy-static" data-copy-text="subflowDuration"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Subflow Input Variable: **musicDuration**
+    > - Subflow Input Variable: **musicDuration**<span class="copy-static" data-copy-text="musicDuration"><span class="copy" title="Click to copy!"></span></span>
     >
     
     Press **Add New** button to configure the mapping for the second variable:
 
     >
-    > - Current flow variable: **subflowMessage**
+    > - Current flow variable: **subflowMessage**<span class="copy-static" data-copy-text="subflowMessage"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Subflow Input Variable: **queueMessage**
+    > - Subflow Input Variable: **queueMessage**<span class="copy-static" data-copy-text="queueMessage"><span class="copy" title="Click to copy!"></span></span>
 
     ![profiles](../graphics/Lab1/L1M8_Map_Subflow_Vars.gif)
 
 14. Click on the **PlayMessage** node. Go to the node settings pane on the right and paste the following message into the **Text-to-Speech Message** field:
     
-    > - ***We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.***<span class="copy-static" title="Click to copy!"data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy"></span></span>
+    > - ***We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.***<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
 
 15. Validate and publish the flow:
 
@@ -159,9 +159,9 @@ Your mission is to:
 2. Navigate to **Channels** in the left pane. Search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>** and click on it.
 3. Scroll down to the **Entry point settings** section and look at **Override flow settings** part of it. You should see two variables there:
 
-    > - **subDuration**
+    > - **subflowDuration**
     >
-    > - **subMessage**
+    > - **subflowMessage**
 
 4. Modify these variables in the following way and save changes.
 
@@ -169,7 +169,7 @@ Your mission is to:
 
     > - Turn on **Override value** toggle in the **Value** column.
     >
-    > - Set new value as **10**.
+    > - Set new value as **10**<span class="copy-static" data-copy-text="10"><span class="copy" title="Click to copy!"></span></span>.
     >
 
     Variable **subflowMessage**:<br/>
@@ -177,7 +177,7 @@ Your mission is to:
     >
     > - Turn on **Override value** toggle in the **Value** column.
     >
-    > - Set new value as ***Thanks for staying with us. Your call will be answered by the next available agent.***.
+    > - Set new value as ***Thanks for staying with us. Your call will be answered by the next available agent.***<span class="copy-static" data-copy-text="Thanks for staying with us. Your call will be answered by the next available agent."><span class="copy" title="Click to copy!"></span></span>
 
     !!! Note
         Please keep in mind that there is **no need to validate and publish your flow** one more time after you have overridden flow variables at the channel level.
@@ -189,7 +189,7 @@ Your mission is to:
 !!! Note
     Since we have overridden **subDuration** and **subMessage** variables at the channel level the <span class="attendee-id-container">**Subflow_<span class="attendee-id-placeholder" data-prefix="Subflow_">Your_Attendee_ID</span></span>** is now being called with these new values. Thus, the caller should hear updated music duration and new message:
     
-    - Repeated two times: 10 seconds of music in queue + our overrided custom message for the subflow ***Thanks for staying with us. Your call will be answered by the next available agent.*** + 10 more seconds of music in queue.
+    - Repeated two times: 10 seconds of music in queue + our overridden custom message for the subflow ***Thanks for staying with us. Your call will be answered by the next available agent.*** + 10 more seconds of music in queue.
     
     - The same message in the main flow: ***We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.***
 
