@@ -146,9 +146,9 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 13. On the right-hand side you find **Configuration** section where you need to fill the following:
 
-    > **orgid** is auto-populated based on your admin user login.
+    > - **orgid** is auto-populated based on your admin user login.
     >  
-    > - addressBookId*: <span style="color: red;">*paste addressBookId you copied on **Step 8***</span>
+    > - addressBookId*: <span style="color: red;">paste addressBookId you copied on <strong>Step 8</strong></span>
     >
     > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
     >
