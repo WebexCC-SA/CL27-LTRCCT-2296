@@ -60,11 +60,16 @@ Your mission is to:
 ## Build
 
 1. Open up your voice flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on **Edit**.
+2. Click on the **Event Flow**.
    ![Profiles](../graphics/Lab1_AI_Agent/3.12.gif) 
 
-2. Click on the **Event Flow**.
-3. Drag and drop **Start Media Stream** node and connect **AgentAnswer** node to the **Start Media Stream** node. 
-4. Drag and drop **End Flow** node and connect **Start Media Stream** to **End Flow**.
+3. Delete connection between **AgentAnswer** and **End Flow** nodes.
+4. Drag and drop **Start Media Stream** node and place it in between **AgentAnswer** and **End Flow** nodes.
+   
+   > Connect **AgentAnswer** node to the **Start Media Stream** node.
+   >
+   > Connect **Start Media Stream** node to **End Flow**.
+
 5. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -75,11 +80,11 @@ Your mission is to:
    
    ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
 
-6. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Channels**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
-7. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
-8. In **Entry Point** settings section change the following, then click **Save** button:
+12. Make sure the flow is still mapped to your **Entry Point**. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+13. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
+14. In **Entry point settings** settings section change the following, then click **Save** button:
 
-    > - Routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Voice routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Music on hold: **defaultmusic_on_hold.wav**
     >
