@@ -104,10 +104,11 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     > **orgid** is autopopulated based on your login.
     >  
-    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**,
+    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+    >
     > - parentType: **ORGANIZATION**
     >
-    > You can leave other fields as the are. 
+    > You can leave other fields as they are. 
 
 6. Scroll to the bottom and click **Run**. If everything is set correctly you should get **Response: 201**.
     
@@ -127,32 +128,33 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_AddressBookCreate.gif)
 
-6. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"} and navigate to **Address Book** under **Desktop Experience Section**. Locate your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+7. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"} and navigate to **Address Book** under **Desktop Experience Section**. Locate your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
 
-7. You should see your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. There are still no Address Book entries so let's add them.
+8. You should see your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. There are still no Address Book entries so let's add them.
 
-8. On the same **Address Book** configuration page, copy the **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into notepad.
+9. On the same **Address Book** configuration page, copy the **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into notepad.
 
     ![profiles](../graphics/Lab2/DevPortal_VerifyAB.gif)
 
-9. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
+10. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
 
     ![profiles](../graphics/Lab2/DevPortal_gotoABEntry.gif)
 
-10. Click on **Create a new Address Book Entry**, then click on **Request Body (JSON)** on the right. 
+11. Click on **Create a new Address Book Entry**, then click on **Request Body (JSON)** on the right. 
 
-11. In the **Parameters** section paste **addressBookId** you copied on **Step 8** of the current mission.
+12. In the **Parameters** section paste **addressBookId** you copied on **Step 8** of the current mission.
 
-12. Clear **Request Body** content and paste the following body, then scroll down click on **Run** button.
+13. On the right-hand side you find **Configuration** section where you need to fill the following:
 
-    > 
-    > Request Body:
-    ``` JSON
-    {
-      "name": "TAC Number",
-      "number": "+14085267209"
-    }
-    ```
+    > **orgid** is autopopulated based on your login.
+    >  
+    > - addressBookId*: *<<paste addressBookId you copied on **Step 8**>>*
+    >
+    > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > - number: **+14085267209**<span class="copy-static" data-copy-text="+14085267209"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > You can leave other fields as they are. 
     >
     > Example of the expected Response: **201 Response**
     ``` JSON
@@ -169,7 +171,7 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_CreateABEntry.gif)
 
-13. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page.
+14. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page.
 
 15. You should see your new created **Entry List** with Name **TAC Number** and Contact Number **+14085267209**.
 
