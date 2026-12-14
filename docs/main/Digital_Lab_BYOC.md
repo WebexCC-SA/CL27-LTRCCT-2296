@@ -127,12 +127,13 @@ Your mission is to:
         In production environment you also need to subscribe your webhook URL to receive Webex Contact Center **events** as described in the [Custom Messaging guide](https://developer.webex.com/webex-contact-center/docs/bring-your-own-custom-messaging-channel). However, we skip this step to simplify lab setup and reduce the amount of messages sent to your webhook URL.
 
 4. Open a new tab in your web browser and log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
-   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. If you are not signed in to the **Collaboration Control Hub**, **Webex Developer Portal** or **Webex CC Agent Desktop** under the same admin account in the same web browser session, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
-
-    ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_CH_Login.gif)
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**
 
     !!! Note
-        Remember to take up the offer from Chrome to save your password.
+        - If you are not signed in to the **Collaboration Control Hub**, **Webex Developer Portal** or **Webex CC Agent Desktop** under your admin account, you will see another login screen with the Webex logo on it where you may need to enter your admin's email address and the password again.
+        - Remember to take up the offer from Chrome to save your password.
+
+    ![BYOC Channel - Login to Collaboration Control Hub](../graphics/Common/Common_CH_Login.gif)
 
 5. Click on the **Contact Center** item under the **SERVICES** section on the left pane. Then go to **Assets** under **DIGITAL SETTINGS** section on the left. Click on **Custom messaging** tab at the top, search for your asset **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Asset">Your_Attendee_ID</span>_BYOC_Asset<span class="copy" title="Click to copy!"></span></span>** and click on it to go to the asset settings.
 
