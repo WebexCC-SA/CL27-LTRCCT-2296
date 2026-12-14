@@ -101,7 +101,8 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
     ![profiles](../graphics/Lab2/DevPortal_TryOut.gif)
 
 5. On the right-hand side you find **Configuration** section where you need to fill the following:
-
+    
+    >
     > **orgid** is auto-populated based on your admin user login.
     >  
     > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
@@ -138,12 +139,11 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 10. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
 
-11. Click on **Create a new Address Book Entry**, then click on **Request Body (JSON)** on the right. 
+11. Click on **Create a new Address Book Entry**
 
-12. In the **Parameters** section paste **addressBookId** you copied on **Step 8** of the current mission.
-
-13. On the right-hand side you find **Configuration** section where you need to fill the following:
-
+12. On the right-hand side you find **Configuration** section where you need to fill the following:
+    
+    >
     > - **orgid** is auto-populated based on your admin user login.
     >  
     > - addressBookId: <span style="color: red;"> paste addressBookId you copied on <strong>step 9</strong></span>
@@ -169,11 +169,11 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_CreateABEntry.gif)
 
-14. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. 
+13. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. 
 
-15. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
+14. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
 
-16. You should see your new created **Entry List** with Name **TAC Number** and Contact Number **+14085267209**.
+15. You should see your new created **Entry List** with name **TAC Number** and Contact Number **+14085267209**.
 
     ![profiles](../graphics/Lab2/DevPortal_VerifyABEntry.gif)
 
@@ -191,7 +191,7 @@ We will retrieve information about your newly created address book using a GET A
 
     > - **orgid** is auto-populated based on your admin user login.
     >  
-    > - Id: <span style="color: red;"> paste addressBookId you copied on <strong>step 9</strong></span>
+    > - Id: <span style="color: red;"> paste addressBookId you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
     >
     > Example of the expected Response: **200 Response**
     ``` JSON
@@ -206,21 +206,28 @@ We will retrieve information about your newly created address book using a GET A
     ```
     ![profiles](../graphics/Lab2/DevPortal_GET_Entry1.gif)
 
+4. At this step the description of the address book is empty.
 
 ### Update Address Book Description
 
-1. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
+We are going to update address book description via PUT API Call.
+
+2. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
 
     ![profiles](../graphics/Lab2/DevPortal_PUT_ABNavigate.gif)
 
-3. Paste the same ID of your **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** into **id** cell of **Parameters** section. You can quickly copy **ID** of your address book by switching back to Control Hub. 
 
-4. In **Configuration** section fill the following:
-
+3. In **Configuration** section fill the following:
+    
+    >
     > - **orgid** is auto-populated based on your admin user login.
     >  
-    > - id: <span style="color: red;"> paste addressBookId you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
+    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
     > 
+    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span><br>
+    >> Make sure you add Address Book Id 2 times respecfully ID fields as shown in the video example below.
+    >> 
+    >
     > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
     >
     > - description: **Testing PUT requests from Developer Portal**<span class="copy-static" data-copy-text="Testing PUT requests from Developer Portal"><span class="copy" title="Click to copy!"></span></span>
