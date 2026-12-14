@@ -86,7 +86,7 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 1. Open [**Developer Portal**](https://developer.webex.com/){:target="_blank"} and click on **Sign In**. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. You will see another login screen where you may need to enter the email address again and the password provided to you.
 
-2. Click on the little arrow next to **Documentation**, choose **Webex Contact Center** under **Customer Experience** section. 
+2. Click on the little arrow next to **Documentation** dropdown menu, then select choose **Webex Contact Center** under **Customer Experience** section. 
 
     ![profiles](../graphics/Lab2/DevPortalLogin.gif)
 
@@ -100,17 +100,18 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_TryOut.gif)
 
-5. Clear **Request Body** content. Paste the following body and replace the **\<Your_Attendee_ID\>** with your 3-digit **Attendee ID**. Then scroll down and click on **Run**.
+5. On the right-hand side you find **Configuration** section where you need to fill the following:
 
-    > 
-    > Request Body:
-    ``` JSON
-    {
-        "name": "AddressBook_<Your_Attendee_ID>",
-        "parentType": "ORGANIZATION"
-    }
-    ```
-    > 
+    > **orgid** is autopopulated based on your login.
+    >  
+    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**,
+    > - parentType: **ORGANIZATION**
+    >
+    > You can leave other fields as the are. 
+
+6. Scroll to the bottom and click **Run**. If everything is set correctly you should get **Response: 201**.
+    
+    >
     > Example of the expected response: **201 Response**
     ``` JSON
     {
