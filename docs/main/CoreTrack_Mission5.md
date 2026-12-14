@@ -80,9 +80,9 @@ Your mission is to:
    
     ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
 
-12. Make sure the flow is still mapped to your **Entry Point**. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
-13. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
-14. In **Entry point settings** settings section change the following, then click **Save** button:
+6. Make sure the flow is still mapped to your **Entry Point**. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+7. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
+8. In **Entry point settings** settings section change the following, then click **Save** button:
 
     > - Voice routing flow: **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
@@ -92,7 +92,7 @@ Your mission is to:
 
     ![profiles](../graphics/Lab1/4-ChannelCreation.gif.gif)
 
-## Test Real-Time Transcription feature
+## Testing
 
 1. Your Agent Desktop session should still be active. If it is not, launch **Desktop** using the cross-launch link in **Control Hub**.
 

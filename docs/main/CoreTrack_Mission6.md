@@ -33,7 +33,7 @@ Your mission is to:
 
 1. Create a Subflow from the template.
 2. Call the Subflow from the main flow with proper parameters.
-3. Override the Subflow calling parameters at the Channel level.
+3. Override the Subflow calling parameters at the Entry Point level.
 3. Make test calls and verify queue treatment done by the Subflow.
 
 ---
@@ -69,7 +69,7 @@ Your mission is to:
 8. Switch to the Flow Designer tab with your **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span></span>** opened and make sure **Edit** toggle is **ON**.
 
     !!! Note
-        If you closed browser tab with Flow Designer before, switch to [Webex Control Hub](https://admin.webex.com){:target="_blank"}. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow <span class="attendee-id-container">**Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on it to open it in the flow designer.
+        If you closed browser tab with Flow Designer before, switch to <a href="https://admin.webex.com" target="_blank" rel="noopener">Webex Control Hub</a>. Look for the contact center option in the left pane under **SERVICES – Contact Center** and click on it. Then navigate to **Flows**, search for your flow **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span></span>** and click on it to open it in the flow designer.
 
 9. Click on any empty place at flow canvas and make sure you see **General Settings** appeared on the right pane. The scroll down to the **Variable Definition** section and add the following two **Flow Variables** by pressing **Add Flow Variable** button:
 
