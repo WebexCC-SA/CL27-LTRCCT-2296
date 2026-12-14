@@ -243,14 +243,16 @@ We are going to update address book description via PUT API Call.
       "id": "115358d7-5c46-4988-9a50-e7f40c3b7daf",
       "version": 5,
       "name": "AddressBook_140",
-      "description": <span style="color: green;">"Testing PUT requests from Developer Portal"</span>,
+      "description": "Testing PUT requests from Developer Portal",
       "parentType": "ORGANIZATION",
       "createdTime": 1738771074000,
       "lastUpdatedTime": 1738775594832
     }
     ```
 
-5. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page to validate updated **Description** field.
+5. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+
+6. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
 
 ![profiles](../graphics/Lab2/DevPortal_PUT_ABDescription.gif)
 
