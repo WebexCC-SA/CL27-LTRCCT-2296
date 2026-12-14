@@ -53,7 +53,7 @@ Event flows enable a wide range of scenarios, with one common use case being the
     
 4. Go back to your flow and navigate to **Event Flows** tab, delete **EndFlow** node connected to **AgentDisconnect** event. 
 
-5. Add **HTTPRequest** and **DisconnectContact** node in between these nodes.
+5. Add **HTTPRequest** and **DisconnectContact** node next to **AgentDisconnect** node.
       
     > - Connect **AgentDisconnect** to **HTTPRequest** node.
     >
