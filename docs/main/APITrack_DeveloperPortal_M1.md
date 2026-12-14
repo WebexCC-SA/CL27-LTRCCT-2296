@@ -224,11 +224,11 @@ We are going to update address book description via PUT API Call.
     >  
     > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
     > 
-    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span><br>
     >> Make sure you add Address Book Id 2 times respecfully ID fields as shown in the video example below.
-    >> 
     >
-    > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
+    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span><br>
+    > 
+    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
     >
     > - description: **Testing PUT requests from Developer Portal**<span class="copy-static" data-copy-text="Testing PUT requests from Developer Portal"><span class="copy" title="Click to copy!"></span></span>
     >
