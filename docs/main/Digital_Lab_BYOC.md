@@ -309,12 +309,10 @@ Your mission is to:
 5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account.
 
     !!! Note
-        As mentioned at the beginning of this mission, we will use **Create Task API** for two purposes:
-
-        - Initiate a new request via custom channel on behalf of customer and trigger Webex CC flow starting a conversation.
-        - Append message to the existing conversation on behalf of customer.
+        - As mentioned at the beginning of this mission, we will use **Create Task** API to initiate a new request via custom channel on behalf of customer and trigger Webex CC flow starting a conversation.
+        - Also, we will use **Append Task Message** API to append the existing conversation on behalf of customer.
         
-        In other words, we will use **Create Task API** to simulate sending message interface on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
+        In other words, we will use **Create Task** and  **Append Task Message** API as tool to simulate sending messages on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
 
 6. Firstly, let's initiate a new request on behalf of the end customer to send a message **Hello, I need help with my order.** to Webex CC and trigger the flow we created above.
     

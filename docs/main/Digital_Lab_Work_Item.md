@@ -57,7 +57,7 @@ Your mission is to:
 
 5. Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
 
-6.  Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
+6.  Scroll down to the **Configuration - Flow Variables** and create the following variable by pressing **Create flow variable** button:
 
     > - Name - **priority**, Variable type - **String**, Default value - **None**, Agent viewable - **On**, Desktop label - **Order priority**
 
@@ -75,108 +75,75 @@ Your mission is to:
 
     ![Work Item - Flow - Parse Variables](../graphics/Digital_Track/Work_Item_Flow_Parse_Variables.gif)
 
-8. Add **Send Custom Message** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
+8. Add **Case** node from **Flow Control** section of the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
     > - Activity label: **SendHello**
     >
-    > **Channel details** section:
+    > **Case** section:
     >
-    > - Custom messaging channel: **Common_BYOC_Channel**
+    > - Variable (drop-down list): **priority**
     >
-    > **Message configuration** section:
+    > **LINK DESCRIPTION** section:
     >
-    > - Message type: **Text**
+    > - Replace **Case 0** by **High**
     >
-    > - Message text: **Hello, welcome to order tracking service. Please provide your order number.**<span class="copy-static" data-copy-text="Hello, welcome to order tracking service. Please provide your order number."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > - Append message to transcript: **Enabled**
+    > - Replace **Case 1** by **Low**
     >
     > Connect **Start Flow** node output to this node.
 
-    ![BYOC Channel - Flow - Send Hello](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Hello.gif)
+    !!! Note
+        We will use this node to define task processing logic in the flow depending on the order priority received via **Start Flow** node.
 
-13. Add **Receive Message** node from the same **Activities** pane and set the following node settings:
+    ![Work Item - Flow - Case](../graphics/Digital_Track/Work_Item_Flow_Case.gif)
 
-    > - Activity label: **ReceiveOrder**
-    >
-    > **Channel details** section:
-    >
-    > - Channel type: **Custom Messaging**
-    >
-    > - Channel: **Common_BYOC_Channel**
-    >
-    > - Wait before timing out: **600** seconds
-    >
-    > - Append message to transcript: **Enabled**
-    >
-    > **Parse settings** section (press **+ Add new** button to add a variable):
-    >
-    > - Flow variable: **order**
-    >
-    > - JSON path expression: **$.message.text**<span class="copy-static" data-copy-text="$.message.text"><span class="copy" title="Click to copy!"></span></span>
-    >
-    > Connect **SendHello** node output to this node.
+9. Add **Set Contact Priority** node from **Contact handling** section of the same **Activities** pane and set the following node settings:
 
-    ![BYOC Channel - Flow - Receive Order Number](../graphics/Digital_Track/BYOC_Channel_Flow_Receive_Order_Number.gif)
+    > - Activity label: **SetHighPriority**
+    >
+    > **Contact priority settings** section:
+    >
+    > - Set the priority of the contact: **Static priority**
+    >
+    > - Static priority value: **P1 (Priority 1)**
+    >
+    > Connect **High** output of the **Case** node to this node.
 
-14. Add one more **Send Custom Message** node to the flow and set the following node settings:
+    ![Work Item - Flow - Set High Priority](../graphics/Digital_Track/Work_Item_Flow_Set_High_Priority.gif)
 
-    > - Activity label: **SendSuccessResponse**
-    >
-    > **Channel details** section:
-    >
-    > - Custom messaging channel: **Common_BYOC_Channel**
-    >
-    > **Message configuration** section:
-    >
-    > - Message type: **Text**
-    >
-    > - Message text: **Thank you for providing the information. We appreciate your patience. One of our agents will join the chat shortly to assist you.**<span class="copy-static" data-copy-text="Thank you for providing the information. We appreciate your patience. One of our agents will join the chat shortly to assist you."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > - Append message to transcript: **Enabled**
-    > 
-    > Connect **ReceiveOrder** node output to this node.
+10. Add one more **Set Contact Priority** node to the flow and set the following node settings:
 
-    ![BYOC Channel - Flow - Send Success Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Success_Response.gif)
+    > - Activity label: **SetLowPriority**
+    >
+    > **Contact priority settings** section:
+    >
+    > - Set the priority of the contact: **Static priority**
+    >
+    > - Static priority value: **P9 (Priority 9)**
+    >
+    > Connect **Low** output of the **Case** node to this node.
 
-15. Add one more **Send Custom Message** node to the flow and set the following node settings:
+    ![Work Item - Flow - Set Low Priority](../graphics/Digital_Track/Work_Item_Flow_Set_Low_Priority.gif)
 
-    > - Activity label: **SendErrorResponse**
-    >
-    > **Channel details** section:
-    >
-    > - Custom messaging channel: **Common_BYOC_Channel**
-    >
-    > **Message configuration** section:
-    >
-    > - Message type: **Text**
-    >
-    > - Message text: **It looks like an issue may have occurred during the chat. One of our agents will join shortly to investigate and assist you. Thank you for your patience.**<span class="copy-static" data-copy-text="It looks like an issue may have occurred during the chat. One of our agents will join shortly to investigate and assist you. Thank you for your patience."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > - Append message to transcript: **Enabled**
-    >
-    > Connect all **Timeout** and **Undefined Error** outputs of **SendHello** and **ReceiveOrder** nodes to this node.
+11. Add **Queue Contact** node to the flow and configure it in the following way:
 
-    ![BYOC Channel - Flow - Send Error Response](../graphics/Digital_Track/BYOC_Channel_Flow_Send_Error_Response.gif)
-
-16. Add **Queue Contact** node to the flow and configure it in the following way:
-
-    > - Channel type: **Custom messaging**
+    > - Channel type: **Work Item**
     >
     > - **Static queue**
     >
-    > - Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Queue">Your_Attendee_ID</span>_BYOC_Queue<span class="copy" title="Click to copy!"></span></span>** from the drop-down list
+    > - Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Work_Item_Queue">Your_Attendee_ID</span>_Work_Item_Queue<span class="copy" title="Click to copy!"></span></span>** from the drop-down list
     >
-    > Connect **all** outputs of **SendSuccessResponse** and **SendErrorResponse** nodes to this node.
+    > Connect **all** outputs of **SetHighPriority** and **SetLowPriority** nodes to this node.
+    >
+    > Connect **Default** and **Undefined Errors** outputs of **Case** node to this node.
 
     !!! Note
         As mentioned in **Getting Started**, all queues have been preconfigured so you don't need to change any of them at this step.
 
-    ![BYOC Channel - Flow - Queue Contact](../graphics/Digital_Track/BYOC_Channel_Flow_Queue_Contact.gif)
+    ![Work Item - Flow - Queue Contact](../graphics/Digital_Track/Work_Item_Flow_Queue_Contact.gif)
 
-17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
+12. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
-18. Validate and publish the flow:
+13. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -184,12 +151,42 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
 
-    ![BYOC Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/BYOC_Channel_Flow_End_Validate_Publish.gif)
+    ![Work Item - Flow - End, Validate, Publish](../graphics/Digital_Track/Work_Item_Flow_End_Validate_Publish.gif)
 
-19. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+14. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Work_Item_Entry_Point">Your_Attendee_ID</span>_Work_Item_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
-    > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Chat routing flow: **Work_Item_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Version label: **Latest**
 
-    ![BYOC Channel - Map Flow to Entry Point](../graphics/Digital_Track/BYOC_Channel_Map_Flow_To_Entry_Point.gif)
+    ![Work Item - Map Flow to Entry Point](../graphics/Digital_Track/Work_Item_Map_Flow_To_Entry_Point.gif)
+
+## Testing
+    
+<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from <strong>step #1</strong>.</span>
+
+1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
+
+    !!! Note
+        Provide you admin email **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** when signing in to the agent desktop if needed.
+
+    ![Common - Login to Agent Desktop](../graphics/Common/Common_Login_Agent_Desktop.gif)
+
+2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
+
+3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.
+
+4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
+
+    !!! Note
+        - Remember that your **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** admin user has a Premium Agent license assigned, hence can play 2 roles in your lab - an admin and an agent.<br>
+        - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
+        - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
+
+5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account.
+
+    !!! Note
+        - As mentioned at the beginning of this mission, we will use **Create Task** API to initiate a new Work Item task via Webex CC API on behalf of external system (for example, CRM) and trigger Webex CC flow that defines task handling logic.
+        - Also, we will use **Append Task Message** API to update an existing Work Item task and change its parameters. For example, in real environment, after the agent complete necessary changes in CRM, it can update task in Webex CC.
+        
+        In other words, we will use **Create Task** and **Append Task Message** API to simulate Work Item task creation and update from CRM.
