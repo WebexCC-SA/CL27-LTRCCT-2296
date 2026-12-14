@@ -54,17 +54,23 @@ Your mission is to:
 
     ![profiles](../graphics/Lab1/9-Drag_BH_Play_Disc.gif)
 
-4. Connect **Set Variable** node to **Business Hours** and **Business Hours** node exits as follows:
-
-    > - **Working Hours** connect to **WelcomePrompt** node.
+4. Connect nodes as follows: 
+        
+    > **Set Variable** node to **Business Hours** 
     >
-    > - **Holidays**, **Overrides** and **Default** connect to new added **Play Message** node.
+    > **Business Hours** node exits as follows:
+    >>
+    >> - **Working Hours** connect to **WelcomePrompt** node.
+    >>
+    >> - **Holidays**, **Overrides** and **Default** connect to new added **Play Message** node.
     >
-    > - New added **Play Message** connect to **Disconnect Contact** node.
+    > New added **Play Message** connect to **Disconnect Contact** node.
+    >>  
+    >> **Undefined Error** to any **EndFlow** node.
 
     ![profiles](../graphics/Lab1/10-BH_node_connection.gif)
 
-5. Click on **Business Hours** node and select preconfigured Business Hours Entity **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Bussiness_Hours** .
+5. Click on **Business Hours** node and select preconfigured Business Hours Entity **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Bussiness_Hours**.
 
 6. Configure **Play Message** node as follows:
 
@@ -72,7 +78,7 @@ Your mission is to:
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button and paste text: **It's not working hours currently. Please call later. Goodbye.**<span class="copy-static" title="Click to copy!"data-copy-text="It's not working hours currently. Please call later. Goodbye."><span class="copy"></span></span>
+    > - Click the **Add Text-to-Speech Message** button and paste text: **It's not working hours currently. Please call later. Goodbye.**<span class="copy-static" data-copy-text="It's not working hours currently. Please call later. Goodbye."><span class="copy" title="Click to copy!"></span></span>
     >
     > - Delete the selection for Audio File
 

@@ -110,7 +110,7 @@ nav:
             - "Mission 2: Skill-Based Routing": ./main/CoreTrack_Mission2.md
             - "Mission 3: Using Business Hours": ./main/CoreTrack_Mission3.md
             - "Mission 4: Work with Event Flow": ./main/CoreTrack_Mission4.md
-            - "Mission 5: Post Call Survey": ./main/CoreTrack_Mission5.md
+            - "Mission 5: Real Time Transcript  ": ./main/CoreTrack_Mission5.md
             - "Mission 6: Subflow and Variable Override": ./main/CoreTrack_Mission6.md
             - "Mission 7: Using Flow Designer Tools": ./main/CoreTrack_Mission7.md
       - Conclusion: ./main/CoreTrack_Conclusion.md
@@ -126,7 +126,7 @@ nav:
       - Conclusion: ./main/APITrack_Conclusion.md
   - AI FLOW TRACK:
       - Lab Guide:
-##            - "Mission 1: <text>": ./main/
+            - "Mission 1: Basic Callback": ./main/CallbackTrack_Mission1.md
 ##            - "Mission 1: <text>": ./main/
 ##            - "Mission 2: <text>": ./main/
 ##            - "Mission 3: <text>": ./main/
