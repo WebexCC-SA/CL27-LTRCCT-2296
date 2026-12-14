@@ -138,8 +138,6 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 10. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
 
-    ![profiles](../graphics/Lab2/DevPortal_gotoABEntry.gif)
-
 11. Click on **Create a new Address Book Entry**, then click on **Request Body (JSON)** on the right. 
 
 12. In the **Parameters** section paste **addressBookId** you copied on **Step 8** of the current mission.
@@ -148,7 +146,7 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     > - **orgid** is auto-populated based on your admin user login.
     >  
-    > - addressBookId*: <span style="color: red;">paste addressBookId you copied on <strong>Step 8</strong></span>
+    > - addressBookId: <span style="color: red;"> paste addressBookId you copied on <strong>step 9</strong></span>
     >
     > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -171,9 +169,11 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_CreateABEntry.gif)
 
-14. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page.
+14. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. 
 
-15. You should see your new created **Entry List** with Name **TAC Number** and Contact Number **+14085267209**.
+15. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
+
+16. You should see your new created **Entry List** with Name **TAC Number** and Contact Number **+14085267209**.
 
     ![profiles](../graphics/Lab2/DevPortal_VerifyABEntry.gif)
 
@@ -183,14 +183,15 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 We will retrieve information about your newly created address book using a GET API call.
 
-1. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
+1. Switch back to **Developer Portal** and select **Address Book** again from left menu pane.
 
-2. Locate and open **Get specific Address Book by ID**, then switch to **Parameters** section on the right.
+2. Locate and click on **Get specific Address Book by ID**.
 
-    ![profiles](../graphics/Lab2/DevPortal_GET_Entry1.gif)
+3. In **Configuration** section fill the following:
 
-3. Paste the same **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into **id** field of the **Parameters** section. You can quickly copy it by switching back to Control Hub. Then click **Run** at the bottom.
-
+    > - **orgid** is auto-populated based on your admin user login.
+    >  
+    > - Id: <span style="color: red;"> paste addressBookId you copied on <strong>step 9</strong></span>
     >
     > Example of the expected Response: **200 Response**
     ``` JSON
@@ -203,43 +204,39 @@ We will retrieve information about your newly created address book using a GET A
       "lastUpdatedTime": 1738773007000
     }
     ```
-    ![profiles](../graphics/Lab2/DevPortal_GET_Entry2.gif)
+    ![profiles](../graphics/Lab2/DevPortal_GET_Entry1.gif)
 
 
 ### Update Address Book Description
 
-1. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
-
-2. Locate and open **Update specific Address Book by ID**, then switch to **Parameters** section on the right.
+1. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
 
     ![profiles](../graphics/Lab2/DevPortal_PUT_ABNavigate.gif)
 
 3. Paste the same ID of your **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** into **id** cell of **Parameters** section. You can quickly copy **ID** of your address book by switching back to Control Hub. 
 
-4. Clear **Request Body** content and paste the following body. Then click **Run**.
-    
-    > Replace value ***YourAddressBook_Name*** to your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+4. In **Configuration** section fill the following:
+
+    > - **orgid** is auto-populated based on your admin user login.
+    >  
+    > - id: <span style="color: red;"> paste addressBookId you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
+    > 
+    > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Replace ***YouAddressBook_ID*** to actual **ID** of your AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>
-    > 
-    > Request Body:
-    ``` JSON
-    {
-      "name": "YourAddressBook_Name",
-      "id": "YouAddressBook_ID",
-      "parentType": "ORGANIZATION",
-      "description": "Testing PUT requests from Developer Portal"
-    }
-    ```
-    > 
-    > Example of the expected Response: **200 Response**
+    > - description: **Testing PUT requests from Developer Portal**<span class="copy-static" data-copy-text="Testing PUT requests from Developer Portal"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > - parentType: **ORGANIZATION**
+    >
+    >
+    >Example of the expected Response: **200 Response**
+    
     ``` JSON
     {
       "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
       "id": "115358d7-5c46-4988-9a50-e7f40c3b7daf",
       "version": 5,
       "name": "AddressBook_140",
-      "description": "Testing PUT requests from Developer Portal",
+      "description": <span style="color: green;">"Testing PUT requests from Developer Portal"</span>,
       "parentType": "ORGANIZATION",
       "createdTime": 1738771074000,
       "lastUpdatedTime": 1738775594832
