@@ -42,17 +42,17 @@ Your mission is to:
 
    1. Switch to Control Hub and navigate to **AI Features** under Desktop Experience section. Scroll down to the bottom and make    sure  **Real-time Transcriptions** feature is turned on. 
       
-       ![Profiles](../graphics/Lab1_AI_Agent/3.10.png)
+       ![Profiles](../graphics/Lab1_AI_Agent/3.10.png)<br>
        
-   2. The agent’s team has been preconfigured with the Global Layout, which already includes the AI Assistant functionality. You    can   verify it visiting the following configuration pages in Control Hub:<br/>
-      <br/><br/>a. Under User Management section click on **Teams**. Search for your team **<span class="attendee-id-container"><span  class="attendee-id-placeholder" data-suffix="_Team">Your_Attendee_ID</span>_Team<span class="copy" title="Click to copy!"></   span></span>**
-      ![Profiles](../graphics/Lab1_AI_Agent/3.41.png)   
+   2. The agent’s team has been preconfigured with the Global Layout, which already includes the AI Assistant functionality. You    can   verify it visiting the following configuration pages in Control Hub:<br>
+      <br/>a. Under User Management section click on **Teams**. Search for your team **<span class="attendee-id-container"><span  class="attendee-id-placeholder" data-suffix="_Team">Your_Attendee_ID</span>_Team<span class="copy" title="Click to copy!"></span></span>**
+        ![Profiles](../graphics/Lab1_AI_Agent/3.41.png)
       
-      <br/><br/>b. Under Desktop Experience section click on **Desktop Layout**. Search for **Global Layout**.
-      ![Profiles](../graphics/Lab1_AI_Agent/3.43.png) 
-      <br/><br/>c. Click **Download default desktop layout**.  Make sure **RT_TRANSCRIPT** widget is configured. 
-      ![Profiles](../graphics/Lab1_AI_Agent/3.11.png) 
-      <br/><br/>Or you can download Default desktop layout here:
+      <br/>b. Under Desktop Experience section click on **Desktop Layout**. Search for **Global Layout**. <br>
+      ![Profiles](../graphics/Lab1_AI_Agent/3.43.png)<br> 
+      <br/>c. Click **Download default desktop layout**.  Make sure **RT_TRANSCRIPT** widget is configured. 
+        ![Profiles](../graphics/Lab1_AI_Agent/3.11.png) <br/>
+      <br/>Or you can download Default desktop layout here:
       [Desktop Layout](https://drive.google.com/file/d/163xEgc9rbVlBRz604_-C1tLjdGiFmx6t/view?usp=sharing){:target="_blank"} 
       </details>
    </details>
