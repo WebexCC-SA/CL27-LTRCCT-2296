@@ -189,7 +189,7 @@ Your mission is to:
 !!! Note
     Since we have overridden **subDuration** and **subMessage** variables at the channel level the <span class="attendee-id-container">**Subflow_<span class="attendee-id-placeholder" data-prefix="Subflow_">Your_Attendee_ID</span></span>** is now being called with these new values. Thus, the caller should hear updated music duration and new message:
     
-    - Repeated two times: 10 seconds of music in queue + our overrided custom message for the subflow ***Thanks for staying with us. Your call will be answered by the next available agent.*** + 10 more seconds of music in queue.
+    - Repeated two times: 10 seconds of music in queue + our overridden custom message for the subflow ***Thanks for staying with us. Your call will be answered by the next available agent.*** + 10 more seconds of music in queue.
     
     - The same message in the main flow: ***We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.***
 
