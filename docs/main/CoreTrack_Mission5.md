@@ -66,9 +66,9 @@ Your mission is to:
 3. Delete connection between **AgentAnswer** and **End Flow** nodes.
 4. Drag and drop **Start Media Stream** node and place it in between **AgentAnswer** and **End Flow** nodes.
    
-   > Connect **AgentAnswer** node to the **Start Media Stream** node.
-   >
-   > Connect **Start Media Stream** node to **End Flow**.
+    > Connect **AgentAnswer** node to the **Start Media Stream** node.
+    >
+    > Connect **Start Media Stream** node to **End Flow**.
 
 5. Validate and publish the flow:
 
@@ -78,7 +78,7 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
    
-   ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
+    ![Profiles](../graphics/Lab1_AI_Agent/3.13.gif)
 
 12. Make sure the flow is still mapped to your **Entry Point**. Return to Control Hub to assign the Flow to your **Channel (Entry Point)**. Go to **Entry Points**, search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
 13. Click on **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel**
