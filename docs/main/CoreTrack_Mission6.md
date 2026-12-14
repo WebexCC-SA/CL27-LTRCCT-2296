@@ -73,14 +73,14 @@ Your mission is to:
 
 9. Click on any empty place at flow canvas and make sure you see **General Settings** appeared on the right pane. The scroll down to the **Variable Definition** section and add the following two **Flow Variables** by pressing **Add Flow Variable** button:
 
-    > - Name: **subflowDuration**
+    > - Name: **subflowDuration**<span class="copy-static" data-copy-text="subflowDuration"><span class="copy" title="Click to copy!"></span></span>
     > - Variable Type: **Integer**
     > - Default Value: **5**
     > - Turn on the toggle **Enable External Override**. Make sure **Resource Type** is set as **None (default)**
     > <br/><br>
-    > - Name: **subflowMessage**
+    > - Name: **subflowMessage**<span class="copy-static" data-copy-text="subflowMessage"><span class="copy" title="Click to copy!"></span></span>
     > - Variable Type: **String**
-    > - Default Value: **Thanks for your patience. Please hold on while we find an expert for you.**
+    > - Default Value: **Thanks for your patience. Please hold on while we find an expert for you.**<span class="copy-static" data-copy-text="Thanks for your patience. Please hold on while we find an expert for you."><span class="copy" title="Click to copy!"></span></span>
     > - Turn on the toggle **Enable External Override**. Make sure **Resource Type** is set as **None (default)**
 
     ![profiles](../graphics/Lab1/L1M8_Create_Flow_Vars.gif)
@@ -104,17 +104,17 @@ Your mission is to:
     Scroll down to the **Subflow Input Variables** section and configure the following mapping:
     
     >
-    > - Current flow variable: **subflowDuration**
+    > - Current flow variable: **subflowDuration**<span class="copy-static" data-copy-text="subflowDuration"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Subflow Input Variable: **musicDuration**
+    > - Subflow Input Variable: **musicDuration**<span class="copy-static" data-copy-text="musicDuration"><span class="copy" title="Click to copy!"></span></span>
     >
     
     Press **Add New** button to configure the mapping for the second variable:
 
     >
-    > - Current flow variable: **subflowMessage**
+    > - Current flow variable: **subflowMessage**<span class="copy-static" data-copy-text="subflowMessage"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Subflow Input Variable: **queueMessage**
+    > - Subflow Input Variable: **queueMessage**<span class="copy-static" data-copy-text="queueMessage"><span class="copy" title="Click to copy!"></span></span>
 
     ![profiles](../graphics/Lab1/L1M8_Map_Subflow_Vars.gif)
 
@@ -159,9 +159,9 @@ Your mission is to:
 2. Navigate to **Channels** in the left pane. Search for your channel **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>** and click on it.
 3. Scroll down to the **Entry point settings** section and look at **Override flow settings** part of it. You should see two variables there:
 
-    > - **subDuration**
+    > - **subflowDuration**
     >
-    > - **subMessage**
+    > - **subflowMessage**
 
 4. Modify these variables in the following way and save changes.
 
@@ -169,7 +169,7 @@ Your mission is to:
 
     > - Turn on **Override value** toggle in the **Value** column.
     >
-    > - Set new value as **10**.
+    > - Set new value as **10**<span class="copy-static" data-copy-text="10"><span class="copy" title="Click to copy!"></span></span>.
     >
 
     Variable **subflowMessage**:<br/>
@@ -177,7 +177,7 @@ Your mission is to:
     >
     > - Turn on **Override value** toggle in the **Value** column.
     >
-    > - Set new value as ***Thanks for staying with us. Your call will be answered by the next available agent.***.
+    > - Set new value as ***Thanks for staying with us. Your call will be answered by the next available agent.***<span class="copy-static" data-copy-text="Thanks for staying with us. Your call will be answered by the next available agent."><span class="copy" title="Click to copy!"></span></span>
 
     !!! Note
         Please keep in mind that there is **no need to validate and publish your flow** one more time after you have overridden flow variables at the channel level.
