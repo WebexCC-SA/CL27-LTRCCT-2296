@@ -41,10 +41,6 @@ The Debug Tool is an essential feature in the Webex Contact Center Flow Designer
     > 
     > 2. Filter by **Date Range** and by **Label**
 
-    !!! Note
-        You might see an alert as on the following screenshot. Click refresh button to reload the diagram. 
-        ![profiles](../graphics/Lab1/DebugRefresh.jpg)       
-
 3. Observe the execution path, with visual indicators highlighting the flow nodes being executed. You can switch between Event Flows and Main Flows to see all nodes executed.
 4. By clicking on each activity name you will see it's details. ***Examples: Entry point ID, Flow Label, DNIS, selected Business Hours, also TTS value and what events were triggered.***
 
