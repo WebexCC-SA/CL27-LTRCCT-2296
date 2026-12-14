@@ -86,7 +86,7 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 1. Open [**Developer Portal**](https://developer.webex.com/){:target="_blank"} and click on **Sign In**. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. You will see another login screen where you may need to enter the email address again and the password provided to you.
 
-2. Click on the little arrow next to **Documentation**, choose **Webex Contact Center** under **Customer Experience** section. 
+2. Click on the little arrow next to **Documentation** dropdown menu, then select choose **Webex Contact Center** under **Customer Experience** section. 
 
     ![profiles](../graphics/Lab2/DevPortalLogin.gif)
 
@@ -100,17 +100,20 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_TryOut.gif)
 
-5. Clear **Request Body** content. Paste the following body and replace the **\<Your_Attendee_ID\>** with your 3-digit **Attendee ID**. Then scroll down and click on **Run**.
+5. On the right-hand side you find **Configuration** section where you need to fill the following:
+    
+    >
+    > **orgid** is auto-populated based on your admin user login.
+    >  
+    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+    >
+    > - parentType: **ORGANIZATION**
+    >
+    > You can leave other fields as they are. 
 
-    > 
-    > Request Body:
-    ``` JSON
-    {
-        "name": "AddressBook_<Your_Attendee_ID>",
-        "parentType": "ORGANIZATION"
-    }
-    ```
-    > 
+6. Scroll to the bottom and click **Run**. If everything is set correctly you should get **Response: 201**.
+    
+    >
     > Example of the expected response: **201 Response**
     ``` JSON
     {
@@ -126,32 +129,30 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_AddressBookCreate.gif)
 
-6. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"} and navigate to **Address Book** under **Desktop Experience Section**. Locate your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+7. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"} and navigate to **Address Book** under **Desktop Experience Section**. Locate your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
 
-7. You should see your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. There are still no Address Book entries so let's add them.
+8. You should see your new created **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. There are still no Address Book entries so let's add them.
 
-8. On the same **Address Book** configuration page, copy the **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into notepad.
+9. On the same **Address Book** configuration page, copy the **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into notepad.
 
     ![profiles](../graphics/Lab2/DevPortal_VerifyAB.gif)
 
-9. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
+10. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
 
-    ![profiles](../graphics/Lab2/DevPortal_gotoABEntry.gif)
+11. Click on **Create a new Address Book Entry**
 
-10. Click on **Create a new Address Book Entry**, then click on **Request Body (JSON)** on the right. 
-
-11. In the **Parameters** section paste **addressBookId** you copied on **Step 8** of the current mission.
-
-12. Clear **Request Body** content and paste the following body, then scroll down click on **Run** button.
-
-    > 
-    > Request Body:
-    ``` JSON
-    {
-      "name": "TAC Number",
-      "number": "+14085267209"
-    }
-    ```
+12. On the right-hand side you find **Configuration** section where you need to fill the following:
+    
+    >
+    > - **orgid** is auto-populated based on your admin user login.
+    >  
+    > - addressBookId: <span style="color: red;"> paste addressBookId you copied on <strong>step 9</strong></span>
+    >
+    > - name: **TAC Support**<span class="copy-static" data-copy-text="TAC Support"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > - number: **+14085267209**<span class="copy-static" data-copy-text="+14085267209"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > You can leave other fields as they are. 
     >
     > Example of the expected Response: **201 Response**
     ``` JSON
@@ -168,9 +169,11 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
     ![profiles](../graphics/Lab2/DevPortal_CreateABEntry.gif)
 
-13. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page.
+13. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. 
 
-15. You should see your new created **Entry List** with Name **TAC Number** and Contact Number **+14085267209**.
+14. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
+
+15. You should see your new created **Entry List** with name **TAC Number** and Contact Number **+14085267209**.
 
     ![profiles](../graphics/Lab2/DevPortal_VerifyABEntry.gif)
 
@@ -180,14 +183,15 @@ APIs streamline operations by automating tasks, integrating systems, and enhanci
 
 We will retrieve information about your newly created address book using a GET API call.
 
-1. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
+1. Switch back to **Developer Portal** and select **Address Book** again from left menu pane.
 
-2. Locate and open **Get specific Address Book by ID**, then switch to **Parameters** section on the right.
+2. Locate and click on **Get specific Address Book by ID**.
 
-    ![profiles](../graphics/Lab2/DevPortal_GET_Entry1.gif)
+3. In **Configuration** section fill the following:
 
-3. Paste the same **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** **ID** into **id** field of the **Parameters** section. You can quickly copy it by switching back to Control Hub. Then click **Run** at the bottom.
-
+    > - **orgid** is auto-populated based on your admin user login.
+    >  
+    > - Id: <span style="color: red;"> paste addressBookId you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
     >
     > Example of the expected Response: **200 Response**
     ``` JSON
@@ -200,36 +204,39 @@ We will retrieve information about your newly created address book using a GET A
       "lastUpdatedTime": 1738773007000
     }
     ```
-    ![profiles](../graphics/Lab2/DevPortal_GET_Entry2.gif)
+    ![profiles](../graphics/Lab2/DevPortal_GET_Entry1.gif)
 
+4. At this step the description of the address book is empty.
 
 ### Update Address Book Description
 
-1. Switch to **Developer Portal** and select **Address Book** again from left menu pane.
+We are going to update address book description via PUT API Call.
 
-2. Locate and open **Update specific Address Book by ID**, then switch to **Parameters** section on the right.
+2. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
 
     ![profiles](../graphics/Lab2/DevPortal_PUT_ABNavigate.gif)
 
-3. Paste the same ID of your **AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>** into **id** cell of **Parameters** section. You can quickly copy **ID** of your address book by switching back to Control Hub. 
 
-4. Clear **Request Body** content and paste the following body. Then click **Run**.
+3. In **Configuration** section fill the following:
     
-    > Replace value ***YourAddressBook_Name*** to your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
     >
-    > Replace ***YouAddressBook_ID*** to actual **ID** of your AddressBook_<span class="attendee-id-placeholder">AddressBook_</span>
+    > - **orgid** is auto-populated based on your admin user login.
+    >  
+    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span>
     > 
-    > Request Body:
-    ``` JSON
-    {
-      "name": "YourAddressBook_Name",
-      "id": "YouAddressBook_ID",
-      "parentType": "ORGANIZATION",
-      "description": "Testing PUT requests from Developer Portal"
-    }
-    ```
+    >> Make sure you add Address Book Id 2 times respecfully ID fields as shown in the video example below.
+    >
+    > - id: <span style="color: red;"> Paste Address Book Id you copied on step 9 of <strong>Create a New Address Book</strong> part of this mission.</span><br>
     > 
-    > Example of the expected Response: **200 Response**
+    > - name: **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+    >
+    > - description: **Testing PUT requests from Developer Portal**<span class="copy-static" data-copy-text="Testing PUT requests from Developer Portal"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > - parentType: **ORGANIZATION**
+    >
+    >
+    >Example of the expected Response: **200 Response**
+    
     ``` JSON
     {
       "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
@@ -243,7 +250,9 @@ We will retrieve information about your newly created address book using a GET A
     }
     ```
 
-5. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and **refresh** the page to validate updated **Description** field.
+5. Switch to [Webex Control Hub](https://admin.webex.com){:target="\_blank"}. Open the configuration page of your **<span class="attendee-id-container">AddressBook_<span class="attendee-id-placeholder" data-prefix="AddressBook_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+
+6. Either re-enter the page by switching to any other configuration menu and return back to the address book or **refresh** the page.
 
 ![profiles](../graphics/Lab2/DevPortal_PUT_ABDescription.gif)
 

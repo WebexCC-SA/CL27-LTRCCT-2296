@@ -116,13 +116,14 @@ nav:
       - Conclusion: ./main/CoreTrack_Conclusion.md
   - API TRACK:
       - Lab Guide:
-            - "Mission 2: Introduction to Developer Portal": ./main/APITrack_DeveloperPortal.md
-            - "Mission 3: Emergency config change": ./main/APITrack_Mission1.md
-            - "Mission 4: Routing facilitation": ./main/APITrack_Mission2.md 
-            - "Mission 5: Last Agent Routing": ./main/APITrack_Mission3.md
-            - "Mission 6: Routing Returning Callers": ./main/APITrack_Mission4.md
-            - "Mission 7: Personalized Customer Notification with Functions": ./main/APITrack_Mission5.md
-            - "Mission 8: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_Mission6_Function2.md
+            - "Mission 1: Introduction to Developer Portal": ./main/APITrack_DeveloperPortal_M1.md
+            - "Mission 2: Emergency config change": ./main/APITrack_M2.md
+            - "Mission 3: Routing facilitation": ./main/APITrack_M3.md 
+            - "Mission 4: Last Agent Routing": ./main/APITrack_M4.md
+            - "Mission 5: Routing Returning Callers": ./main/APITrack_M5.md
+            - "Mission 6: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_M6_Func2.md
+##            - "Mission 7: Personalized AI Routing": ./main/APITrack_M7.md
+##            - "Mission 3: Flow DataSet": ./main/APITrack_M8.md #(source https://webexcc-sa.github.io/LAB-21177/Excercise5/)
       - Conclusion: ./main/APITrack_Conclusion.md
   - AI FLOW TRACK:
       - Lab Guide:
