@@ -171,7 +171,7 @@ Your mission is to:
     >
     > - Text-to-Speech Message: ***Something went wrong. Please check your configuration and try again.***<span class="copy-static" data-copy-text="Something went wrong. Please check your configuration and try again."><span class="copy" title="Click to copy!"></span></span>
     
-12. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
+12. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 10** and **11** to that node.
 
     ![Profiles](../graphics/Lab2/BM1-8-PlayNotOK.gif)
     
