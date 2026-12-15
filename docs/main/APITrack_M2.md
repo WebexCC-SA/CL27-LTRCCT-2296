@@ -173,8 +173,6 @@ Your mission is to:
     
 12. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 10** and **11** to that node.
 
-    ![Profiles](../graphics/Lab2/BM1-8-PlayNotOK.gif)
-    
 13. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -182,10 +180,10 @@ Your mission is to:
     > - If there are no **Flow Errors** after validation is complete, click on **Publish Flow** next to it.
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
-    
+  
 14. Map your flow to your inbound channel
     
-    > - Navigate to Control Hub > Contact Center > Channels
+    > - Navigate to Control Hub > Contact Center > Entry Points
     > 
     > - Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     > 
@@ -195,18 +193,21 @@ Your mission is to:
     > 
     > - Click **Save** in the lower right corner of the screen
 
+     ![Profiles](../graphics/Lab2/BM1-8-EM-FL_Validate.gif) 
 
 ## Testing
    
 1. Open your Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and make sure Default Value is set to **False**
     
-2. Make a call to your Support Number, when asked provide a pin code 1111# and listen the next message:
+2. Make a call to your Support Number, when asked provide a pin code ***1111#*** and listen the next message:
 
     > a. If ***"You have successfully modified your emergency configuration."***<span class="copy-static" data-copy-text="You have successfully modified your emergency configuration."><span class="copy" title="Click to copy!"></span></span> you're good to proceed with step 3.
     >
     > b. If ***"Something went wrong. Please check your configuration and try again."***<span class="copy-static" data-copy-text="Something went wrong. Please check your configuration and try again."><span class="copy" title="Click to copy!"></span></span> then before proceeding you need to fix your flow. Call the instructor for assistance.
 
 3. Open your Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** again, refresh the page if it was opened and make sure **Default Value** is now set to True.
+
+     ![Profiles](../graphics/Lab2/BM1-GV_Validate.gif) 
 
 4. Now, let’s get to the fun part. Open the **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** we created in **Mission 1** of **Core track**, make sure **Edit** toggle is **ON**.
 
