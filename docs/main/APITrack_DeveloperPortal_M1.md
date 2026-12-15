@@ -214,9 +214,6 @@ We are going to update address book description via PUT API Call.
 
 2. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
 
-    ![profiles](../graphics/Lab2/DevPortal_PUT_ABNavigate.gif)
-
-
 3. In **Configuration** section fill the following:
     
     >
@@ -265,9 +262,9 @@ We are going to update address book description via PUT API Call.
     If you need to convert a regular date/time into Epoch format or vice versa, you can use this online converter: [https://www.epochconverter.com/](https://www.epochconverter.com/){:target="_blank"}</br>
     Ensure that your queries and filters use the correct time format to retrieve accurate results.
 
-1. Switch to **Developer Portal** then locate and select **Data** then select **Search** from **API REFERENCE** menu
+1. Switch to **Developer Portal**. From **API REFERENCE** menu locate and select **Data** then expand **Search**.
 
-2. Click on **Search tasks** and then switch to **Try Out** tab
+2. Click on **Search** and then switch to **Try Out** tab
 
 3. Make sure **Authorization** toggle to *Use personal access token* is **ON**
   ![profiles](../graphics/Lab2/DevPortal_SearchAPI1.gif)
@@ -281,13 +278,13 @@ We are going to update address book description via PUT API Call.
       #Global CAD Variables: Usage of taskDetails Object to retrieve the Value of Global Variables
       taskDetails(
         # NOTE: from and to are mandatory arguments that take the Epoch timestamp in milliseconds
-        from: 1767864600000 #This can be set to Date.now() - (days * 24 * 60 * 60 * 1000) for lookback in days
-        to: 1767868200000 #This can be set to Date.now() in millis
+        from: 1797321600000 #This can be set to Date.now() - (days * 24 * 60 * 60 * 1000) for lookback in days
+        to: 1797327030000 #This can be set to Date.now() in millis
         filter: {
           #Filter the type of Task
           and: [
             { channelType: { equals: telephony } } #Telephony calls only
-            { origin: { equals: "+31204854646" } } #Customer ANI
+            { origin: { equals: "+14402308306" } } #Customer ANI
             { status: { equals: "ended" } } #Final Disposition
             { direction: { equals: "inbound" } } #Inbound call only
             { isActive: { equals: false } } #Resolved call only
@@ -319,11 +316,11 @@ We are going to update address book description via PUT API Call.
     !!! Note
         Current query is configured to search calls with following details from Analyzer database:
 
-        1. Time range set to 1 hour: From **Thursday, January 8, 2026 10:30:00 AM** to **11:30:00 AM**.
+        1. Time range set to 30 minutes: From **Tuesday, December 15, 2026 09:00:00 AM** to **09:30:00 AM UTC**.
 
         2. Telephony inbound calls only.
 
-        3. Calls only from **+31204854646**.
+        3. Calls only from **+14402308306**.
 
         4. Ended calls only.
 
