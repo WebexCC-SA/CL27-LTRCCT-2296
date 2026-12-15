@@ -54,15 +54,20 @@ Your mission is to:
     
     ![Profiles](../graphics/Lab2/BM1-1-GV_Creation.gif)
 
+EM-FL_Create_StartFresh.gif
 
 2. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
-3. Select **Start Fresh** and give it a name **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Then click **Create Flow**.
+3. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
+
+4. Give it a name **<span class="attendee-id-container">EmergencyFlow_<span class="attendee-id-placeholder" data-prefix="EmergencyFlow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as a channel type, then click **Create Flow**.
     
-    The flow canvas with the initial **NewPhoneContact** node will load when a flow is created.
+    The flow canvas with the initial **Start Flow** node will load when a flow is created.
     
-4. Add a **Collect Digits** node:
+    ![Profiles](../graphics/Lab2/EM-FL_Create_StartFresh.gif)
+
+5. Add a **Collect Digits** node:
     
-    > - Click on it, navigate to the node settings on the right and rename the **Activity Label** of the node to **CollectPIN**
+    > - Click on it, navigate to the node settings on the right and rename the **Activity Label** of the node to **CollectPIN**<span class="copy-static" data-copy-text="CollectPIN"><span class="copy" title="Click to copy!"></span></span>
     >
     > - Connect the **New Phone Contact** output node edge to this **Collect Digits** node
     >
