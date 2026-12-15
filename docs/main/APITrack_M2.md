@@ -218,20 +218,17 @@ Your mission is to:
     
 6. Add **Condition** node: 
     
-    > - Delete the connection between **NewPhoneContact** node and **Set Variable** node at the beginning of the flow
+    > - Delete the connection between **Start Flow** node and **Set Variable** node at the beginning of the flow
     >
-    > - Connect the output node edge of the **NewPhoneContact** node to **Condition** node
+    > - Connect the output node edge of the **Start Flow** node to **Condition** node
     > 
     > - Connect the output False node edge from the **Condition** node to **Set Variable** node
     > 
-    > - In the Expression section write an expression <span class="attendee-id-container">***{{EmergencyGV_<span class="attendee-id-placeholder">Your_Attendee_ID</span> == true}}***<span class="copy" title="Click to copy!"></span></span>
+    > - In the Expression section write an expression <span class="attendee-id-container">{{EmergencyGV_<span class="attendee-id-placeholder" data-prefix="{{EmergencyGV_" data-suffix=" == true}}">Your_Attendee_ID</span> == true}}<span class="copy" title="Click to copy!"></span></span>
 
     <details><summary>Optional</summary>You can Verify the expresion result by Clicking on **Test Expression** icon in the Expresion section.</details>
 
-    !!! Note
-        Depending on which Track you have followed after the Core Track, you may have **NewPhoneContact** connected either to **FeedbackSet** node or to **SetVariable** node. Remove this connection and add a **Condition** node in between.
-
-    ![Profiles](../graphics/Lab2/BM1-Test5-GV.gif)
+    ![Profiles](../graphics/Lab2/BM1-Main_Condition-GV.gif)
 
 7. Add a **Play Message** node and **Disconnect Contact** node.
     
@@ -247,14 +244,8 @@ Your mission is to:
     > 
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     > 
-    > - Click the **Add Text-to-Speech Message** button
-    > 
-    > - Delete the selection for Audio File
-    > 
     > - Text-to-Speech Message: ***Sorry, Emergency flow has been enabled. All operators have been evacuated. Please call later.***<span class="copy-static" data-copy-text="Sorry, Emergency flow has been enabled. All operators have been evacuated. Please call later."><span class="copy" title="Click to copy!"></span></span>
     
-    ![Profiles](../graphics/Lab2/BM1-Test6-GV.gif)
-
 8. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -263,9 +254,11 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
 
+    ![Profiles](../graphics/Lab2/BM1-Main_Condition-GV2.gif)
+
 9. Because we are using only one number to make calls we need to map your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** back to the **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     
-    > - Navigate to Control Hub > Contact Center > Channels
+    > - Navigate to Control Hub > Contact Center > Entry Points
     >
     > - Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     >
@@ -275,8 +268,9 @@ Your mission is to:
     >
     > - Click **Save** in the lower right corner of the screen
     
+    ![Profiles](../graphics/Lab2/BM1-Main_GV_true.gif)
 
-10. Make a call and you should hear the message we configured on **Step 7**.
+10. Make a call. You should hear the message we configured on **Step 7**.
     
 11. Revert the Global Variable value from **True** to **False** in Control Hub and click **Save**.
 
