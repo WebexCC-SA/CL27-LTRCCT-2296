@@ -109,7 +109,11 @@ Your mission is to:
     > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{GLOBAL_VARIABLE_ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{GLOBAL_VARIABLE_ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{GLOBAL_VARIABLE_ID}*** with Global Variable ID you created in **Step 1** of this mission.
     >
     > - Method: **PUT**
-    >
+    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq1.gif)
+
+7. While staying on the same HTTP_Request node, scroll down to **Content type** and perform additional node configuration:
+
+
     > - Content Type: **Application/JSON**
     >
     > - Request Body (<span style="color: red;">[Important!]</span> Replace the value of **id** and **name** parameters below by the proper ones created in step 1 above):
@@ -132,10 +136,10 @@ Your mission is to:
     !!! Note
         In Request body we are going to change Default Value of Global Variable **EmergencyGV_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**  from ***false*** to ***true***
 
-    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq.gif)
+    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq2.gif)
 
     
-7. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
+8. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
     
     >
     > - Activity Label: **HTTPStatusCode**<span class="copy-static" data-copy-text="HTTPStatusCode"><span class="copy" title="Click to copy!"></span></span>
@@ -147,7 +151,7 @@ Your mission is to:
     ![Profiles](../graphics/Lab2/BM1-7-HTTPStatus.gif)
 
     
-8. Add a **Play Message** node 
+9. Add a **Play Message** node 
     
     > - Connect the **HTTPStatusCode** TRUE output node edge to this **Play Message** node
     >
@@ -163,7 +167,7 @@ Your mission is to:
     
     ![Profiles](../graphics/Lab2/BM1-9-PlayOK.gif)
     
-9. Add another **Play Message** node
+10. Add another **Play Message** node
 
     > - Connect the **HTTPStatusCode** FALSE output node edge to this **Play Message** node
     >
@@ -179,11 +183,11 @@ Your mission is to:
     >
     > - Text-to-Speech Message: ***Something went wrong. Please check your configuration and try again.***<span class="copy-static" data-copy-text="Something went wrong. Please check your configuration and try again."><span class="copy" title="Click to copy!"></span></span>
     
-10. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
+11. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
 
     ![Profiles](../graphics/Lab2/BM1-8-PlayNotOK.gif)
     
-11. Validate and publish the flow:
+12. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -191,7 +195,7 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
     
-12. Map your flow to your inbound channel
+13. Map your flow to your inbound channel
     
     > - Navigate to Control Hub > Contact Center > Channels
     > 
