@@ -214,9 +214,6 @@ We are going to update address book description via PUT API Call.
 
 2. In the same **Address Book** end point configuration list locate and open **Update specific Address Book by ID**.
 
-    ![profiles](../graphics/Lab2/DevPortal_PUT_ABNavigate.gif)
-
-
 3. In **Configuration** section fill the following:
     
     >
