@@ -75,17 +75,13 @@ Your mission is to:
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
     > - Text-to-Speech Message: ***Please enter 4 digits pin code to activate emergency flow.***<span class="copy-static" data-copy-text="Please enter 4 digits pin code to activate emergency flow."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > - Delete the **Audio File** element above **Text-to-Speech Message** field
     >
     > - Set checkbox in **Make Prompt Interruptible**
     
     ![Profiles](../graphics/Lab2/BM1-3-Collect_PIN.gif)
     
-5. Add **Condition** node:
+6. Add **Condition** node:
   
     > - Activity Label: **PIN_Check**<span class="copy-static" data-copy-text="PIN_Check"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -97,7 +93,7 @@ Your mission is to:
         
     ![Profiles](../graphics/Lab2/BM1-4-PIN_Expresion.gif)
     
-6. Add **HTTP Request** node. We are going to use [**Update Global Variable API PUT**](https://developer.webex.com/webex-contact-center/docs/api/v1/global-variables/update-specific-global-variable-by-id){:target="_blank"} request in the node configuration. 
+7. Add **HTTP Request** node. We are going to use [**Update Global Variable API PUT**](https://developer.webex.com/webex-contact-center/docs/api/v1/global-variables/update-specific-global-variable-by-id){:target="_blank"} request in the node configuration. 
 
     > 
     > - Activity Label: **HTTP_PUT**<span class="copy-static" data-copy-text="HTTP_PUT"><span class="copy" title="Click to copy!"></span></span>
@@ -108,10 +104,10 @@ Your mission is to:
     >
     > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{GLOBAL_VARIABLE_ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{GLOBAL_VARIABLE_ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{GLOBAL_VARIABLE_ID}*** with Global Variable ID you created in **Step 1** of this mission.
     >
-    > - Method: **PUT**
+    > - Method: **PUT**<br>
     ![Profiles](../graphics/Lab2/BM1-6-HTTPReq1.gif)
 
-7. While staying on the same HTTP_Request node, scroll down to **Content type** and perform additional node configuration:
+8. While staying on the same **HTTP Request** node, scroll down to **Content type** and perform additional node configuration:
 
 
     > - Content Type: **Application/JSON**
@@ -139,7 +135,7 @@ Your mission is to:
     ![Profiles](../graphics/Lab2/BM1-6-HTTPReq2.gif)
 
     
-8. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
+9. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
     
     >
     > - Activity Label: **HTTPStatusCode**<span class="copy-static" data-copy-text="HTTPStatusCode"><span class="copy" title="Click to copy!"></span></span>
@@ -151,7 +147,7 @@ Your mission is to:
     ![Profiles](../graphics/Lab2/BM1-7-HTTPStatus.gif)
 
     
-9. Add a **Play Message** node 
+10. Add a **Play Message** node 
     
     > - Connect the **HTTPStatusCode** TRUE output node edge to this **Play Message** node
     >
@@ -159,15 +155,11 @@ Your mission is to:
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: ***You have successfully modified your emergency configuration.***<span class="copy-static" data-copy-text="You have successfully modified your emergency configuration."><span class="copy" title="Click to copy!"></span></span>
     
     ![Profiles](../graphics/Lab2/BM1-9-PlayOK.gif)
     
-10. Add another **Play Message** node
+11. Add another **Play Message** node
 
     > - Connect the **HTTPStatusCode** FALSE output node edge to this **Play Message** node
     >
@@ -177,17 +169,13 @@ Your mission is to:
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: ***Something went wrong. Please check your configuration and try again.***<span class="copy-static" data-copy-text="Something went wrong. Please check your configuration and try again."><span class="copy" title="Click to copy!"></span></span>
     
-11. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
+12. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
 
     ![Profiles](../graphics/Lab2/BM1-8-PlayNotOK.gif)
     
-12. Validate and publish the flow:
+13. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -195,7 +183,7 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
     
-13. Map your flow to your inbound channel
+14. Map your flow to your inbound channel
     
     > - Navigate to Control Hub > Contact Center > Channels
     > 
