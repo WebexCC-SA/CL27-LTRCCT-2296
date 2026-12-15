@@ -54,8 +54,6 @@ Your mission is to:
     
     ![Profiles](../graphics/Lab2/BM1-1-GV_Creation.gif)
 
-EM-FL_Create_StartFresh.gif
-
 2. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
 3. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
 
@@ -123,8 +121,8 @@ EM-FL_Create_StartFresh.gif
         "variableType": "Boolean",
         "defaultValue": "true",
         "desktopLabel": "",
-        "id": "Your Global Variable ID created in step 1",
-        "name": "Your Global Variable Name created in step 1",
+        "id": <span style="color: purple;">Your Global Variable ID created in step 1</span>,
+        "name": <span style="color: purple;">Your Global Variable Name created in step 1</span>,
         "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "reportable": false,
         "version": 1
