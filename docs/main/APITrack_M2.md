@@ -122,7 +122,7 @@ Your mission is to:
         "defaultValue": "true",
         "desktopLabel": "",
         "id": "<GLOBAL_VARIABLE_ID_FROM_STEP_1>",
-        "name": "<GLOBAL_VARIABLE_NAME_FROM_STEP_1>"
+        "name": "<GLOBAL_VARIABLE_NAME_FROM_STEP_1>",
         "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "reportable": false,
         "version": 1
