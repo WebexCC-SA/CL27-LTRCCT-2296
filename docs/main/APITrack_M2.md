@@ -106,7 +106,7 @@ Your mission is to:
     > 
     > - Connector: **WxCC_API**
     >
-    > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{ID}*** with Global Variable ID you created in **Step 1** of this mission.
+    > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{GLOBAL_VARIABLE_ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{GLOBAL_VARIABLE_ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{GLOBAL_VARIABLE_ID}*** with Global Variable ID you created in **Step 1** of this mission.
     >
     > - Method: **PUT**
     >
@@ -121,8 +121,8 @@ Your mission is to:
         "variableType": "Boolean",
         "defaultValue": "true",
         "desktopLabel": "",
-        "id": <span style="color: purple;">Your Global Variable ID created in step 1</span>,
-        "name": <span style="color: purple;">Your Global Variable Name created in step 1</span>,
+        "id": "<GLOBAL_VARIABLE_ID_FROM_STEP_1>",
+        "name": "<GLOBAL_VARIABLE_NAME_FROM_STEP_1>"
         "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "reportable": false,
         "version": 1
