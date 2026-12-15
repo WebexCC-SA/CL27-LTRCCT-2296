@@ -183,10 +183,224 @@ Your mission is to:
         - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
         - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
 
-5. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account.
+5. Log in to [Webex Contact Center Developer Portal](https://developer.webex.com/webex-contact-center/docs/webex-contact-center){:target="_blank"} by using your admin account **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**
+
+    ![Work Item - Login to Webex Developer Portal](../graphics/Common/Common_Login_Webex_Developer_Portal.gif)
+
+6. Navigate to [Create Task API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} of **Webex Contact Center Developer Portal** and make sure you signed in with your admin account.
 
     !!! Note
-        - As mentioned at the beginning of this mission, we will use **Create Task** API to initiate a new Work Item task via Webex CC API on behalf of external system (for example, CRM) and trigger Webex CC flow that defines task handling logic.
+        - As mentioned at the beginning of this mission, we will use **Create Task** API to initiate a new Work Item task via Webex CC API on behalf of external system (for example, CRM) and trigger Webex CC flow that defines task processing logic.
         - Also, we will use **Append Task Message** API to update an existing Work Item task and change its parameters. For example, in real environment, after the agent complete necessary changes in CRM, it can update task in Webex CC.
         
         In other words, we will use **Create Task** and **Append Task Message** API to simulate Work Item task creation and update from CRM.
+
+    Firstly, let's create a new Work Item task on behalf of the external CRM, which sends the following parameters to Webex Contact Center:
+
+    > - Customer Name
+    >
+    > - Customer Email
+    >
+    > - Order Number
+    >
+    > - Order Priority
+    >
+    > - Order Status
+    
+    - Go to the **Configuration** window on the right-hand side and switch from **Request Body (Form)** to **Request Body (JSON)** tab.
+    - Copy the JSON body below, modify necessary parameters and paste it to **Request Body (JSON)** tab.
+
+    !!! Note
+        Please replace the following parameters in JSON body below before executing API request:
+
+        - **<The email from your Webex CC lab admin account\>** - **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy"></span></span>**
+        - **<Current time in EPOCH format with milliseconds\>** - use [Epoch Converter](https://www.epochconverter.com/){:target="_blank"} to get the timestamp in the proper format. For example, **1796330969000** for December 3, 2026 at 8:49:29 PM UTC.
+
+    ``` JSON
+    {
+        "origin": {
+            "address": "email@example.com",
+            "name": "Customer Inc.",
+            "type": "customerAddress"
+        },
+        "destination": {
+            "address": "<The email from your Webex CC lab admin account>",
+	        "name": "Webex Work Item Inc.",
+            "type": "businessAddress"
+        },
+        "channelProperties": {
+            "channelType": "workItem",
+            "channel": "Common_Work_Item_Channel",
+            "message": {
+                "direction": "inbound",
+                "type": "work-item-form",
+                "workItemData": {
+                    "customerName": "John Doe",
+                    "customerEmail": "jdoe@customer.com",
+                    "orderNumber": "123456",
+		            "orderPriority": "High",
+                    "orderStatus": "Booked"
+                },
+                "timestampEpoch": \<Current time in EPOCH format with milliseconds\>
+            }
+        }
+    }
+    ```    
+
+    > **<details><summary>Example of Create Task API request</summary>**
+    >
+    > Here is the example of **Create Task API** request JSON body for attendee ID **113**:
+    >
+      ``` JSON
+      {
+        "origin": {
+            "address": "email@example.com",
+            "name": "Customer Inc.",
+            "type": "customerAddress"
+        },
+        "destination": {
+            "address": "wxcclabs+admin_ID113@gmail.com",
+	        "name": "Webex Work Item Inc.",
+            "type": "businessAddress"
+        },
+        "channelProperties": {
+            "channelType": "workItem",
+            "channel": "Common_Work_Item_Channel",
+            "message": {
+                "direction": "inbound",
+                "type": "work-item-form",
+                "workItemData": {
+                    "customerName": "John Doe",
+                    "customerEmail": "jdoe@customer.com",
+                    "orderNumber": "123456",
+		            "orderPriority": "High",
+                    "orderStatus": "Booked"
+                },
+                "timestampEpoch": 1797246802000
+            }
+        }
+      }
+      ```
+    >
+    > </details>
+
+    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
+    - Return to **Create Task** API browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
+    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
+    - Scroll down and press the **Run** button.
+
+    ![BYOC Channel - Create Task](../graphics/Digital_Track/Work_Item_Create_Task.gif)
+
+    - Make sure your task has been successfully created, and you received **Response code - 201**.
+    - <span style="color: red;">Please copy <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from the API response and save it in a notepad, as you will need it to update the task later. If you miss this value, you will not be able to update Work Item task anymore.</span>
+    - <span style="color: green;">For example, the <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from API response below is **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**.</span>
+    
+    > **<details><summary>Example of Create Task API response</summary>**
+    >
+    > Here is the example of a successful **Create Task API** response JSON body with **Task ID** - **ff8d23a1-2743-4b8d-b590-2798b2a39cd3**:
+    >
+      ``` JSON
+      {
+          "meta": {
+              "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
+          },
+          "data": {
+              "id": "ff8d23a1-2743-4b8d-b590-2798b2a39cd3"
+          }
+      }
+      ```
+    >
+    > </details>
+
+7. Switch to the agent desktop browser tab and accept incoming request.
+
+    ![Work Item - Accept Task](../graphics/Digital_Track/Work_Item_Accept_Task.gif)
+
+8. Now, let's assume that the agent completed all necessary actions for provisioning that new order in CRM and order status has been changed from **Booked** to **Provisioned**. In tis scenario CRM should send task update to Webex Contact Center. We will simulate this by calling **Append Task Message API** API with the **orderStatus** - **Provisioned**.
+
+    To do this, navigate to [Append Task Message API](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/append-task-message){:target="_blank"} of **Webex Contact Center Developer Portal**.
+    
+    - Paste **data.id** (also known as **Task ID**) value you copied after triggering the flow into the **taskId** field in the **Configuration** window on the right-hand side.
+    - Switch to **Request Body (JSON)** tab in the same window on the right. Then copy the JSON body below, paste it to **Request Body (JSON)** tab, scroll down and press the **Run** button:
+
+    !!! Note
+        Please replace the following parameters in JSON body below before executing API request:
+
+        - **<Current time in EPOCH format with milliseconds>** - use [Epoch Converter](https://developer.webex.com/webex-contact-center/docs/api/v1/tasks-call-control/create-task){:target="_blank"} to get the timestamp in the proper format. For example, **1795636326000**
+
+    ``` JSON
+    {
+        "channelProperties": {
+            "channelType": "workItem",
+            "channel": "Common_Work_Item_Channel",
+            "message": {
+                "type": "work-item-form",
+                "direction": "inbound",
+                "workItemData": {
+                    "orderStatus": "Provisioned"
+                },
+                "timestampEpoch": \<Current time in EPOCH format with milliseconds\>
+            }
+        }
+    }
+    ```
+
+    > **<details><summary>Example of Append Task API request</summary>**
+    >
+    > Here is the example of **Append Task API** request JSON body with the timestamp **1796673926000**:
+    >
+      ``` JSON
+      {
+          "channelProperties": {
+              "channelType": "workItem",
+              "channel": "Common_Work_Item_Channel",
+              "message": {
+                  "type": "work-item-form",
+                  "direction": "inbound",
+                  "workItemData": {
+                      "orderStatus": "Provisioned"
+                  },
+                  "timestampEpoch": 1797001638000
+              }
+          }
+      }
+      ```
+    >
+    > </details>
+
+    - Go to [Credentials](https://webexcc-sa.github.io/CL27-LTRCCT-2296/Credentials/) page of the lab guide and copy **API Access Token**. 
+    - Return to **Append Task Message** API browser tab, scroll down to **Query Params - Headers** section on the right-hand side.
+    - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
+    - Scroll down and press the **Run** button.
+
+    ![BYOC Channel - Append Task](../graphics/Digital_Track/Work_Item_Append_Task.gif)
+
+    - Make sure your task has been successfully updated, and you received **Response code - 201**.
+    
+    > **<details><summary>Example of Append Task API response</summary>**
+    >
+    > Here is the example of a successful **Append Task API** response JSON body:
+    >
+      ``` JSON
+      {
+          "meta": {
+              "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
+          },
+          "data": {
+              "id": "b5827b26-0f35-4713-b3a0-679696aadd7c"
+          }
+      }
+      ```
+    >
+    > </details>
+
+9. Switch to the agent desktop browser tab and make sure you see the notification about the task has been updated. Then click on the link to refresh task parameters and ensure that **Order Status** has been changed from **Booked** to **Provisioned**.
+
+    ![Work Item - Append Task](../graphics/Digital_Track/Work_Item_Append_Task.gif)
+
+10. Try to update other parameters of the Work Item task via **Append Task Message API** and make sure you see proper notifications for all such updates in the agent desktop. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+
+    ![Work Item - End Task](../graphics/Digital_Track/Work_Item_End_Task.gif)
+
+---
+<p style="text-align:center"><strong>Congratulations, you have successfully completed Work Item mission! 🎉🎉 </strong></p>
