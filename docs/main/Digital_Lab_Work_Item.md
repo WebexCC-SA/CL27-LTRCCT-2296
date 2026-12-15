@@ -47,7 +47,7 @@ Your mission is to:
 
 3. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_Work_Item_Channel** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Work_Item_Flow_<span class="attendee-id-placeholder" data-prefix="Work_Item_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_Work_Item_Channel** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
@@ -63,7 +63,7 @@ Your mission is to:
 
     ![Work Item - Flow - Create Variables](../graphics/Digital_Track/Work_Item_Flow_Create_Variables.gif)
 
-7. Click on **Start Flow** node on the flow canvas, then scroll down to the **Parse settings** section in the node settings window on the right. Press **Add new** button to add new variable and configure the following parameters:
+7. Click on **Start Flow** node on the flow canvas, then scroll down to the **Parse settings** section in the node settings window on the right. Press **+Add parsed variable** button to add a new variable and configure the following parameters:
 
     > - Flow variable: **priority**
     >
@@ -77,8 +77,6 @@ Your mission is to:
 
 8. Add **Case** node from **Flow Control** section of the **Activities** pane on the left to the main flow canvas and set the following node settings:
 
-    > - Activity label: **SendHello**
-    >
     > **Case** section:
     >
     > - Variable (drop-down list): **priority**
@@ -155,7 +153,7 @@ Your mission is to:
 
 14. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Work_Item_Entry_Point">Your_Attendee_ID</span>_Work_Item_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
-    > - Chat routing flow: **Work_Item_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Work item routing flow: **Work_Item_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Version label: **Latest**
 
@@ -241,7 +239,7 @@ Your mission is to:
 		            "orderPriority": "High",
                     "orderStatus": "Booked"
                 },
-                "timestampEpoch": \<Current time in EPOCH format with milliseconds\>
+                "timestampEpoch": "<Current time in EPOCH format with milliseconds>"
             }
         }
     }
@@ -276,7 +274,7 @@ Your mission is to:
 		            "orderPriority": "High",
                     "orderStatus": "Booked"
                 },
-                "timestampEpoch": 1797246802000
+                "timestampEpoch": "1797246802000"
             }
         }
       }
@@ -339,7 +337,7 @@ Your mission is to:
                 "workItemData": {
                     "orderStatus": "Provisioned"
                 },
-                "timestampEpoch": \<Current time in EPOCH format with milliseconds\>
+                "timestampEpoch": "<Current time in EPOCH format with milliseconds>"
             }
         }
     }
@@ -360,7 +358,7 @@ Your mission is to:
                   "workItemData": {
                       "orderStatus": "Provisioned"
                   },
-                  "timestampEpoch": 1797001638000
+                  "timestampEpoch": "1797001638000"
               }
           }
       }
