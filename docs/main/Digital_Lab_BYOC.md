@@ -312,9 +312,9 @@ Your mission is to:
         - As mentioned at the beginning of this mission, we will use **Create Task** API to initiate a new request via custom channel on behalf of customer and trigger Webex CC flow starting a conversation.
         - Also, we will use **Append Task Message** API to append the existing conversation on behalf of customer.
         
-        In other words, we will use **Create Task** and  **Append Task Message** API as tool to simulate sending messages on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
+        In other words, we will use **Create Task** and  **Append Task Message** API as a tool to simulate sending messages on customer's side. For example, if the end customer sent those messages via Instagram, Telegram, LinkedIn or any other application.
 
-6. Firstly, let's initiate a new request on behalf of the end customer to send a message **Hello, I need help with my order.** to Webex CC and trigger the flow we created above.
+    Firstly, let's initiate a new request on behalf of the end customer to send a message **Hello, I need help with my order.** to Webex CC and trigger the flow we created above.
     
     - Go to the **Configuration** window on the right-hand side and switch from **Request Body (Form)** to **Request Body (JSON)** tab.
     - Copy the JSON body below, modify necessary parameters and paste it to **Request Body (JSON)** tab.
@@ -409,11 +409,11 @@ Your mission is to:
     >
     > </details>
 
-7. After your flow receives initial message, it will send message notification to your webhook URL. Then it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. This messages will be sent to your webhook URL as well. Therefore, switch to the webhook website tab in your browser and make sure you see both messages there.
+6. After your flow receives initial message, it will send message notification to your webhook URL. Then it will auto-reply with the message **Hello, Please provide your order number.** that we preconfigured when creating the flow. This messages will be sent to your webhook URL as well. Therefore, switch to the webhook website tab in your browser and make sure you see both messages there.
 
     ![BYOC Channel - Check Create Task](../graphics/Digital_Track/BYOC_Channel_Check_Create_Task.gif)
 
-8. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
+7. Now, let's append an existing conversation with the new message on behalf of the end customer to route it to the queue and engage an agent. We will reply with the text **123456** as an order number.
 
     !!! Note
         In order to simplify lab task and flow logic, we do not make any verification within the flow whether provided values really match customer email and order number format. However, this is a mandatory part of any BYOC implementation in a production environment.
@@ -471,7 +471,7 @@ Your mission is to:
 
     ![BYOC Channel - Append Task](../graphics/Digital_Track/BYOC_Channel_Append_Task.gif)
 
-    - Make sure your task has been successfully created, and you received **Response code - 201**.
+    - Make sure your task has been successfully updated, and you received **Response code - 201**.
     
     > **<details><summary>Example of Append Task API response</summary>**
     >
@@ -490,13 +490,13 @@ Your mission is to:
     >
     > </details>
 
-9. Switch to the agent desktop browser tab and accept incoming request.
+8. Switch to the agent desktop browser tab and accept incoming request.
 
-10. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
+9. Switch to the Webhook website tab in your browser and make sure you see the appended messages with order number there.
 
     ![BYOC Channel - Check Append Task](../graphics/Digital_Track/BYOC_Channel_Check_Append_Task.gif)
 
-11. Send messages from the customer to the agent (via **Append Task Message API**) and vice versa (from the agent desktop) to make sure bidirectional message exchange works correctly. Make sure you see all those messages on the Webhook webpage. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+10. Send messages from the customer to the agent (via **Append Task Message API**) and vice versa (from the agent desktop) to make sure bidirectional message exchange works correctly. Make sure you see all those messages on the Webhook webpage. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
     ![BYOC Channel - End Task](../graphics/Digital_Track/BYOC_Channel_End_Task.gif)
 
