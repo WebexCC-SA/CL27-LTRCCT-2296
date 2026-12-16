@@ -76,12 +76,14 @@ Your mission is to:
     >
     > - Click the **Add Text-to-Speech Message** button
     >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: **Welcome to the advanced routing and API integrations lab.**<span class="copy-static" data-copy-text="Welcome to the advanced routing and API integrations lab."><span class="copy" title="Click to copy!"></span></span>
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_FlowVar+PM.gif)
 
-4. Add an **HTTP Request** node for our query:
+4. Add an **HTTP Request** node for our query. 
+
+    !!!! Note
+        You can expand node configurations to simplify reading settings 
 
     > - Connect the output node edge from the **Play message** node to this node
     > 
@@ -163,6 +165,7 @@ Your mission is to:
     >
     > - Path Expression: `$.data.taskDetails.tasks[0].id`<span class="copy-static" data-copy-text="$.data.taskDetails.tasks[0].id"><span class="copy" title="Click to copy!"></span></span>
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_HTTP_Req.gif)
 
 5.  Add a **Condition** node:
 
@@ -185,14 +188,15 @@ Your mission is to:
     >
     > - Click the **Add Text-to-Speech Message** button
     >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: **It looks like you were just working with an agent and had to call back in. We are prioritizing this call for the next available agent.**<span class="copy-static" data-copy-text="It looks like you were just working with an agent and had to call back in. We are prioritizing this call for the next available agent."><span class="copy" title="Click to copy!"></span></span>
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_Cond+PM.gif)
 
 7.  Add a **Queue Contact** node:
 
     > - Connect the output node edge from the **Play Message** node added in the last step to this node
+    >
+    > - Channel Type: **Voice**
     > 
     > - Select **Static Queue**
     >
@@ -204,6 +208,7 @@ Your mission is to:
     >
     > - Static Priority Value: **P1**
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_QueueP1.gif)
 
 8.  Add a **Subflow** node:
 
@@ -222,19 +227,22 @@ Your mission is to:
 
 9. Add a **Disconnect Contact** node and connect the output node edge from **WaitTreatment** subflow node added at the previous step to this **Disconnect Contact** node.
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_WaitTr.gif)
 
 10. Add one more **Queue Contact** node:
 
     > - Connect the **True** node edge from the **Condition** node to this node
     > 
+    > - Connect the **Output** node edge from this node to the **WaitTreatment** subflow node
+    >
+    > - Channel Type: **Voice**
+    > 
     > - Select **Static Queue**
     >
     > - Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**
-    >
-    > - Connect the **Output** node edge from this node to the **WaitTreatment** subflow node
+
 
     <details><summary>Check your flow</summary>![Profiles](../graphics/Lab2/lab2_ReturnAgentflow.png)</details>
-
 
 11.  Validate and publish the flow:
 
@@ -244,6 +252,7 @@ Your mission is to:
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.  
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_QueueP2.gif)
 
 12. Switch to Control Hub and navigate to **Channels** under Customer Experience Section
   
@@ -255,7 +264,8 @@ Your mission is to:
     >
     > - Click Save in the lower right corner of the screen
 
-
+    ![Profiles](../graphics/Lab2/ReturnAgent_EP_Assign.gif)
+    
 ## Testing
 
 1. Your Agent Desktop session should still be active. If it is not, launch **Desktop** using the cross-launch link in **Control Hub**.
