@@ -46,12 +46,16 @@ Your mission is to:
 
     ![Profiles](../graphics/APIFunction/API_Function2-2.gif)
 
-3. Add following variable by clicking **Add Input Variables** on the right-hand side:
+3. On the right hand side, under **Variable definition** add the following variables click on **Create input variable** in **Input variables**. Provide:
+    
+    >
+    >> Name: **ANI**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span></br>
+    >> Type: **String**
+    >
 
-    > Name: **ANI**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span></br>
-    > Type: **String**
- 
-4. Add output variable **CountryName**<span class="copy-static" data-copy-text="personalizedMessage"><span class="copy" title="Click to copy!"></span></span> in **Output Variable Definition** field.</br>
+4. Under **Output Variable** paste:
+
+    > **CountryName**<span class="copy-static" data-copy-text="CountryName"><span class="copy" title="Click to copy!"></span></span>.</br>
 
     ![Profiles](../graphics/APIFunction/API_Function2-3.gif)
 
@@ -186,7 +190,7 @@ Your mission is to:
 
 6. Perform a test to see how you script preforms by navigating to **Test** panel below the editor. Provide the following data into respective fields, then click **Test** button.
 
-    > `ANI`: **+48123211853**<span class="copy-static" data-copy-text="+48123211853"><span class="copy" title="Click to copy!"></span></span>
+    > `ANI`: **+48123211853**<span class="copy-static" data-copy-text="+48123211853"><span class="copy" title="Click to copy!"></span></span><br>
 
     ![Profiles](../graphics/APIFunction/API_Function2-5.gif)
 
