@@ -46,17 +46,17 @@ For more information of how you can use MockAPI please watch these Vidcasts:
 
 ## Steps
 
-1. Switch to Control Hub, then navigate to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
+1. Navigate to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
 
-2. New Tab will be opened. Navigate to **Flow Templates**.
+2. **Create a new flow** tab will be opened. Navigate to **Flow Templates**.
 
-3. Choose **Dynamic Variable Support** and click **Next**. You can open **View Details** and to see observe flow structure and read flow description.
+3. Choose **Dynamic Variable Support** template and click **Next**. You can open **View Details** and to see observe flow structure and read flow description.
 
 4. Name you flow as **<span class="attendee-id-container">DynamicVariables_<span class="attendee-id-placeholder" data-prefix="DynamicVariables_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Then click on Create Flow.
 
     ![Profiles](../graphics/Lab2/BM2_2-7_DynFlowCreate.gif)
 
-5. Observe preconfigured nodes and flow variables. If you have questions please reach out to lab proctor.
+5. Observe preconfigured nodes and flow variables. If you have questions please reach out to lab instructor.
     
     - **FetchFlowSettings** node is used to access external database over API and parse the result by writing response result into respective Flow Variables which have been preconfigured for you already.
     - **SetVariable_mwn** node writes complete API response into debug variable so you could see the complete API call result in Debug tool. It's been taken from **FetchFlowSettings.httpResponseBody** output variable of **FetchFlowSettings** node

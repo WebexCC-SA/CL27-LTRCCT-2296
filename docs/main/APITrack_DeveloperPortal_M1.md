@@ -330,27 +330,27 @@ We are going to update address book description via PUT API Call.
     > Example of the expected response: **200 Response**
     ``` JSON
     {
-        "data": {
-            "taskDetails": {
-                "tasks": [
-                    {
-                        "id": "34e12bbc-4888-474e-b6c8-b0afbe8d442f",
-                        "status": "ended",
-                        "totalDuration": 209402,
-                        "origin": "+31204854646",
-                        "destination": "+441256231731",
-                        "lastAgent": {
-                            "id": "b9b45479-756f-4c55-8663-8ae7800a9a18",
-                            "name": "Agent140 Lab"
-                        },
-                        "stringGlobalVariables": {
-                            "name": "Global_Language",
-                            "value": "en-AU"
-                        }
-                    }
-                ]
+      "data": {
+        "taskDetails": {
+          "tasks": [
+            {
+              "id": "1331f0e1-92d0-405d-9038-de1cd641f525",
+              "status": "ended",
+              "totalDuration": 24219,
+              "origin": "+14402308306",
+              "destination": "+14694096861",
+              "lastAgent": {
+                "id": "4333936f-dab9-4cdf-a142-dad826673eec",
+                "name": "Admin140 Lab"
+              },
+              "stringGlobalVariables": {
+                "name": "Global_Language",
+                "value": "en-AU"
+              }
             }
+          ]
         }
+      }
     }
     ```
    
