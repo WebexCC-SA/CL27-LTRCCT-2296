@@ -55,6 +55,8 @@ Your mission is to:
 
 3. Give it a name **<span class="attendee-id-container">ReturningCaller_<span class="attendee-id-placeholder" data-prefix="ReturningCaller_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as a channel type, then click **Create Flow**.
 
+    ![Profiles](../graphics/Lab2/ReturnAgent_CreateFlow.gif)
+
 4. Create a flow variable:
     
     > - Name: **previousID**<span class="copy-static" data-copy-text="previousID"><span class="copy" title="Click to copy!"></span></span>
