@@ -108,9 +108,9 @@ For more information of how you can use MockAPI please watch these Vidcasts:
     >
     > - **Dynamic Flow**
     >
-    > - Flow variable: **goToFlow**
+    > - Flow variable: **goToFlow**<span class="copy-static" data-copy-text="CollgoToFlowectPIN"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Version label variable: **goToFlowVersion**
+    > - Version label variable: **goToFlowVersion**<span class="copy-static" data-copy-text="goToFlowVersion"><span class="copy" title="Click to copy!"></span></span>
 
 9. Change  **GoTo_x19** node and set:
 
@@ -118,9 +118,9 @@ For more information of how you can use MockAPI please watch these Vidcasts:
     >
     > - **Static Flow**
     >
-    > - Flow variable : **CLTS_ErrorHandling_Flow**
+    > - Flow: **CLTS_ErrorHandling_Flow**<span class="copy-static" data-copy-text="CLTS_ErrorHandling_Flow"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Choose Version Label: **Latest**
+    > - Choose Version Label: **Latest**<span class="copy-static" data-copy-text="Latest"><span class="copy" title="Click to copy!"></span></span>
     
 10. Open **GoTo_ssu** and set:
 
@@ -128,7 +128,7 @@ For more information of how you can use MockAPI please watch these Vidcasts:
     >
     > - **Dynamic Entry Point**
     >
-    > - Entry Point variable: **goToEp**
+    > - Entry Point variable: **goToEp**<span class="copy-static" data-copy-text="goToEp"><span class="copy" title="Click to copy!"></span></span>
 
  10. Open **GoTo_ssu** and set:
 
@@ -136,7 +136,7 @@ For more information of how you can use MockAPI please watch these Vidcasts:
     >
     > - **Static Entry Point**
     >
-    > - Entry Point: **CCBU_ErrorHandling_Channel**
+    > - Entry Point: **CCBU_ErrorHandling_Channel**<span class="copy-static" data-copy-text="CCBU_ErrorHandling_Channel"><span class="copy" title="Click to copy!"></span></span>
 
     ![Profiles](../graphics/Lab2/BM2-GoTos.gif)
 
