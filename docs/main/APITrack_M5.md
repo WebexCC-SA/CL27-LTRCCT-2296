@@ -134,7 +134,7 @@ Your mission is to:
         "and": [
         {
             "ivrScriptId": { 
-                "equals": "{{NewPhoneContact.FlowId}}" 
+                "equals": "{{NewContact.FlowId}}" 
                 } 
         },
         {
@@ -144,7 +144,7 @@ Your mission is to:
         },
         {
             "origin": {
-              "equals": "{{NewPhoneContact.ANI}}"
+              "equals": "{{NewContact.ANI}}"
               }
         },
         {
