@@ -91,7 +91,7 @@ Your mission is to:
     >
     > - Connector: **WxCC_API**
     > 
-    > - Path: **/search**
+    > - Path: **/search**<span class="copy-static" data-copy-text="/search"><span class="copy" title="Click to copy!"></span></span>
     > 
     > - Method: **POST**
     > 
@@ -240,9 +240,6 @@ Your mission is to:
     > - Select **Static Queue**
     >
     > - Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**
-
-
-    <details><summary>Check your flow</summary>![Profiles](../graphics/Lab2/lab2_ReturnAgentflow.png)</details>
 
 11.  Validate and publish the flow:
 
