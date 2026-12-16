@@ -13,11 +13,6 @@ icon: material/medal
 
 # Mission 4: Routing Returning Callers
 
-!!! Note
-    We are intentionally adding a bit of complexity to this lab by removing GIFs and screenshots. This approach will help you gain a deeper understanding of how to build and configure Webex Contact Center logic.
-    If you encounter any difficulties while configuring steps in this mission, feel free to ask one of the instructors for assistance.
-
-
 ## Story
 When a customer calls back into the contact center within ten minutes of their last call ending, we can assume there was a dropped call, missed callback, or they need additional assistance from their last interaction.  We are going to prioritize their call in the queue so that they can finish their business.
 
@@ -54,10 +49,13 @@ Your mission is to:
 
 ## Build
 
-1. Create a fresh flow named **<span class="attendee-id-container">ReturningCaller_<span class="attendee-id-placeholder" data-prefix="ReturningCaller_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**.
+1. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
 
+2. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
 
-2. Create a flow variable:
+3. Give it a name **<span class="attendee-id-container">ReturningCaller_<span class="attendee-id-placeholder" data-prefix="ReturningCaller_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as a channel type, then click **Create Flow**.
+
+4. Create a flow variable:
     
     > - Name: **previousID**<span class="copy-static" data-copy-text="previousID"><span class="copy" title="Click to copy!"></span></span>
     >
