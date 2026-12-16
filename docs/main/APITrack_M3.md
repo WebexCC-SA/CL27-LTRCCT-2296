@@ -98,30 +98,47 @@ For more information of how you can use MockAPI please watch these Vidcasts:
 
 8. Open a **Queue** Node and set **Fallback Queue** to **CCBU_Fallback_Queue**. That is needed to make sure the call will find an end queue in case API GET call fails.
 
-9. Open **GoTo_x19** node and set:
+9. Delete 2 nodes from the canvas: **GoTo_8ca** and **GoTodbr** as e don't need them in this particular call flow.
+
+    ![Profiles](../graphics/Lab2/BM2-11-15-FallbackQ.gif)
+
+9. Change  **GoTo_l1n** node and set:
+
+    > - Destination Type: **Flow**
+    >
+    > - **Dynamic Flow**
+    >
+    > - Flow variable: **goToFlow**
+    >
+    > - Version label variable: **goToFlowVersion**
+
+9. Change  **GoTo_x19** node and set:
 
     > - Destination Type: **Flow**
     >
     > - **Static Flow**
     >
-    > - Flow: **CLTS_ErrorHandling_Flow**
+    > - Flow variable : **CLTS_ErrorHandling_Flow**
     >
-    > Choose Version Label: **Latest**
+    > - Choose Version Label: **Latest**
     
-10. Open **GoTo_8ca** and set:
+10. Open **GoTo_ssu** and set:
+
+    > - Destination Type: **Entry Point**
+    >
+    > - **Dynamic Entry Point**
+    >
+    > - Entry Point variable: **goToEp**
+
+ 10. Open **GoTo_ssu** and set:
 
     > - Destination Type: **Entry Point**
     >
     > - **Static Entry Point**
     >
-    > - Entry Point: **CLTS_ErrorHandling_Channel**
+    > - Entry Point: **CCBU_ErrorHandling_Channel**
 
- 
-11. Repeat node settings in **Step 9** for **GoTo_uyn**
-
-12. Repeat node settings in **Step 10** for **GoTo_dbr**
-
-    ![Profiles](../graphics/Lab2/BM2-11-15-FallbackQ.gif)
+    ![Profiles](../graphics/Lab2/BM2-GoTos.gif)
 
 13. Validate and publish the flow:
 
