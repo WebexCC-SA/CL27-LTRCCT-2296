@@ -79,8 +79,7 @@ Your mission is to:
 
 Complete **Option A**, **Option B**, or both. Each option below is independently usable. If you do both, you can add both lookup sequences to one flow or build a separate flow for each.
 
-<details>
-<summary><strong>Option A: DNIS Routing Lookup</strong></summary>
+<details><summary>**Option A: DNIS Routing Lookup**</summary>
 
 Use this path when the dialed number should determine the queue or language. For this exercise, use a test input variable to represent DNIS; in a live flow, map it to the appropriate call or entry-point value available in your environment.
 
@@ -94,6 +93,8 @@ Use this path when the dialed number should determine the queue or language. For
     - **RouteLanguage** — String; leave the default empty.
 
 3. Add a **Data Store Lookup** activity after **Start Flow** and label it **Lookup_DNIS**.
+</details>
+
 4. Select your **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
 5. Set the JSONPath to `$.routingByDnis.{{DNIS}}.queue`, inserting the `DNIS` variable using the designer's variable picker. Map the lookup result to **RouteQueue**.
 6. Add a second **Data Store Lookup** activity labeled **Lookup_DNIS_Language**. Select the same Data Set and use `$.routingByDnis.{{DNIS}}.language`; map its result to **RouteLanguage**.
@@ -106,7 +107,7 @@ Use this path when the dialed number should determine the queue or language. For
 2. Change **DNIS** to `18005550102`, publish the updated flow if needed, and confirm the result changes to `TechnicalSupport` and `en`.
 3. In **Debug**, inspect both lookup activities and verify their returned values.
 
-</details>
+
 
 <details>
 <summary><strong>Option B: Customer Entitlements Lookup</strong></summary>

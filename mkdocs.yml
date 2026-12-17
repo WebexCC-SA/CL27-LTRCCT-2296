@@ -121,8 +121,8 @@ nav:
             - "Mission 3: Routing facilitation": ./main/APITrack_M3.md 
             - "Mission 4: Routing Returning Callers": ./main/APITrack_M5.md
             - "Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_M6_Func2.md
-            - "Mission 6: Manage and use Data Sets (BRE Legacy)": ./main/APITrack_M7_DataSet.md 
-            - "Mission 7: Capture Flow Error Events": ./main/APITrack_M8_ErrorEvents.md
+            - "Mission 6: Manage and use Data Sets (BRE Legacy)": ./main/APITrack_M6_DataSet.md 
+            - "Mission 7: Capture Flow Error Events": ./main/APITrack_M7_ErrorEvents.md
       - Conclusion: ./main/APITrack_Conclusion.md
   - MCP FLOW TRACK:
       - Lab Guide:
