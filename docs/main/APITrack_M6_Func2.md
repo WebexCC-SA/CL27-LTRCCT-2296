@@ -260,10 +260,6 @@ Your mission is to:
     >
     > Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > Click **Add Text-to-Speech Message** button
-    >
-    > Delete the selection for Audio File
-    >
     > Text-to-Speech Message: **Welcome to Zen of Simplicity flow.**<span class="copy-static" data-copy-text="Welcome to Zen of Simplicity flow."><span class="copy" title="Click to copy!"></span></span></br>
     >
     ![Profiles](../graphics/APIFunction/API_Function2-9.gif)
@@ -278,7 +274,7 @@ Your mission is to:
     >
     > **Function Input Variables** should autopopulate
     > 
-    > **Output Settings**
+    > In **Output Settings** click on **Add parsed variable**
     >
     >> Output Variable: **`CountryName`**<span class="copy-static" data-copy-text="CountryName"><span class="copy" title="Click to copy!"></span></span>
     >>
@@ -315,10 +311,6 @@ Your mission is to:
     > Enable Text-To-Speech
     >
     > Select the Connector: **Cisco Cloud Text-to-Speech**
-    >
-    > Click **Add Text-to-Speech Message** button
-    >
-    > Delete the selection for Audio File
     >
     > Text-to-Speech Message: **{{CountryName}} was selected based on your ANI.**<span class="copy-static" data-copy-text="{{CountryName}} was selected based on your ANI."><span class="copy" title="Click to copy!"></span></span>
     >
