@@ -9,115 +9,158 @@ This mission requires access to a Webex Contact Center organization with permiss
 
 ---
 
-# Mission 7: Manage and Use Data Sets
+# Mission 7A/7B: Manage and Use Data Sets 
 
 ## Story
 
-Contact center flows often need to look up routing or customer information, such as a DNIS-to-queue mapping, a VIP entitlement, or a regional announcement. A Data Set stores this information as a JSON document managed in Control Hub. Flow developers can use the **Data Store Lookup** activity to read values from that document during orchestration.
+Flows often need reference data to make a routing decision. A Data Set lets an administrator manage that data as a JSON document and lets a flow read values through the **Data Store Lookup** activity.
 
-In this mission, you will upload a JSON Data Set, test a JSONPath expression, and use the result in a voice flow to select a regional message. The feature is intended for read-heavy lookups of managed data. It does not turn a flow into a general database query or runtime data editor.
+In this mission, you will upload one Data Set and choose between two use cases: route by DNIS or look up a customer's entitlements. Each path has its own JSONPath, variables, and flow configuration. You may complete either path or both.
 
 ## Call Flow Overview
 
-1. The flow sets a sample region value (`west`) to simulate data supplied by an earlier flow step or external integration.
-2. The **Data Store Lookup** activity evaluates a JSONPath against the selected Data Set using that region value.
-3. The activity returns the matched message to a flow variable.
-4. A **Play Message** activity plays the message, then the flow disconnects the contact.
+Choose one or both paths:
+
+1. **DNIS routing:** Look up the dialed number and return its queue and language.
+2. **Customer entitlements:** Look up an account ID and return its VIP flag, support tier, and preferred queue.
 
 ## Mission Details
 
 Your mission is to:
 
-1. Create a JSON file containing regional message data.
-2. Upload and test a Data Set in Control Hub.
-3. Configure a flow to look up a value using a JSONPath expression and a flow variable.
-4. Run the flow and confirm the lookup result in Flow Designer debug.
+1. Create and upload one JSON Data Set containing data for both use cases.
+2. Test the lookup expressions for the path or paths you choose.
+3. Configure and run a flow lookup for either DNIS routing, customer entitlements, or both.
+4. Inspect the lookup result in Flow Designer Debug.
 
-## Prepare a JSON Data Set
+## Shared Setup: Create the Data Set
 
-Create a UTF-8 text file named `RegionalMessages_<Your_Attendee_ID>.json` with this content:
+1. Create a UTF-8 JSON file named **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span>.json<span class="copy" title="Click to copy!"></span></span>** with this content:
 
-```json
-{
-  "regions": {
-    "west": {
-      "message": "We are experiencing service delays in the West region. Thank you for your patience."
-    },
-    "east": {
-      "message": "We are experiencing service delays in the East region. Thank you for your patience."
+    ```json
+    {
+      "routingByDnis": {
+        "18005550101": {
+          "queue": "Billing",
+          "language": "en"
+        },
+        "18005550102": {
+          "queue": "TechnicalSupport",
+          "language": "en"
+        }
+      },
+      "entitlementsByAccount": {
+        "ACCT-1001": {
+          "vip": true,
+          "supportTier": "Premium",
+          "preferredQueue": "PrioritySupport"
+        },
+        "ACCT-1002": {
+          "vip": false,
+          "supportTier": "Standard",
+          "preferredQueue": "GeneralSupport"
+        }
+      }
     }
-  }
-}
-```
-
-The JSON structure is yours to design. Data Sets support JSON documents; use valid JSON syntax and keep this training file within the size limit shown by your tenant. The feature overview describes a maximum of 1 MB per file and up to 1,000 files per organization; confirm the current limits in your Control Hub/API documentation.
-
-## Upload and Test the Data Set
-
-1. Sign in to Control Hub and open the **Data Sets** area under the flow-related tools.
-2. Choose **Create/Upload Data Set**.
-3. Enter a name such as **RegionalMessages_<Your_Attendee_ID>** and a description such as **Regional service message lookup for Mission 7**.
-4. Select `RegionalMessages_<Your_Attendee_ID>.json` and upload it. Wait for validation and malware scanning to finish. If validation fails, check the JSON syntax, file type, and size before retrying.
-5. Open the Data Set details and use its test/lookup tool to try the path below with `west` as the region value:
-
-    ```text
-    $.regions[?(@.name == "west")].message
     ```
 
-    !!! Note
-        JSONPath implementations vary in supported filter syntax. If the expression above is not accepted by your tenant, use the JSONPath editor/autosuggestions to select the equivalent path for your document structure. A simpler direct path for the sample document is `$.regions.west.message`.
+2. In Control Hub, open **Data Sets** under the flow tools and choose **Create/Upload Data Set**.
+3. Set the name to **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**, add a description, select your JSON file, and upload it.
+4. Wait for validation and malware scanning to finish. If upload fails, verify the JSON syntax, file type, and size.
+5. In the Data Set test tool, confirm these paths return values:
 
-6. Confirm the test returns the West region message. Test `$.regions.east.message` as well to confirm that the East value is present.
-
-## Building Flow
-
-1. In Flow Designer, create a new voice flow named **DataSetLookup_<Your_Attendee_ID>** or open a dedicated lab flow.
-2. Add a string flow variable named **Region** and set its default value to `west`. In a production flow, this value could come from an HTTP response, CRM integration, or another flow input.
-3. Add a string flow variable named **RegionMessage** to receive the lookup result.
-4. Add a **Data Store Lookup** activity after **Start Flow**. Set its activity label to **LookupRegionalMessage**.
-5. Select **RegionalMessages_<Your_Attendee_ID>** as the Data Set.
-6. Configure the lookup expression to use the flow variable for the region. Use the activity's JSONPath typeahead/autosuggestions where available, and construct the path equivalent to:
-
-    ```text
-    $.regions.{{Region}}.message
-    ```
-
-    Select the `Region` flow variable in the expression builder rather than typing the braces literally if the designer provides variable insertion controls. The intended result for `Region = west` is `$.regions.west.message`.
-
-7. Configure the activity output/parsed value to populate **RegionMessage**. If the activity exposes status and error description outputs, review them while testing so you can distinguish a successful match from a missing path or lookup error.
-8. Add a **Play Message** activity after the lookup. Enable text-to-speech and set the message to the `RegionMessage` flow variable using the designer's variable picker.
-9. Connect the Play Message activity to **Disconnect Contact**. Validate the flow and resolve any configuration errors.
-10. Publish the flow with the appropriate version label and associate it with a test voice entry point you are authorized to use.
+    - `$.routingByDnis.18005550101.queue` returns `Billing`.
+    - `$.entitlementsByAccount.ACCT-1001.supportTier` returns `Premium`.
 
 !!! Note
-    The exact labels and configuration panels can vary by Control Hub/Flow Designer release. Follow the Data Store Lookup activity's field descriptions in your tenant. The key setup is selecting a Data Set, providing a JSONPath that can include a flow variable, and mapping the result to a flow variable.
+    Data Set limits and available controls may vary by tenant. Use the values and limits shown in your Control Hub environment.
 
-## Testing
+## Choose Your Use Case
 
-1. Call the test entry point. With `Region` set to `west`, confirm that the West message is played.
-2. Open the latest interaction in Flow Designer **Debug**.
-3. Select **LookupRegionalMessage** and inspect its inputs, output/result, status, and error description (where available). Confirm the lookup resolved the West message and populated **RegionMessage**.
-4. Change the flow's test/default `Region` value to `east`, publish a new version if required, and run another call. Confirm the East message is returned.
-5. As an optional negative test, use a region key that is not present (for example `north`). Observe the activity status/output and decide how the flow should handle missing lookup data, such as playing a fallback message or routing to a safe destination.
+Complete **Option A**, **Option B**, or both. Each option below is independently usable. If you do both, you can add both lookup sequences to one flow or build a separate flow for each.
+
+<details>
+<summary><strong>Option A: DNIS Routing Lookup</strong></summary>
+
+Use this path when the dialed number should determine the queue or language. For this exercise, use a test input variable to represent DNIS; in a live flow, map it to the appropriate call or entry-point value available in your environment.
+
+### Configure the Flow
+
+1. Create a voice flow named **<span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**.
+2. Add flow variables:
+
+    - **DNIS** — String; default value `18005550101`.
+    - **RouteQueue** — String; leave the default empty.
+    - **RouteLanguage** — String; leave the default empty.
+
+3. Add a **Data Store Lookup** activity after **Start Flow** and label it **Lookup_DNIS**.
+4. Select your **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
+5. Set the JSONPath to `$.routingByDnis.{{DNIS}}.queue`, inserting the `DNIS` variable using the designer's variable picker. Map the lookup result to **RouteQueue**.
+6. Add a second **Data Store Lookup** activity labeled **Lookup_DNIS_Language**. Select the same Data Set and use `$.routingByDnis.{{DNIS}}.language`; map its result to **RouteLanguage**.
+7. Add a **Play Message** activity and use text-to-speech to play a message such as `Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}.` Insert variables using the flow designer's variable picker.
+8. Connect to **Disconnect Contact**, validate the flow, publish it, and associate it with a test entry point if available.
+
+### Test Option A
+
+1. Run the flow with **DNIS** set to `18005550101` and confirm the lookup returns `Billing` and `en`.
+2. Change **DNIS** to `18005550102`, publish the updated flow if needed, and confirm the result changes to `TechnicalSupport` and `en`.
+3. In **Debug**, inspect both lookup activities and verify their returned values.
+
+</details>
+
+<details>
+<summary><strong>Option B: Customer Entitlements Lookup</strong></summary>
+
+Use this path when an account ID determines the caller's support treatment.
+
+### Configure the Flow
+
+1. Create a voice flow named **<span class="attendee-id-container">DataSet_Entitlement_<span class="attendee-id-placeholder" data-prefix="DataSet_Entitlement_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**.
+2. Add flow variables:
+
+    - **AccountID** — String; default value `ACCT-1001`.
+    - **VIP** — Boolean (or the closest supported type); leave the default empty.
+    - **SupportTier** — String; leave the default empty.
+    - **PreferredQueue** — String; leave the default empty.
+
+3. Add a **Data Store Lookup** activity after **Start Flow** and label it **Lookup_Entitlement**.
+4. Select your **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
+5. Configure the lookup to use the account ID variable. Use the expression/path builder to retrieve the record at `$.entitlementsByAccount.{{AccountID}}`.
+6. Map the returned fields into flow variables using the activity's output/parsed-variable settings:
+
+    - `vip` → **VIP**
+    - `supportTier` → **SupportTier**
+    - `preferredQueue` → **PreferredQueue**
+
+    If your tenant's activity returns a single JSON result rather than supporting multiple parsed paths, store the result in a string variable and extract the fields using the supported output path configuration.
+
+7. Add a **Case** activity on **VIP**. Configure a **true** branch and a default/false branch.
+8. On the true branch, add **Play Message** with a VIP message that includes **SupportTier** and **PreferredQueue**. On the false branch, play a standard support message that includes the same values.
+9. Connect both message paths to **Disconnect Contact**. Validate and publish the flow, then associate it with a test entry point if available.
+
+### Test Option B
+
+1. Run the flow with **AccountID** set to `ACCT-1001`. Confirm **VIP** is true, **SupportTier** is `Premium`, and the VIP branch is taken.
+2. Change **AccountID** to `ACCT-1002`. Confirm **VIP** is false, **SupportTier** is `Standard`, and the standard branch is taken.
+3. In **Debug**, inspect **Lookup_Entitlement** and verify the returned data and variable mappings.
+
+</details>
+
+## Optional: Complete Both Options
+
+If you want to do both use cases in one flow, complete both Option A and Option B sections, then add both sets of input/output variables and lookup sequences after **Start Flow**. You can test each with a separate flow variable or add a menu that selects which path to run. Keep the DNIS and account lookup configuration distinct so each expression uses the correct input variable and output mappings.
 
 ## Good to Know
 
-- Data Sets are JSON documents with an open structure; the document schema is defined by the administrator and the JSONPath used by the flow.
-- Administrators can manage whole files, including uploading and replacing them. Replacement is an atomic full-document operation; this lab does not edit individual records.
-- Upload and replacement operations are validated and malware scanned.
-- Flow lookups are reads. Runtime writes from flows, CSV/JSONL support, and record-level editing are outside the scope of this feature described by WXCC-2096.
-- Use Data Store Lookup for straightforward structured lookups. Complex rule evaluation may need a different design.
-
-## Clean Up
-
-When you finish, unmap or remove the test flow if it is no longer needed. Delete the lab Data Set from Control Hub if your environment permits it.
+- The Data Set is one JSON document, but its sections can represent different lookup use cases.
+- JSONPath syntax and variable insertion controls can differ by Flow Designer release. Use the expression builder/typeahead and test paths before publishing.
+- Handle missing keys deliberately. For example, an unknown account should go to a safe default path rather than relying on an empty lookup result.
+- Data Sets are intended for managed reference data and runtime reads; this lab does not use flow runtime writes or record-level editing.
 
 ---
 
 ## Feature References
 
-- [WXCC-2096: Next-Gen Flow Storage for Data Lookups (Jira)](https://jira-eng-sjc12.cisco.com/jira/browse/WXCC-2096)
-- [WXCC-2096 feature architecture and quality strategy (Confluence)](https://confluence-eng-gpk2.cisco.com/conf/spaces/CJPCloud/pages/881597042/Feature+Architecture+Quality+Strategy+WXCC-2096+-+Next-Gen+Flow+Storage+for+Data+Lookups)
-- [Manage and use Data Sets feature guide](https://help.webex.com/)
+- [Data Sets API guide](https://developer-portal-intb.ciscospark.com/webex-contact-center/docs/api/guides/flow-data-set-store)
 
-<p style="text-align:center"><strong>Congratulations, you have successfully created a Data Set and used it to look up a value in a flow! 🎉</strong></p>
+<p style="text-align:center"><strong>Congratulations, you have completed your selected Data Set lookup path! 🎉</strong></p>
