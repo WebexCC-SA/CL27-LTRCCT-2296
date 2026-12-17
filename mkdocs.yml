@@ -121,8 +121,9 @@ nav:
             - "Mission 3: Routing facilitation": ./main/APITrack_M3.md 
             - "Mission 4: Routing Returning Callers": ./main/APITrack_M5.md
             - "Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_M6_Func2.md
-            - "Mission 5: Real-Time flow:error Webhooks WXCC-8028": ./main/APITrack_M8.md 
-            - "Mission 6: Flow DataSet": ./main/APITrack_M8.md 
+            - "Mission 6: Manage and Use Data Sets": ./main/APITrack_M7_DataSet.md 
+            - "Mission 7: Capture Flow Error Events": ./main/APITrack_M8_ErrorEvents.md
+
       - Conclusion: ./main/APITrack_Conclusion.md
   - AI FLOW TRACK:
       - Lab Guide:
