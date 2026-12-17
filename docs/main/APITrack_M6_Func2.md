@@ -327,9 +327,9 @@ Your mission is to:
     ![Profiles](../graphics/APIFunction/API_Function2-12.gif)
 </br>
 
-11. Map your flow to your inbound channel
+11. Map your flow to your inbound entry point
     
-    > Navigate to Control Hub > Contact Center > Channels
+    > Navigate to Control Hub > Contact Center > Entry Points
     >
     > Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     >
