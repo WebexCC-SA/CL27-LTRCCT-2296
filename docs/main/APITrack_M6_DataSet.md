@@ -9,7 +9,7 @@ This mission requires access to a Webex Contact Center organization with permiss
 
 ---
 
-# Mission 7A/7B: Manage and Use Data Sets 
+# Mission 6A/6B: Manage and Use Data Sets 
 
 ## Story
 
