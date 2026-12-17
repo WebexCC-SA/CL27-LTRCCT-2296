@@ -49,8 +49,8 @@ Your mission is to:
 3. On the right hand side, under **Variable definition** add the following variables click on **Create input variable** in **Input variables**. Provide:
     
     >
-    >> Name: **ANI**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span></br>
-    >> Type: **String**
+    > Name: **ANI**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span></br>
+    > Type: **String**
     >
 
 4. Under **Output Variable** paste:
@@ -202,11 +202,12 @@ Your mission is to:
 
 ## Building Flow
 
-1. Switch to Control Hub, then navigate to **Flows**, click on **Manage Flows** then select **Create Flows** from drop down list. 
+1. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
+2. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
 
-2. Select **Start from scratch** and click next
-
-3. Enter flow name **<span class="attendee-id-container">CountryCaseFlow_<span class="attendee-id-placeholder" data-prefix="FunctionFlow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on **Create Flow**.
+3. Give it a name **<span class="attendee-id-container">CountryCaseFlow_<span class="attendee-id-placeholder" data-prefix="CountryCaseFlow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as a channel type, then click **Create Flow**.
+    
+    The flow canvas with the initial **Start Flow** node will load when a flow is created.
 
     ![Profiles](../graphics/APIFunction/API_Function2-7.gif)
 
@@ -238,13 +239,13 @@ Your mission is to:
     >
     > Activity Label: **SetANI**<span class="copy-static" data-copy-text="SetANI"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **NewPhoneContact** you added at the previous step to this node
+    > Connect **Start Flow** you added at the previous step to this node
     >
     > We will connect this **Set Variable** node in next step
     >
     > Variable: **`ANI`**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Set Variable: **`NewPhoneContact.ANI`**<span class="copy-static" data-copy-text="NewPhoneContact.ANI"><span class="copy" title="Click to copy!"></span></span>
+    > Set Variable: **`NewContact.ANI`**<span class="copy-static" data-copy-text="NewContact.ANI"><span class="copy" title="Click to copy!"></span></span>
     >
 
     ![Profiles](../graphics/APIFunction/API_Function2-8.gif)
