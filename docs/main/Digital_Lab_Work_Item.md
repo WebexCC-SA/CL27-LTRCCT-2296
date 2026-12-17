@@ -310,7 +310,7 @@ Your mission is to:
     >
     > </details>
 
-7. Switch to the agent desktop browser tab and accept incoming request.
+7. Switch to the agent desktop browser tab and accept incoming request. Open the variable panel at the top of the task panel and make sure you see **Order Priority** variable that we parsed within the flow there.
 
     ![Work Item - Accept Task](../graphics/Digital_Track/Work_Item_Accept_Task.gif)
 
