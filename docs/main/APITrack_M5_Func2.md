@@ -46,12 +46,16 @@ Your mission is to:
 
     ![Profiles](../graphics/APIFunction/API_Function2-2.gif)
 
-3. Add following variable by clicking **Add Input Variables** on the right-hand side:
-
+3. On the right hand side, under **Variable definition** add the following variables click on **Create input variable** in **Input variables**. Provide:
+    
+    >
     > Name: **ANI**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span></br>
     > Type: **String**
- 
-4. Add output variable **CountryName**<span class="copy-static" data-copy-text="personalizedMessage"><span class="copy" title="Click to copy!"></span></span> in **Output Variable Definition** field.</br>
+    >
+
+4. Under **Output Variable** paste:
+
+    > **CountryName**<span class="copy-static" data-copy-text="CountryName"><span class="copy" title="Click to copy!"></span></span>.</br>
 
     ![Profiles](../graphics/APIFunction/API_Function2-3.gif)
 
@@ -186,7 +190,7 @@ Your mission is to:
 
 6. Perform a test to see how you script preforms by navigating to **Test** panel below the editor. Provide the following data into respective fields, then click **Test** button.
 
-    > `ANI`: **+48123211853**<span class="copy-static" data-copy-text="+48123211853"><span class="copy" title="Click to copy!"></span></span>
+    > `ANI`: **+48123211853**<span class="copy-static" data-copy-text="+48123211853"><span class="copy" title="Click to copy!"></span></span><br>
 
     ![Profiles](../graphics/APIFunction/API_Function2-5.gif)
 
@@ -198,11 +202,12 @@ Your mission is to:
 
 ## Building Flow
 
-1. Switch to Control Hub, then navigate to **Flows**, click on **Manage Flows** then select **Create Flows** from drop down list. 
+1. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
+2. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
 
-2. Select **Start from scratch** and click next
-
-3. Enter flow name **<span class="attendee-id-container">CountryCaseFlow_<span class="attendee-id-placeholder" data-prefix="FunctionFlow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and click on **Create Flow**.
+3. Give it a name **<span class="attendee-id-container">CountryCaseFlow_<span class="attendee-id-placeholder" data-prefix="CountryCaseFlow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as a channel type, then click **Create Flow**.
+    
+    The flow canvas with the initial **Start Flow** node will load when a flow is created.
 
     ![Profiles](../graphics/APIFunction/API_Function2-7.gif)
 
@@ -234,13 +239,13 @@ Your mission is to:
     >
     > Activity Label: **SetANI**<span class="copy-static" data-copy-text="SetANI"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **NewPhoneContact** you added at the previous step to this node
+    > Connect **Start Flow** you added at the previous step to this node
     >
     > We will connect this **Set Variable** node in next step
     >
     > Variable: **`ANI`**<span class="copy-static" data-copy-text="ANI"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Set Variable: **`NewPhoneContact.ANI`**<span class="copy-static" data-copy-text="NewPhoneContact.ANI"><span class="copy" title="Click to copy!"></span></span>
+    > Set Variable: **`NewContact.ANI`**<span class="copy-static" data-copy-text="NewContact.ANI"><span class="copy" title="Click to copy!"></span></span>
     >
 
     ![Profiles](../graphics/APIFunction/API_Function2-8.gif)
@@ -254,10 +259,6 @@ Your mission is to:
     > Enable Text-To-Speech
     >
     > Select the Connector: **Cisco Cloud Text-to-Speech**
-    >
-    > Click **Add Text-to-Speech Message** button
-    >
-    > Delete the selection for Audio File
     >
     > Text-to-Speech Message: **Welcome to Zen of Simplicity flow.**<span class="copy-static" data-copy-text="Welcome to Zen of Simplicity flow."><span class="copy" title="Click to copy!"></span></span></br>
     >
@@ -273,7 +274,7 @@ Your mission is to:
     >
     > **Function Input Variables** should autopopulate
     > 
-    > **Output Settings**
+    > In **Output Settings** click on **Add parsed variable**
     >
     >> Output Variable: **`CountryName`**<span class="copy-static" data-copy-text="CountryName"><span class="copy" title="Click to copy!"></span></span>
     >>
@@ -311,10 +312,6 @@ Your mission is to:
     >
     > Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > Click **Add Text-to-Speech Message** button
-    >
-    > Delete the selection for Audio File
-    >
     > Text-to-Speech Message: **{{CountryName}} was selected based on your ANI.**<span class="copy-static" data-copy-text="{{CountryName}} was selected based on your ANI."><span class="copy" title="Click to copy!"></span></span>
     >
     > Connect the **Play Message** node edge to this **Disconnect Contact** node
@@ -330,9 +327,9 @@ Your mission is to:
     ![Profiles](../graphics/APIFunction/API_Function2-12.gif)
 </br>
 
-11. Map your flow to your inbound channel
+11. Map your flow to your inbound entry point
     
-    > Navigate to Control Hub > Contact Center > Channels
+    > Navigate to Control Hub > Contact Center > Entry Points
     >
     > Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     >

@@ -119,21 +119,20 @@ nav:
             - "Mission 1: Introduction to Developer Portal": ./main/APITrack_DeveloperPortal_M1.md
             - "Mission 2: Emergency config change": ./main/APITrack_M2.md
             - "Mission 3: Routing facilitation": ./main/APITrack_M3.md 
-            - "Mission 4: Last Agent Routing": ./main/APITrack_M4.md
-            - "Mission 5: Routing Returning Callers": ./main/APITrack_M5.md
-            - "Mission 6: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_M6_Func2.md
-##            - "Mission 7: Personalized AI Routing": ./main/APITrack_M7.md
-##            - "Mission 3: Flow DataSet": ./main/APITrack_M8.md #(source https://webexcc-sa.github.io/LAB-21177/Excercise5/)
+            - "Mission 4: Routing Returning Callers": ./main/APITrack_M5.md
+            - "Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.": ./main/APITrack_M6_Func2.md
+            - "Mission 6: Manage and use Data Sets (BRE Legacy)": ./main/APITrack_M6_DataSet.md 
+            - "Mission 7: Capture Flow Error Events": ./main/APITrack_M7_ErrorEvents.md
       - Conclusion: ./main/APITrack_Conclusion.md
-  - AI FLOW TRACK:
+  - MCP FLOW TRACK:
       - Lab Guide:
-            - "Mission 1: Basic Callback": ./main/CallbackTrack_Mission1.md
-##            - "Mission 1: <text>": ./main/
-##            - "Mission 2: <text>": ./main/
-##            - "Mission 3: <text>": ./main/
-##            - "Mission 4: <text>": ./main/
-##            - "Mission 5: <text>": ./main/ 
-##      - Conclusion: ./main/<text>
+            - "Mission 1: Setup MCP for Webex Contact Cente": ./main/MCP_M1.md
+            - "Mission 2: Use MCP Search and navigate.": ./main/MCP_M2.md
+            - "Mission 2: Create a brand new flow wit MCP": ./main/MCP_M3.md
+            - "Mission 3: Audit Version Changes": ./main/MCP_M4.md
+            - "Mission 4: Design Flows by Code": ./main/MCP_M5.md
+            - "Mission 5: Flow AI Assistant (Canvas-Native Copilot)": ./main/MCP_M6.md
+      - Conclusion: ./main/MCP_FlowTrack_Conclusion.md
   - DIGITAL CHANNEL TRACK:
       - Lab Guide:
             - "Mission 1: Web Chat Channel": ./main/Digital_Lab_Chat.md

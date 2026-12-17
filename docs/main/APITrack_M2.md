@@ -54,8 +54,6 @@ Your mission is to:
     
     ![Profiles](../graphics/Lab2/BM1-1-GV_Creation.gif)
 
-EM-FL_Create_StartFresh.gif
-
 2. Create a new flow by navigating to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
 3. Make sure **Flow** is selected. Then select **Start from scratch** and click **Next**.
 
@@ -77,17 +75,13 @@ EM-FL_Create_StartFresh.gif
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
     > - Text-to-Speech Message: ***Please enter 4 digits pin code to activate emergency flow.***<span class="copy-static" data-copy-text="Please enter 4 digits pin code to activate emergency flow."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > - Delete the **Audio File** element above **Text-to-Speech Message** field
     >
     > - Set checkbox in **Make Prompt Interruptible**
     
     ![Profiles](../graphics/Lab2/BM1-3-Collect_PIN.gif)
     
-5. Add **Condition** node:
+6. Add **Condition** node:
   
     > - Activity Label: **PIN_Check**<span class="copy-static" data-copy-text="PIN_Check"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -99,7 +93,7 @@ EM-FL_Create_StartFresh.gif
         
     ![Profiles](../graphics/Lab2/BM1-4-PIN_Expresion.gif)
     
-6. Add **HTTP Request** node. We are going to use [**Update Global Variable API PUT**](https://developer.webex.com/webex-contact-center/docs/api/v1/global-variables/update-specific-global-variable-by-id){:target="_blank"} request in the node configuration. 
+7. Add **HTTP Request** node. We are going to use [**Update Global Variable API PUT**](https://developer.webex.com/webex-contact-center/docs/api/v1/global-variables/update-specific-global-variable-by-id){:target="_blank"} request in the node configuration. 
 
     > 
     > - Activity Label: **HTTP_PUT**<span class="copy-static" data-copy-text="HTTP_PUT"><span class="copy" title="Click to copy!"></span></span>
@@ -108,10 +102,14 @@ EM-FL_Create_StartFresh.gif
     > 
     > - Connector: **WxCC_API**
     >
-    > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{ID}*** with Global Variable ID you created in **Step 1** of this mission.
+    > - Request Path: **/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/*{GLOBAL_VARIABLE_ID}***<span class="copy-static" data-copy-text="/organization/e56f00d4-98d8-4b62-a165-d05a41243d98/cad-variable/{GLOBAL_VARIABLE_ID}"><span class="copy" title="Click to copy!"></span></span> - change ***{GLOBAL_VARIABLE_ID}*** with Global Variable ID you created in **Step 1** of this mission.
     >
-    > - Method: **PUT**
-    >
+    > - Method: **PUT**<br>
+    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq1.gif)
+
+8. While staying on the same **HTTP Request** node, scroll down to **Content type** and perform additional node configuration:
+
+
     > - Content Type: **Application/JSON**
     >
     > - Request Body (<span style="color: red;">[Important!]</span> Replace the value of **id** and **name** parameters below by the proper ones created in step 1 above):
@@ -123,8 +121,8 @@ EM-FL_Create_StartFresh.gif
         "variableType": "Boolean",
         "defaultValue": "true",
         "desktopLabel": "",
-        "id": "Your Global Variable ID created in step 1",
-        "name": "Your Global Variable Name created in step 1",
+        "id": "<GLOBAL_VARIABLE_ID_FROM_STEP_1>",
+        "name": "<GLOBAL_VARIABLE_NAME_FROM_STEP_1>",
         "organizationId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
         "reportable": false,
         "version": 1
@@ -134,10 +132,10 @@ EM-FL_Create_StartFresh.gif
     !!! Note
         In Request body we are going to change Default Value of Global Variable **EmergencyGV_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**  from ***false*** to ***true***
 
-    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq.gif)
+    ![Profiles](../graphics/Lab2/BM1-6-HTTPReq2.gif)
 
     
-7. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
+9. Add one more **Condition Node**. In this node we are going to check the status of our API PUT request. If it is **200 OK** the output will be **True** and if other than **200** then **False**.
     
     >
     > - Activity Label: **HTTPStatusCode**<span class="copy-static" data-copy-text="HTTPStatusCode"><span class="copy" title="Click to copy!"></span></span>
@@ -149,7 +147,7 @@ EM-FL_Create_StartFresh.gif
     ![Profiles](../graphics/Lab2/BM1-7-HTTPStatus.gif)
 
     
-8. Add a **Play Message** node 
+10. Add a **Play Message** node 
     
     > - Connect the **HTTPStatusCode** TRUE output node edge to this **Play Message** node
     >
@@ -157,15 +155,11 @@ EM-FL_Create_StartFresh.gif
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: ***You have successfully modified your emergency configuration.***<span class="copy-static" data-copy-text="You have successfully modified your emergency configuration."><span class="copy" title="Click to copy!"></span></span>
     
     ![Profiles](../graphics/Lab2/BM1-9-PlayOK.gif)
     
-9. Add another **Play Message** node
+11. Add another **Play Message** node
 
     > - Connect the **HTTPStatusCode** FALSE output node edge to this **Play Message** node
     >
@@ -175,27 +169,21 @@ EM-FL_Create_StartFresh.gif
     >
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     >
-    > - Click the **Add Text-to-Speech Message** button
-    >
-    > - Delete the selection for Audio File
-    >
     > - Text-to-Speech Message: ***Something went wrong. Please check your configuration and try again.***<span class="copy-static" data-copy-text="Something went wrong. Please check your configuration and try again."><span class="copy" title="Click to copy!"></span></span>
     
-10. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 8** and **9** to that node.
+12. Add **Disconnect Contact** node at the end of the flow and connect both **Play Message** nodes created in **Steps 10** and **11** to that node.
 
-    ![Profiles](../graphics/Lab2/BM1-8-PlayNotOK.gif)
-    
-11. Validate and publish the flow:
+13. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
     > - If there are no **Flow Errors** after validation is complete, click on **Publish Flow** next to it.
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
+  
+14. Map your flow to your inbound channel
     
-12. Map your flow to your inbound channel
-    
-    > - Navigate to Control Hub > Contact Center > Channels
+    > - Navigate to Control Hub > Contact Center > Entry Points
     > 
     > - Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     > 
@@ -205,12 +193,13 @@ EM-FL_Create_StartFresh.gif
     > 
     > - Click **Save** in the lower right corner of the screen
 
+     ![Profiles](../graphics/Lab2/BM1-8-EM-FL_Validate.gif) 
 
 ## Testing
    
 1. Open your Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and make sure Default Value is set to **False**
     
-2. Make a call to your Support Number, when asked provide a pin code 1111# and listen the next message:
+2. Make a call to your Support Number, when asked provide a pin code ***1111#*** and listen the next message:
 
     > a. If ***"You have successfully modified your emergency configuration."***<span class="copy-static" data-copy-text="You have successfully modified your emergency configuration."><span class="copy" title="Click to copy!"></span></span> you're good to proceed with step 3.
     >
@@ -218,29 +207,28 @@ EM-FL_Create_StartFresh.gif
 
 3. Open your Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** again, refresh the page if it was opened and make sure **Default Value** is now set to True.
 
+     ![Profiles](../graphics/Lab2/BM1-GV_Validate.gif) 
+
 4. Now, let’s get to the fun part. Open the **<span class="attendee-id-container">Main_Flow_<span class="attendee-id-placeholder" data-prefix="Main_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** we created in **Mission 1** of **Core track**, make sure **Edit** toggle is **ON**.
 
-5. Add Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**and make sure Default Value is set to **True** in General Settings of the flow as shown on the following picture.
+5. Add Global Variable **<span class="attendee-id-container">EmergencyGV_<span class="attendee-id-placeholder" data-prefix="EmergencyGV_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** and make sure Default Value is set to **True** in General Settings of the flow as shown on the following picture.
 
     ![Profiles](../graphics/Lab2/GV_True.png) </br>
     ![Profiles](../graphics/Lab2/BM1-Test4-GV.gif)
     
 6. Add **Condition** node: 
     
-    > - Delete the connection between **NewPhoneContact** node and **Set Variable** node at the beginning of the flow
+    > - Delete the connection between **Start Flow** node and **Set Variable** node at the beginning of the flow
     >
-    > - Connect the output node edge of the **NewPhoneContact** node to **Condition** node
+    > - Connect the output node edge of the **Start Flow** node to **Condition** node
     > 
     > - Connect the output False node edge from the **Condition** node to **Set Variable** node
     > 
-    > - In the Expression section write an expression <span class="attendee-id-container">***{{EmergencyGV_<span class="attendee-id-placeholder">Your_Attendee_ID</span> == true}}***<span class="copy" title="Click to copy!"></span></span>
+    > - In the Expression section write an expression ***<span class="attendee-id-container">{{EmergencyGV_<span class="attendee-id-placeholder" data-prefix="{{EmergencyGV_" data-suffix=" == true}}">Your_Attendee_ID</span> == true}}<span class="copy" title="Click to copy!"></span></span>***
 
     <details><summary>Optional</summary>You can Verify the expresion result by Clicking on **Test Expression** icon in the Expresion section.</details>
 
-    !!! Note
-        Depending on which Track you have followed after the Core Track, you may have **NewPhoneContact** connected either to **FeedbackSet** node or to **SetVariable** node. Remove this connection and add a **Condition** node in between.
-
-    ![Profiles](../graphics/Lab2/BM1-Test5-GV.gif)
+    ![Profiles](../graphics/Lab2/BM1-Main_Condition-GV.gif)
 
 7. Add a **Play Message** node and **Disconnect Contact** node.
     
@@ -256,14 +244,8 @@ EM-FL_Create_StartFresh.gif
     > 
     > - Select the Connector: **Cisco Cloud Text-to-Speech**
     > 
-    > - Click the **Add Text-to-Speech Message** button
-    > 
-    > - Delete the selection for Audio File
-    > 
     > - Text-to-Speech Message: ***Sorry, Emergency flow has been enabled. All operators have been evacuated. Please call later.***<span class="copy-static" data-copy-text="Sorry, Emergency flow has been enabled. All operators have been evacuated. Please call later."><span class="copy" title="Click to copy!"></span></span>
     
-    ![Profiles](../graphics/Lab2/BM1-Test6-GV.gif)
-
 8. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
@@ -272,9 +254,11 @@ EM-FL_Create_StartFresh.gif
     >
     > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
 
+    ![Profiles](../graphics/Lab2/BM1-Main_Condition-GV2.gif)
+
 9. Because we are using only one number to make calls we need to map your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** back to the **Main_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     
-    > - Navigate to Control Hub > Contact Center > Channels
+    > - Navigate to Control Hub > Contact Center > Entry Points
     >
     > - Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
     >
@@ -284,8 +268,9 @@ EM-FL_Create_StartFresh.gif
     >
     > - Click **Save** in the lower right corner of the screen
     
+    ![Profiles](../graphics/Lab2/BM1-Main_GV_true.gif)
 
-10. Make a call and you should hear the message we configured on **Step 7**.
+10. Make a call. You should hear the message we configured on **Step 7**.
     
 11. Revert the Global Variable value from **True** to **False** in Control Hub and click **Save**.
 

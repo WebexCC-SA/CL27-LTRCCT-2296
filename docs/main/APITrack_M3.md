@@ -46,17 +46,17 @@ For more information of how you can use MockAPI please watch these Vidcasts:
 
 ## Steps
 
-1. Switch to Control Hub, then navigate to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
+1. Navigate to **Flows**, click on **Manage Flows** dropdown list and select **Create Flows**.
 
-2. New Tab will be opened. Navigate to **Flow Templates**.
+2. **Create a new flow** tab will be opened. Navigate to **Flow Templates**.
 
-3. Choose **Dynamic Variable Support** and click **Next**. You can open **View Details** and to see observe flow structure and read flow description.
+3. Choose **Dynamic Variable Support** template and click **Next**. You can open **View Details** and to see observe flow structure and read flow description.
 
 4. Name you flow as **<span class="attendee-id-container">DynamicVariables_<span class="attendee-id-placeholder" data-prefix="DynamicVariables_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Then click on Create Flow.
 
     ![Profiles](../graphics/Lab2/BM2_2-7_DynFlowCreate.gif)
 
-5. Observe preconfigured nodes and flow variables. If you have questions please reach out to lab proctor.
+5. Observe preconfigured nodes and flow variables. If you have questions please reach out to lab instructor.
     
     - **FetchFlowSettings** node is used to access external database over API and parse the result by writing response result into respective Flow Variables which have been preconfigured for you already.
     - **SetVariable_mwn** node writes complete API response into debug variable so you could see the complete API call result in Debug tool. It's been taken from **FetchFlowSettings.httpResponseBody** output variable of **FetchFlowSettings** node
@@ -98,30 +98,47 @@ For more information of how you can use MockAPI please watch these Vidcasts:
 
 8. Open a **Queue** Node and set **Fallback Queue** to **CCBU_Fallback_Queue**. That is needed to make sure the call will find an end queue in case API GET call fails.
 
-9. Open **GoTo_x19** node and set:
+9. Delete 2 nodes from the canvas: **GoTo_8ca** and **GoTodbr** as e don't need them in this particular call flow.
+
+    ![Profiles](../graphics/Lab2/BM2-11-15-FallbackQ.gif)
+
+9. Change  **GoTo_l1n** node and set:
+
+    > - Destination Type: **Flow**
+    >
+    > - **Dynamic Flow**
+    >
+    > - Flow variable: **goToFlow**<span class="copy-static" data-copy-text="CollgoToFlowectPIN"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > - Version label variable: **goToFlowVersion**<span class="copy-static" data-copy-text="goToFlowVersion"><span class="copy" title="Click to copy!"></span></span>
+
+9. Change  **GoTo_x19** node and set:
 
     > - Destination Type: **Flow**
     >
     > - **Static Flow**
     >
-    > - Flow: **CLTS_ErrorHandling_Flow**
+    > - Flow: **CLTS_ErrorHandling_Flow**<span class="copy-static" data-copy-text="CLTS_ErrorHandling_Flow"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Choose Version Label: **Latest**
+    > - Choose Version Label: **Latest**<span class="copy-static" data-copy-text="Latest"><span class="copy" title="Click to copy!"></span></span>
     
-10. Open **GoTo_8ca** and set:
+10. Open **GoTo_ssu** and set:
+
+    > - Destination Type: **Entry Point**
+    >
+    > - **Dynamic Entry Point**
+    >
+    > - Entry Point variable: **goToEp**<span class="copy-static" data-copy-text="goToEp"><span class="copy" title="Click to copy!"></span></span>
+
+ 10. Open **GoTo_ssu** and set:
 
     > - Destination Type: **Entry Point**
     >
     > - **Static Entry Point**
     >
-    > - Entry Point: **CLTS_ErrorHandling_Channel**
+    > - Entry Point: **CCBU_ErrorHandling_Channel**<span class="copy-static" data-copy-text="CCBU_ErrorHandling_Channel"><span class="copy" title="Click to copy!"></span></span>
 
- 
-11. Repeat node settings in **Step 9** for **GoTo_uyn**
-
-12. Repeat node settings in **Step 10** for **GoTo_dbr**
-
-    ![Profiles](../graphics/Lab2/BM2-11-15-FallbackQ.gif)
+    ![Profiles](../graphics/Lab2/BM2-GoTos.gif)
 
 13. Validate and publish the flow:
 
