@@ -81,29 +81,33 @@ Complete **Option A**, **Option B**, or both. Each option below is independently
 
 <details markdown="1"><summary>**Option A: DNIS Routing Lookup**</summary>
 
-Use this path when the dialed number should determine the queue or language. For this exercise, use a test input variable to represent DNIS; in a live flow, map it to the appropriate call or entry-point value available in your environment.
+Use the incoming contact's DNIS to look up the destination queue and language. This flow uses the built-in `NewContact.DNIS` value directly; do not create a separate DNIS variable.
 
 ### Configure the Flow
 
 1. Create a voice flow named **<span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**.
-2. Add flow variables:
+2. Add two **String** flow variables. Leave both default values empty:
 
-    - **DNIS** — String; default value `18005550101`.
-    - **RouteQueue** — String; leave the default empty.
-    - **RouteLanguage** — String; leave the default empty.
+    - `RouteQueue`<span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span>
+    - `RouteLanguage`<span class="copy-static" data-copy-text="RouteLanguage"><span class="copy" title="Click to copy!"></span></span>
 
-3. Add a **Data Store Lookup** activity after **Start Flow** and label it **Lookup_DNIS**.
-4. Select your **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
-5. Set the JSONPath to `$.routingByDnis.{{DNIS}}.queue`, inserting the `DNIS` variable using the designer's variable picker. Map the lookup result to **RouteQueue**.
-6. Add a second **Data Store Lookup** activity labeled **Lookup_DNIS_Language**. Select the same Data Set and use `$.routingByDnis.{{DNIS}}.language`; map its result to **RouteLanguage**.
-7. Add a **Play Message** activity and use text-to-speech to play a message such as `Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}.` Insert variables using the flow designer's variable picker.
-8. Connect to **Disconnect Contact**, validate the flow, publish it, and associate it with a test entry point if available.
+3. Add a **Data Store Lookup** after **NewContact** and name it `Lookup_DNIS`<span class="copy-static" data-copy-text="Lookup_DNIS"><span class="copy" title="Click to copy!"></span></span>. Select your **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
+4. Configure two lookups in this activity. For each path, insert the built-in **NewContact.DNIS** variable with the variable picker, then map the result to the indicated flow variable:
+
+    - Queue path: `$.routingByDnis.{{NewContact.DNIS}}.queue`<span class="copy-static" data-copy-text="$.routingByDnis.{{NewContact.DNIS}}.queue"><span class="copy" title="Click to copy!"></span></span> -> **RouteQueue**
+    - Language path: `$.routingByDnis.{{NewContact.DNIS}}.language`<span class="copy-static" data-copy-text="$.routingByDnis.{{NewContact.DNIS}}.language"><span class="copy" title="Click to copy!"></span></span> -> **RouteLanguage**
+
+5. Connect the lookup's **default** output to a **Play Message** activity. Set its text-to-speech message to `Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}.`<span class="copy-static" data-copy-text="Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}."><span class="copy" title="Click to copy!"></span></span>. Insert `RouteQueue` and `RouteLanguage` with the variable picker where supported. Connect this message to **Queue Contact**.
+6. Configure **Queue Contact** to use **Variable Queue** as the destination and select **RouteQueue** as the destination variable. Set the fallback queue to **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**. Connect its default output to the **WaitTreatment** subflow.
+7. Connect **WaitTreatment**'s default output to a **Play Message** activity with the waiting announcement `We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.`<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>. Connect the announcement back to **WaitTreatment** to repeat the waiting cycle.
+8. Add a **Play Message** activity for the lookup's **dataNotFound** output, with `Data has not been found. Good bye.`<span class="copy-static" data-copy-text="Data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span>, then connect it to **Disconnect Contact**.
+9. Connect the **error** outputs from the lookup, messages, Queue Contact, and WaitTreatment to **End Flow**. Validate and publish the flow, then associate it with a test entry point if available.
 
 ### Test Option A
 
-1. Run the flow with **DNIS** set to `18005550101` and confirm the lookup returns `Billing` and `en`.
-2. Change **DNIS** to `18005550102`, publish the updated flow if needed, and confirm the result changes to `TechnicalSupport` and `en`.
-3. In **Debug**, inspect both lookup activities and verify their returned values.
+1. Test with an incoming call whose DNIS matches your personalized number in the Data Set. Confirm the lookup fills **RouteQueue** and **RouteLanguage**, and the flow queues to the returned destination.
+2. Test with a DNIS that is absent from the Data Set. Confirm the flow plays the not-found message and disconnects.
+3. In **Debug**, inspect the lookup outputs, Queue Contact destination, and waiting loop.
 </details>
 
 
