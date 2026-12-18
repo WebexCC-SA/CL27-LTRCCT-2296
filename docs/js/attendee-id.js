@@ -14,6 +14,11 @@ document.addEventListener('DOMContentLoaded', function() {
             .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
             .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
     });
+    document.querySelectorAll('.copy-static[data-copy-text]').forEach(function(copyButton) {
+        copyButton.dataset.copyText = copyButton.dataset.copyText
+            .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
+            .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
+    });
 
     function displayCopyableCredential(valueId, containerSelector, storageKey, label) {
         const valueElement = document.getElementById(valueId);

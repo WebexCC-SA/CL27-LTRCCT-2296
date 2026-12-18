@@ -69,7 +69,7 @@ Your mission is to:
 4. Wait for validation and malware scanning to finish. If upload fails, verify the JSON syntax, file type, and size.
 5. In the Data Set test tool, confirm these paths return values:
 
-    - `$.routingByDnis.18005550101.queue` returns `Billing`.
+    - `$.routingByDnis.__ATTENDEE_DNIS__.queue`<span class="copy-static" data-copy-text="$.routingByDnis.__ATTENDEE_DNIS__.queue"><span class="copy" title="Click to copy!"></span></span> returns `__ATTENDEE_QUEUE__`.
     - `$.entitlementsByAccount.ACCT-1001.supportTier` returns `Premium`.
 
 !!! Note
