@@ -6,6 +6,15 @@ document.addEventListener('DOMContentLoaded', function() {
         placeholder.textContent = attendeeID;
     });
 
+    // Personalize the Data Set JSON example with the attendee's dialed number
+    // and queue name while keeping the displayed JSON copyable and valid.
+    const dialedNumber = localStorage.getItem('attendeeDialedNumber');
+    document.querySelectorAll('pre code').forEach(function(codeBlock) {
+        codeBlock.textContent = codeBlock.textContent
+            .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
+            .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
+    });
+
     function displayCopyableCredential(valueId, containerSelector, storageKey, label) {
         const valueElement = document.getElementById(valueId);
         const container = document.querySelector(containerSelector);

@@ -40,8 +40,8 @@ Your mission is to:
     ```json
     {
       "routingByDnis": {
-        "18005550101": {
-          "queue": "Billing",
+        "__ATTENDEE_DNIS__": {
+          "queue": "__ATTENDEE_QUEUE__",
           "language": "en"
         },
         "18005550102": {
