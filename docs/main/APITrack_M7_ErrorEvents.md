@@ -48,7 +48,7 @@ Your mission is to:
 
 ## Discover the Event Type
 
-1. Open the [Webex Contact Center developer portal Webhooks API guide](https://developer-portal-intb.ciscospark.com/webex-contact-center/docs/api/guides/webhooks-cc#flows) and locate the Subscriptions API operations.
+1. Open the Webex Contact Center developer portal and locate the Webhooks API guide and Subscriptions API operations.
 2. Use the **List event types** operation. Authenticate with your administrator bearer token when prompted.
 3. Find the Flow Error event in the response. Record its event type name and the `resourceVersion` returned in the event metadata. The transcript identifies the event as `flow:error`; use the exact event type and resource version returned by your tenant's API rather than copying a version from a different environment.
 4. Record your Contact Center organization ID. Use the organization for which you want to receive flow error notifications.
@@ -64,7 +64,7 @@ Your mission is to:
 
     ```json
     {
-      "name": "FlowError_<Your_Attendee_ID>",
+      "name": "FlowError___ATTENDEE_ID__",
       "description": "Cisco Live lab subscription for flow error events",
       "eventTypes": [
         {
@@ -110,11 +110,5 @@ Use a dedicated lab flow and entry point. Do not deliberately introduce errors i
 When you finish, delete the lab subscription using the Subscriptions API's delete operation if your lab environment permits it. The usewebhook.com URL is temporary; close the receiver when you no longer need to inspect events. Remove or disable the intentionally failing test flow when it is no longer needed.
 
 ---
-
-## Feature References
-
-- [WXCC-8028: Flow Designer Error Webhook for Observability (Jira)](https://jira-eng-sjc12.cisco.com/jira/browse/WXCC-8028)
-- [WXCC-8028 feature documentation (Confluence)](https://confluence-eng-gpk2.cisco.com/conf/spaces/CPO/pages/843521407/WXCC-8028+Flow+Designer+Error+Webhook+for+Observability)
-- [Webex Contact Center Webhooks API guide](https://developer-portal-intb.ciscospark.com/webex-contact-center/docs/api/guides/webhooks-cc#flows)
 
 <p style="text-align:center"><strong>Congratulations, you have successfully registered for Flow Error events and verified notifications from a test interaction! 🎉</strong></p>

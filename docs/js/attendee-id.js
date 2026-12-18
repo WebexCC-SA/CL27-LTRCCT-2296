@@ -11,11 +11,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const dialedNumber = localStorage.getItem('attendeeDialedNumber');
     document.querySelectorAll('pre code').forEach(function(codeBlock) {
         codeBlock.textContent = codeBlock.textContent
+            .replaceAll('__ATTENDEE_ID__', attendeeID)
             .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
             .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
     });
     document.querySelectorAll('.copy-static[data-copy-text]').forEach(function(copyButton) {
         copyButton.dataset.copyText = copyButton.dataset.copyText
+            .replaceAll('__ATTENDEE_ID__', attendeeID)
             .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
             .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
     });
@@ -28,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let textNode;
     while ((textNode = textWalker.nextNode())) {
         textNode.textContent = textNode.textContent
+            .replaceAll('__ATTENDEE_ID__', attendeeID)
             .replaceAll('__ATTENDEE_DNIS__', dialedNumber || 'Your_Dialed_Number')
             .replaceAll('__ATTENDEE_QUEUE__', `${attendeeID}_Queue`);
     }
