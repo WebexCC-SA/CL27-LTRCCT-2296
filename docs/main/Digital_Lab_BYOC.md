@@ -266,6 +266,10 @@ Your mission is to:
 
 17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
+    **<details><summary>Check full Custom Messaging (BYOC) flow</summary>**
+    ![Work Item - Flow Overview](../graphics/Digital_Track/BYOC_Channel_Flow_Overview.png)
+    </details>
+
 18. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.

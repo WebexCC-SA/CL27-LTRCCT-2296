@@ -141,6 +141,10 @@ Your mission is to:
 
 12. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
+    **<details><summary>Check full Work Item flow</summary>**
+    ![Work Item - Flow Overview](../graphics/Digital_Track/Work_Item_Flow_Overview.png)
+    </details>
+
 13. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
