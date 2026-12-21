@@ -3,11 +3,9 @@
 icon: material/medal
 ---
 
-🚨 **<span style="color: red;">Important Lab Dependency</span>**
+🚨 **<span style="color: red;">Important Note</span>**
 
- This mission requires configuration created in the following missions:
-
-1. **<span style="color: green;">NO DEPENDENCY</span>**
+1. **<span style="color: green;">This feature cannot be configured for the lab scenario as it monitors all flow error events.</span>**
 
 ---
 
@@ -121,7 +119,7 @@ Then click on **Copy URL** button next to the webhook URL at the top of the page
 2. In Control Hub navigate to **Flows**, click on **Manage Flows**, and select **Import Flows**.
 2. **Choose a File** you downloaded in step 1 and click **Import**.
 -------
--------
+
 3. Name the flow **<span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
 
     The flow canvas opens with the initial **Start Flow** node.
