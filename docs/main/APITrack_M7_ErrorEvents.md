@@ -81,16 +81,20 @@ Then click on **Copy URL** button next to the webhook URL at the top of the page
 !!! Note
     Use **Ctrl+F** to quickly navigate through API Response 
 
-4. Click on avatar icon and record your Contact Center organization ID by clicking on copy button next to encrypted Org.id value.
+!!! Note
+    Since you are logged into Developer Portal by using local administrator account, the organization id and Bearer token have been pre-populated, hence you don't need to copy them twice. 
 
 !!! Warning
-    Do not paste an access token into a shared document, screenshot, or webhook request body. Use the API portal's authorization controls or another approved API client, and keep the token out of saved lab notes.
+ DO NOT paste a Bearer token into a shared document, screenshot, or webhook request body. Use the API portal's authorization controls or another approved API client, and keep the token out of saved lab notes.
 
 ## Register the Subscription
 
-1. In the developer portal, open the **Create/Register subscription** operation and select **Try it out**.
+1. In the developer portal, open the **Register Subscription** operation and select **Request Body (JSON)** tab in **Configuration** window.
+
+
 2. Authorize the request with the administrator bearer token that has the required `cjp_config` scope.
-3. Provide a request body like the following. Replace every placeholder with the values for your tenant and receiver, and match the schema shown by the portal if field casing differs:
+
+3. Clear an existing code and provide a request body like the following. Replace `destinationURL` placeholder with the receiver URL you copied **Prepare the Webhook Receiver** section of this lab:
 
     ```json
     {
@@ -99,23 +103,30 @@ Then click on **Copy URL** button next to the webhook URL at the top of the page
       "eventTypes": [
         {
           "name": "flow:error",
-          "resourceVersion": "<RESOURCE_VERSION_FROM_LIST_EVENT_TYPES>"
+          "resourceVersion": "1.0.0"
         }
       ],
       "destinationURL": "<YOUR_USEWEBHOOK_POST_URL>",
-      "orgId": "<YOUR_CONTACT_CENTER_ORG_ID>"
+      "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
     }
     ```
 
 4. Submit the request. Confirm that the API returns a successful response and note the subscription ID and status. If the operation reports that a subscription with the same name already exists, use a unique attendee suffix or remove the old lab subscription before retrying.
 5. Keep the webhook receiver page open. No event should appear until a subscribed flow error occurs.
 
-!!! Note
-    The required event type, resource version, and request property names are defined by the API response and operation schema. Use the values displayed by the developer portal for your environment.
-
 ## Prepare a Flow That Produces Errors
 
-Use a dedicated lab flow and entry point. Do not deliberately introduce errors into a production flow.
+1. Download the [FlowError___ATTENDEE_ID__](URL){:target="\_blank"}.
+
+2. In Control Hub navigate to **Flows**, click on **Manage Flows**, and select **Import Flows**.
+2. **Choose a File** you downloaded in step 1 and click **Import**.
+-------
+-------
+3. Name the flow **<span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
+
+    The flow canvas opens with the initial **Start Flow** node.
+
+
 
 1. In Flow Designer, create or open a voice flow that you can safely test. Add a **Play Message** activity, then a **Menu** activity that accepts only the digit `0`.
 2. Configure the menu's no-match/retry path so the caller can continue after an invalid choice. The test should include one invalid digit (for example, `8`) before the valid digit `0`.
