@@ -53,7 +53,7 @@ Your mission is to:
         "ACCT-1001": {
           "vip": true,
           "supportTier": "Premium",
-          "preferredQueue": "PrioritySupport"
+          "preferredQueue": "__ATTENDEE_QUEUE__"
         },
         "ACCT-1002": {
           "vip": false,
@@ -204,7 +204,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
 <details markdown="1"><summary>**Option B: Customer Entitlements Lookup**</summary>
 
-Use this path when an account ID determines the caller's support treatment.
+Use the incoming contact's DNIS to look up the account record, then use its VIP status, support tier, preferred queue, and priority to control the contact's treatment.
 
 ### Configure the Flow
 
@@ -212,7 +212,7 @@ Use this path when an account ID determines the caller's support treatment.
 2. Make sure **Flow** is selected. Choose **Start from scratch**, then click **Next**.
 3. Name the flow **<span class="attendee-id-container">DataSet_Entitlement_<span class="attendee-id-placeholder" data-prefix="DataSet_Entitlement_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
 
-    The flow canvas opens with the initial **Start Flow** node.
+    The flow canvas opens with the initial **NewContact** node.
 
 4. Add these flow variables:
 
@@ -223,14 +223,18 @@ Use this path when an account ID determines the caller's support treatment.
       > Type: **String**
       >
       > Default Value: **ACCT-1001**<span class="copy-static" data-copy-text="ACCT-1001"><span class="copy" title="Click to copy!"></span></span>
+      >
+      > Select **Available in Agent Desktop** and set the desktop label to **Account ID**.
 
     - VIP variable:
 
       > Name: **VIP**<span class="copy-static" data-copy-text="VIP"><span class="copy" title="Click to copy!"></span></span>
       >
-      > Type: **Boolean** (or the closest supported type)
+      > Type: **Boolean**
       >
-      > Default Value: leave it empty
+      > Default Value: **False**
+      >
+      > Select **Available in Agent Desktop** and set the desktop label to **VIP Status**.
 
     - SupportTier variable:
 
@@ -248,55 +252,73 @@ Use this path when an account ID determines the caller's support treatment.
       >
       > Default Value: leave it empty
 
+    - initialPriority variable:
+
+      > Name: **initialPriority**<span class="copy-static" data-copy-text="initialPriority"><span class="copy" title="Click to copy!"></span></span>
+      >
+      > Type: **Integer**
+      >
+      > Default Value: **0**
+
 5. Add a **Data Store Lookup** node.
 
     > Activity Label: **Lookup_Entitlement**<span class="copy-static" data-copy-text="Lookup_Entitlement"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **Start Flow** to this node.
+    > Connect **NewContact** to this node.
     >
     > Select the **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
     >
-    > Configure the lookup path to retrieve the account record. Insert **AccountID** using the variable picker:
+    > Add these lookup paths and target variables. Insert **NewContact.DNIS** using the variable picker in each path, as shown in the flow export:
     >
-    >> `$.entitlementsByAccount.{{AccountID}}`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{AccountID}}"><span class="copy" title="Click to copy!"></span></span>
-    >
-    > In the output or parsed-variable settings, add these mappings:
-    >
-    >> Path: `vip`<span class="copy-static" data-copy-text="vip"><span class="copy" title="Click to copy!"></span></span> -> Output Variable: **VIP**<span class="copy-static" data-copy-text="VIP"><span class="copy" title="Click to copy!"></span></span>
+    >> Account ID path: `$.entitlementsByAccount.{{NewContact.DNIS}}.accountId`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.accountId"><span class="copy" title="Click to copy!"></span></span>
     >>
-    >> Path: `supportTier`<span class="copy-static" data-copy-text="supportTier"><span class="copy" title="Click to copy!"></span></span> -> Output Variable: **SupportTier**<span class="copy-static" data-copy-text="SupportTier"><span class="copy" title="Click to copy!"></span></span>
+    >> Target variable: **AccountID**
     >>
-    >> Path: `preferredQueue`<span class="copy-static" data-copy-text="preferredQueue"><span class="copy" title="Click to copy!"></span></span> -> Output Variable: **PreferredQueue**<span class="copy-static" data-copy-text="PreferredQueue"><span class="copy" title="Click to copy!"></span></span>
+    >> Support tier path: `$.entitlementsByAccount.{{NewContact.DNIS}}.supportTier`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.supportTier"><span class="copy" title="Click to copy!"></span></span>
+    >>
+    >> Target variable: **SupportTier**
+    >>
+    >> Preferred queue path: `$.entitlementsByAccount.{{NewContact.DNIS}}.preferredQueue`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.preferredQueue"><span class="copy" title="Click to copy!"></span></span>
+    >>
+    >> Target variable: **PreferredQueue**
+    >>
+    >> VIP path: `$.entitlementsByAccount.{{NewContact.DNIS}}.vip`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.vip"><span class="copy" title="Click to copy!"></span></span>
+    >>
+    >> Target variable: **VIP**
+    >>
+    >> Priority path: `$.entitlementsByAccount.{{NewContact.DNIS}}.priority`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.priority"><span class="copy" title="Click to copy!"></span></span>
+    >>
+    >> Target variable: **initialPriority**
     >
-    > We will connect the lookup outputs in the following steps. If your Flow Designer only returns a single JSON result, save it to a String variable and use the supported output path configuration to extract the fields.
+    > Connect the **default** and **dataNotFound** outputs to the Case node, as shown in the flow export. Connect **error** to **End Flow**.
 
 6. Add a **Case** node.
 
-    > Activity Label: **VIP_Case_Check**<span class="copy-static" data-copy-text="VIP_Case_Check"><span class="copy" title="Click to copy!"></span></span>
+    > Configure the expression to use **VIP** as a Boolean variable.
     >
-    > Connect the **default** output of **Lookup_Entitlement** to this node.
+    > Connect the **true** branch to the VIP message. Connect the **false** branch to **Set Contact Priority**.
     >
-    > Variable: **VIP**<span class="copy-static" data-copy-text="VIP"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Configure a **true** branch and a default/false branch.
-    >
-    > We will connect both case branches in the following steps.
 
-7. Add two **Play Message** nodes and a **Disconnect Contact** node.
+7. Add two **Play Message** nodes, a **Set Contact Priority** node, a **Queue Contact** node, and a **Disconnect Contact** node.
 
-    > Connect the **true** branch to the VIP message node and the default/false branch to the standard message node.
-    >
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
     > VIP message: **You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}.**<span class="copy-static" data-copy-text="You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Standard message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}.**<span class="copy-static" data-copy-text="Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}."><span class="copy" title="Click to copy!"></span></span>
+    > Standard message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.**
     >
-    > Insert **SupportTier** and **PreferredQueue** using the variable picker where available. Connect both messages to **Disconnect Contact**.
+    > Connect the VIP branch to the VIP message, then to **Disconnect Contact**. Continue the false branch from **Set Contact Priority** to the standard message.
     >
-    > Connect the lookup's **dataNotFound** output to a **Play Message** node that says **Account data has not been found. Good bye.**<span class="copy-static" data-copy-text="Account data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span>, then connect it to **Disconnect Contact**.
+    > In **Set Contact Priority**, choose the variable priority option and select **initialPriority**.
     >
-    > Connect error outputs to **End Flow**.
+    > Connect **Set Contact Priority** to the standard message. Connect that message to **Queue Contact**. Set the destination to **Variable Queue**, use **PreferredQueue** as the destination variable, and select your fallback queue. Connect its default output to the **WaitTreatment** subflow.
+    >
+    > Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement. Connect **WaitTreatment**'s default output to the message, enable **Text-To-Speech** with **Cisco Cloud Text-to-Speech**, and use: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.** Connect the announcement back to **WaitTreatment**.
+    >
+    > Connect the Case node output to the VIP or standard treatment branch. The export routes **dataNotFound** to the Case node as well.
+    >
+    > Connect error/failure outputs from the lookup, Case, message, priority, queue, and wait activities to **End Flow**.
 
 8. Validate and publish the flow:
 
@@ -312,8 +334,10 @@ Use this path when an account ID determines the caller's support treatment.
 
 ### Test Option B
 
-1. Run the flow with the default **AccountID** value, **ACCT-1001**. Confirm **VIP** is true, **SupportTier** is `Premium`, and the VIP branch is taken.
-2. In **Debug**, inspect **Lookup_Entitlement** and verify its returned fields and variable mappings.
+1. Place a call that enters the flow with the matching DNIS and confirm the lookup returns the expected account data. With the provided test record, verify **AccountID** is `ACCT-1001`, **VIP** is true, **SupportTier** is `Premium`, **PreferredQueue** matches the record, and the VIP branch is taken.
+2. On Agent Desktop, verify the call's **Account ID** and **VIP Status** values are displayed and match the lookup results.
+3. In **Flow Designer Debug**, inspect **Lookup_Entitlement** and verify its **Modified Variables** include the expected AccountID, VIP, SupportTier, PreferredQueue, and initialPriority values.
+4. In Debug, inspect the **Case** activity inputs to confirm it evaluates **VIP**, and inspect the **Set Contact Priority** node activity input to confirm it uses **initialPriority**. Also verify the selected queue and the wait treatment path.
 
 </details>
 
