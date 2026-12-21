@@ -99,13 +99,11 @@ Then click on **Copy URL** button next to the webhook URL at the top of the page
       "name": "FlowError___ATTENDEE_ID__",
       "description": "Cisco Live lab subscription for flow error events",
       "eventTypes": [
-        {
-          "name": "flow:error",
-          "resourceVersion": "1.0.0"
-        }
+        "flow:error"
       ],
       "destinationURL": "<YOUR_USEWEBHOOK_POST_URL>",
-      "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98"
+      "orgId": "e56f00d4-98d8-4b62-a165-d05a41243d98",
+      "resourceVersion": "flow:1.0.0"
     }
     ```
 
@@ -117,32 +115,48 @@ Then click on **Copy URL** button next to the webhook URL at the top of the page
 1. Download the [FlowError___ATTENDEE_ID__](URL){:target="\_blank"}.
 
 2. In Control Hub navigate to **Flows**, click on **Manage Flows**, and select **Import Flows**.
-2. **Choose a File** you downloaded in step 1 and click **Import**.
--------
 
-3. Name the flow **<span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
+3. **Choose a File** you downloaded in step 1 and click **Import**. The flow doesn't require any modification and is ready to go. 
 
-    The flow canvas opens with the initial **Start Flow** node.
+    !!! Note
+        The flow has multiple configuration mistakes and this is exactly what we need.
 
+4.  Validate and publish the flow:
 
+    > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
+    >
+    > - If there are no **Flow Errors** after validation is complete, click on **Publish Flow** next to it.
+    >
+    > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.  
 
-1. In Flow Designer, create or open a voice flow that you can safely test. Add a **Play Message** activity, then a **Menu** activity that accepts only the digit `0`.
-2. Configure the menu's no-match/retry path so the caller can continue after an invalid choice. The test should include one invalid digit (for example, `8`) before the valid digit `0`.
-3. After the menu path, add a **Get Queue Info** activity with a queue reference or required queue data intentionally absent or invalid for this isolated test. Connect the error path through the retry logic so the activity is attempted multiple times, then connect the final path to **Disconnect Contact**.
-4. Validate and publish the flow, then associate it with a test voice entry point that you are authorized to call.
+    ![Profiles](../graphics/Lab2/___.gif)
 
-!!! Note
-    The transcript's example produces one menu error and repeated Get Queue Info failures before disconnecting. The exact number of notifications can vary with your retry settings and flow behavior. The goal is to create and identify activity failures, not to depend on a fixed event count.
+5. Switch to Control Hub and navigate to **Channels** under Customer Experience Section
+  
+    > - Locate your Inbound Channel (you can use the search): **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+    >
+    > - Select the Routing Flow: **<span class="attendee-id-container">ReturningCaller_<span class="attendee-id-placeholder" data-prefix="ReturningCaller_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**
+    >
+    > - Select the Version Label: **Latest**
+    >
+    > - Click Save in the lower right corner of the screen
+
+    ![Profiles](../graphics/Lab2/___.gif)
 
 ## Simulate and Inspect the Events
 
-1. Call the test entry point from Webex App or another phone.
-2. Listen to the prompt, press an invalid digit such as `8`, then follow the retry prompt and press `0` to continue through the flow.
-3. Wait for the contact to finish. In Flow Designer, open **Debug** and select the latest interaction.
-4. Inspect the Menu activity and the Get Queue Info activity. Confirm which activities show errors, read their error details, and note the interaction ID and flow/version information displayed for the interaction.
-5. Return to usewebhook.com and inspect the received POST requests. Open a request body and locate the event data. Depending on the schema version, the payload includes details such as interaction ID, flow ID, version ID, start/end timestamps, activity name, status, status description, and a debug URL.
-6. Compare the event's interaction, flow, and activity details with the Debug view. Confirm that the event identifies the failing activity and that its status description helps explain the failure.
-7. Review the other requests and correlate them to the failures observed in Debug. A retrying activity may create more than one event.
+1. Switch to the **[UseWebhook site](https://usewebhook.com/){:target="_blank"}** tab in your browser - you can clear data in Request Inbox if there is any data
+
+2. Using Webex, place another call to your Inbound Channel number **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**
+
+3.   In the Request Inbox of the **UseWebhook.com** you should see at least 3 incomming **POST** requests. Inspect each of them.
+
+4. In your Flow:
+      1. Open Flow Debugger.
+      2. Select the last interaction (at the top of the list).
+      3. Trace the steps taken in the flow.
+
+
 
 ## Clean Up
 
