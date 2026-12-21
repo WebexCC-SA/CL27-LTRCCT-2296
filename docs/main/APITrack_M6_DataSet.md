@@ -5,7 +5,9 @@ icon: material/medal
 
 🚨 **<span style="color: red;">Important Lab Dependency</span>**
 
-This mission requires access to a Webex Contact Center organization with permissions to manage Data Sets and create/publish flows.
+ This mission requires configuration created in the following missions:
+
+1. **<span style="color: green;">NO DEPENDENCY</span>**
 
 ---
 
@@ -51,18 +53,18 @@ Your mission is to:
       },
       "entitlementsByAccount": {
         "__ATTENDEE_DNIS__": {
-	      "accountId": "ACCT-1001",
-        "vip": true,
-        "supportTier": "Premium",
-        "priority": 2,
-        "preferredQueue": "__ATTENDEE_QUEUE__"
+	        "accountId": "ACCT-1001",
+          "vip": true,
+          "supportTier": "Premium",
+          "priority": 2,
+          "preferredQueue": "__ATTENDEE_QUEUE__"
         },
         "+14694091111": {
-	      "accountId": "ACCT-1002",
-        "vip": false,
-        "supportTier": "Standard",
-        "priority": 9,
-        "preferredQueue": "GeneralSupport"
+	        "accountId": "ACCT-1002",
+          "vip": false,
+          "supportTier": "Standard",
+          "priority": 9,
+          "preferredQueue": "GeneralSupport"
         }
       }
     }
@@ -226,7 +228,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       >
       > Type: **String**
       >
-      > Select **Available in Agent Desktop** and set the desktop label to **Account ID**.
+      > Select **Available in Agent Desktop** and set the desktop label to **Account ID**<span class="copy-static" data-copy-text="Account ID"><span class="copy" title="Click to copy!"></span></span>.
 
     - VIP variable:
 
@@ -236,7 +238,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       >
       > Default Value: **False**
       >
-      > Select **Available in Agent Desktop** and set the desktop label to **VIP Status**.
+      > Select **Available in Agent Desktop** and set the desktop label to **VIP Status**<span class="copy-static" data-copy-text="VIP Status"><span class="copy" title="Click to copy!"></span></span>.
 
     - SupportTier variable:
 

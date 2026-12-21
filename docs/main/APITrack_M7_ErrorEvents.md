@@ -5,11 +5,9 @@ icon: material/medal
 
 🚨 **<span style="color: red;">Important Lab Dependency</span>**
 
-This mission requires:
+ This mission requires configuration created in the following missions:
 
-1. A Webex Contact Center organization with permission to create subscriptions.
-2. An administrator access token with the `cjp_config` scope (the feature guide may label this scope differently in some environments; use the scope required by the API in your tenant).
-3. A voice entry point and phone number that you can call to run the test flow.
+1. **<span style="color: green;">NO DEPENDENCY</span>**
 
 ---
 
@@ -19,7 +17,7 @@ This mission requires:
 
 Flow errors can happen in individual activities while a contact is being handled. A subscription lets an external system receive a webhook notification when a flow activity fails, so an administrator can correlate the event with the flow interaction and investigate the issue.
 
-In this mission, you will create a webhook receiver with [usewebhook.com](https://usewebhook.com/), discover the Flow Error event type, register a subscription, and trigger errors in a test flow. You will then inspect the webhook events and compare them with Flow Designer debug data.
+In this mission, you will create a webhook receiver with [UseWebhook.com](https://usewebhook.com/), discover the Flow Error event type, register a subscription, and trigger errors in a test flow. You will then inspect the webhook events and compare them with Flow Designer debug data.
 
 ## Call Flow Overview
 
@@ -32,26 +30,58 @@ In this mission, you will create a webhook receiver with [usewebhook.com](https:
 
 Your mission is to:
 
-1. Prepare a webhook receiver and an administrator token with the required scope.
+1. Prepare a webhook receiver.
+
 2. Discover the Flow Error event type and its resource version through the Subscriptions API.
 3. Register a subscription for your organization and the webhook receiver.
 4. Simulate flow activity errors and verify the resulting webhook notifications.
 
 ## Prepare the Webhook Receiver
 
-1. Open [usewebhook.com](https://usewebhook.com/) and create a temporary webhook endpoint. Keep the page open so you can inspect incoming requests.
+1. Open [UseWebhook.com](https://usewebhook.com/) and create a temporary webhook endpoint. 
+Then click on **Copy URL** button next to the webhook URL at the top of the page to make a copy of URL.
+**<span style="color: red;">Keep the page open so you can inspect incoming requests.</span>**
+
 2. Copy the unique **POST** URL provided by the service. This is the subscription's `destinationURL`.
 3. Treat this URL as a secret while the lab is running. Anyone who has it may be able to view requests sent to it. Do not reuse it for production data.
 
-!!! Note
-    The feature demo transcript uses a mock endpoint. In this lab, usewebhook.com serves the same purpose: it receives and displays the POST requests delivered by the subscription.
 
 ## Discover the Event Type
 
-1. Open the Webex Contact Center developer portal and locate the Webhooks API guide and Subscriptions API operations.
-2. Use the **List event types** operation. Authenticate with your administrator bearer token when prompted.
-3. Find the Flow Error event in the response. Record its event type name and the `resourceVersion` returned in the event metadata. The transcript identifies the event as `flow:error`; use the exact event type and resource version returned by your tenant's API rather than copying a version from a different environment.
-4. Record your Contact Center organization ID. Use the organization for which you want to receive flow error notifications.
+1. Open [**Developer Portal**](https://developer.webex.com/){:target="_blank"} and click on **Sign In**. 
+   Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**. You will see another login screen where you may need to enter the email address again and the password provided to you.
+
+2. Click on the little arrow next to **Documentation** dropdown menu, then select choose **Webex Contact Center** under **Customer Experience** section. 
+
+    ![profiles](../graphics/Lab2/DevPortalLogin.gif)
+
+3. On Menu panel on the left, scroll down to **API Reference** section, expand **Data** then expand **Subscriptions**. Look at the list of available API calls.
+
+4. Click on the **List event types** operation. Then on the right-hand side **Configuration** window click on **Run**. This will list all available event types to which you can subscribe.
+
+3. Find the Flow Error event and the Flow Resource version in the response. They should look like as follows:
+
+    > Flow Error event
+    >
+    ```json
+    {
+        "name": "flow:error",
+        "resource": "flow",
+        "action": "error"
+    }
+    ```
+    > Flow Resource version
+    >
+    ```json
+    {
+        "resource": "flow",
+        "version": "1.0.0"
+    }
+    ```
+!!! Note
+    Use **Ctrl+F** to quickly navigate through API Response 
+
+4. Click on avatar icon and record your Contact Center organization ID by clicking on copy button next to encrypted Org.id value.
 
 !!! Warning
     Do not paste an access token into a shared document, screenshot, or webhook request body. Use the API portal's authorization controls or another approved API client, and keep the token out of saved lab notes.
