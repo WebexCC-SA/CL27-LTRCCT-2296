@@ -1,4 +1,4 @@
----
+﻿---
 #icon: material/folder-open-outline
 icon: material/medal
 ---
@@ -50,15 +50,19 @@ Your mission is to:
         }
       },
       "entitlementsByAccount": {
-        "ACCT-1001": {
-          "vip": true,
-          "supportTier": "Premium",
-          "preferredQueue": "__ATTENDEE_QUEUE__"
+        "__ATTENDEE_DNIS__": {
+	      "accountId": "ACCT-1001",
+        "vip": true,
+        "supportTier": "Premium",
+        "priority": 2,
+        "preferredQueue": "__ATTENDEE_QUEUE__"
         },
-        "ACCT-1002": {
-          "vip": false,
-          "supportTier": "Standard",
-          "preferredQueue": "GeneralSupport"
+        "+14694091111": {
+	      "accountId": "ACCT-1002",
+        "vip": false,
+        "supportTier": "Standard",
+        "priority": 9,
+        "preferredQueue": "GeneralSupport"
         }
       }
     }
@@ -221,8 +225,6 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       > Name: **AccountID**<span class="copy-static" data-copy-text="AccountID"><span class="copy" title="Click to copy!"></span></span>
       >
       > Type: **String**
-      >
-      > Default Value: **ACCT-1001**<span class="copy-static" data-copy-text="ACCT-1001"><span class="copy" title="Click to copy!"></span></span>
       >
       > Select **Available in Agent Desktop** and set the desktop label to **Account ID**.
 
