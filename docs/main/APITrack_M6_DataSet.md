@@ -442,7 +442,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
 6. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
 
-7. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right conher of the debug pannel. 
+7. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right corner of the debug pannel. 
 
 8. Scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
 

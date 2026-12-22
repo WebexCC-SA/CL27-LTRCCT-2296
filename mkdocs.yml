@@ -128,10 +128,10 @@ nav:
       - Lab Guide:
             - "Mission 1: Setup MCP for Webex Contact Cente": ./main/MCP_M1.md
             - "Mission 2: Use MCP Search and navigate.": ./main/MCP_M2.md
-            - "Mission 2: Create a brand new flow wit MCP": ./main/MCP_M3.md
-            - "Mission 3: Audit Version Changes": ./main/MCP_M4.md
-            - "Mission 4: Design Flows by Code": ./main/MCP_M5.md
-            - "Mission 5: Flow AI Assistant (Canvas-Native Copilot)": ./main/MCP_M6.md
+            - "Mission 3: Create a brand new flow wit MCP": ./main/MCP_M3.md
+            - "Mission 4: Audit Version Changes": ./main/MCP_M4.md
+            - "Mission 5: Design Flows by Code": ./main/MCP_M5.md
+            - "Mission 6: Flow AI Assistant (Canvas-Native Copilot)": ./main/MCP_M6.md
       - Conclusion: ./main/MCP_FlowTrack_Conclusion.md
   - DIGITAL CHANNEL TRACK:
       - Lab Guide:
