@@ -69,6 +69,7 @@ Your mission is to:
       }
     }
     ```
+    ![Profiles](../graphics/APIDataSet/API_Dataset_shared-1.gif)
 
 2. In Control Hub, open **Data Sets** under the flow tools and choose **Create/Upload Data Set**.
 3. Set the name to **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**, add a description, select your JSON file, and upload it.
@@ -77,6 +78,8 @@ Your mission is to:
 
     - `$.routingByDnis.__ATTENDEE_DNIS__.queue`<span class="copy-static" data-copy-text="$.routingByDnis.__ATTENDEE_DNIS__.queue"><span class="copy" title="Click to copy!"></span></span> returns `__ATTENDEE_QUEUE__`.
     - `$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier`<span class="copy-static" data-copy-text="$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier"><span class="copy" title="Click to copy!"></span></span> returns `Premium`.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_shared-2.gif)
 
 !!! Note
     Data Set limits and available controls may vary by tenant. Use the values and limits shown in your Control Hub environment.
@@ -105,6 +108,8 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
     The flow canvas opens with the initial **Start Flow** node.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-1.gif)
+
 4. Add these flow variables:
 
     - RouteQueue variable:
@@ -122,6 +127,8 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
       > Type: **String**
       >
       > Default Value: leave it empty
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-2.gif)
 
 5. Add a **Data Store Lookup** node.
 
