@@ -25,10 +25,9 @@ document.addEventListener('DOMContentLoaded', function() {
          const staticTextElements = document.querySelectorAll('.copy-static');
             
          staticTextElements.forEach(function (staticElement) {
-             const staticText = staticElement.getAttribute('data-copy-text'); // Get configured static text
-        
              // Set up click event to copy the static text
              staticElement.addEventListener('click', function () {
+                 const staticText = staticElement.getAttribute('data-copy-text');
                  navigator.clipboard.writeText(staticText).then(() => {
                      console.log("Static text copied to clipboard");
                  }).catch(err => {
