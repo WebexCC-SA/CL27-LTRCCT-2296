@@ -44,11 +44,11 @@ Your mission is to:
       "routingByDnis": {
         "__ATTENDEE_DNIS__": {
           "queue": "__ATTENDEE_QUEUE__",
-          "language": "en"
+          "language": "english"
         },
         "18005550102": {
           "queue": "TechnicalSupport",
-          "language": "en"
+          "language": "spanish"
         }
       },
       "entitlementsByAccount": {
