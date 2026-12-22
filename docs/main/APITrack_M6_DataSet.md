@@ -53,18 +53,18 @@ Your mission is to:
       },
       "entitlementsByAccount": {
         "__ATTENDEE_DNIS__": {
-	        "accountId": "ACCT-1001",
-          "vip": true,
-          "supportTier": "Premium",
-          "priority": 2,
-          "preferredQueue": "__ATTENDEE_QUEUE__"
+	       "accountId": "ACCT-1001",
+         "vip": true,
+         "supportTier": "Premium",
+         "priority": 2,
+         "preferredQueue": "__ATTENDEE_QUEUE__"
         },
         "+14694091111": {
-	        "accountId": "ACCT-1002",
-          "vip": false,
-          "supportTier": "Standard",
-          "priority": 9,
-          "preferredQueue": "GeneralSupport"
+	       "accountId": "ACCT-1002",
+         "vip": false,
+         "supportTier": "Standard",
+         "priority": 9,
+         "preferredQueue": "GeneralSupport"
         }
       }
     }
@@ -76,7 +76,7 @@ Your mission is to:
 5. In the Data Set test tool, confirm these paths return values:
 
     - `$.routingByDnis.__ATTENDEE_DNIS__.queue`<span class="copy-static" data-copy-text="$.routingByDnis.__ATTENDEE_DNIS__.queue"><span class="copy" title="Click to copy!"></span></span> returns `__ATTENDEE_QUEUE__`.
-    - `$.entitlementsByAccount.ACCT-1001.supportTier` returns `Premium`.
+    - `$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier`<span class="copy-static" data-copy-text="$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier"><span class="copy" title="Click to copy!"></span></span> returns `Premium`.
 
 !!! Note
     Data Set limits and available controls may vary by tenant. Use the values and limits shown in your Control Hub environment.
