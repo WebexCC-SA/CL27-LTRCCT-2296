@@ -368,7 +368,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
-    > Text-to-speech message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.****<span class="copy-static" data-copy-text="Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.**"><span class="copy" title="Click to copy!"></span></span>
+    > Text-to-speech message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.**<span class="copy-static" data-copy-text="Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again."><span class="copy" title="Click to copy!"></span></span>
 
     > Connect the **false** output of the **Case** node to this **Play Message** node.
     >
@@ -386,7 +386,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Connect **Play Message** that proceeds after **Set Contact Priority** node to this node. 
 
-    ![Profiles](../graphics/APIDataSet/API_Dataset_A-4.gif)
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-5.gif)
 
 9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
@@ -400,7 +400,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
 
-    ![Profiles](../graphics/APIDataSet/API_Dataset_A-5.gif)
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-6.gif)
 
 10. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
 
@@ -418,7 +418,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
-    ![Profiles](../graphics/APIDataSet/API_Dataset_A-6.gif)
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-7.gif)
 
 12. Map the flow to your inbound entry point:
 
@@ -426,7 +426,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Select **DataSet_DNIS_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
 
-    ![Profiles](../graphics/APIDataSet/API_Dataset_A-7.gif)
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-8.gif)
 
 ### Test Option B
 
