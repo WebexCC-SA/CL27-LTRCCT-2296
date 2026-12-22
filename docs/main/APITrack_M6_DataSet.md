@@ -148,7 +148,11 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >>
     >> Target variable: **RouteLanguage**<span class="copy-static" data-copy-text="RouteLanguage"><span class="copy" title="Click to copy!"></span></span>
     >
+    > Optionally, you can test out the expression against the selected data set by clicking on  **Preview data item** and pasting your DNIS number `__ATTENDEE_DNIS__`<span class="copy-static" data-copy-text="__ATTENDEE_DNIS__"><span class="copy" title="Click to copy!"></span></span> into **NewContact.DNIS**.
+    >
     > We will connect the lookup outputs in the following steps.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-3.gif)
 
 6. Add a **Play Message** node for the lookup's **default** output.
 
