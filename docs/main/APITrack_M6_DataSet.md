@@ -110,7 +110,10 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-1.gif)
 
-4. Add these flow variables:
+
+4. In flow properties toggle **Enable Decryption**, set **I agree** checkbox and click on **Save**.
+
+5. Add these flow variables:
 
     - RouteQueue variable:
 
@@ -130,7 +133,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-2.gif)
 
-5. Add a **Data Store Lookup** node.
+6. Add a **Data Store Lookup** node.
 
     > Activity Label: **Lookup_DNIS**<span class="copy-static" data-copy-text="Lookup_DNIS"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -154,7 +157,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-3.gif)
 
-6. Add a **Play Message** node for the lookup's **default** output.
+7. Add a **Play Message** node for the lookup's **default** output.
 
     > Connect the **default** output of **Lookup_DNIS** to this node.
     >
@@ -166,7 +169,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect this **Play Message** node to **Queue Contact**.
 
-7. Add a **Queue Contact** node.
+8. Add a **Queue Contact** node.
 
     > Destination: select **Variable Queue**.
     >
@@ -176,7 +179,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect **Queue Contact**'s default output to the **WaitTreatment** subflow.
 
-8. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
+9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
     > Connect **Queue Contact** to **WaitTreatment**.
     >
@@ -188,7 +191,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
 
-9. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
+10. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
 
     > Connect the **dataNotFound** output of **Lookup_DNIS** to this **Play Message** node.
     >
@@ -200,13 +203,13 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect the **error** outputs from the lookup, Play Message nodes, Queue Contact, and WaitTreatment to **End Flow**.
 
-10. Validate and publish the flow:
+11. Validate and publish the flow:
 
     > Enable the **Validation** toggle in the bottom right corner of the flow designer to check for errors and recommendations.
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
-11. Map the flow to your inbound entry point:
+12. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
@@ -231,7 +234,9 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     The flow canvas opens with the initial **NewContact** node.
 
-4. Add these flow variables:
+4. In flow properties toggle **Enable Decryption**, set **I agree** checkbox and click on **Save**.
+
+5. Add these flow variables:
 
     - AccountID variable:
 
@@ -275,7 +280,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       >
       > Default Value: **0**
 
-5. Add a **Data Store Lookup** node.
+6. Add a **Data Store Lookup** node.
 
     > Activity Label: **Lookup_Entitlement**<span class="copy-static" data-copy-text="Lookup_Entitlement"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -307,7 +312,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Connect the **default** and **dataNotFound** outputs to the Case node, as shown in the flow export. Connect **error** to **End Flow**.
 
-6. Add a **Case** node.
+7. Add a **Case** node.
 
     > Configure the expression to use **VIP** as a Boolean variable.
     >
@@ -315,7 +320,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     >
 
-7. Add two **Play Message** nodes, a **Set Contact Priority** node, a **Queue Contact** node, and a **Disconnect Contact** node.
+8. Add two **Play Message** nodes, a **Set Contact Priority** node, a **Queue Contact** node, and a **Disconnect Contact** node.
 
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
@@ -335,13 +340,13 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Connect error/failure outputs from the lookup, Case, message, priority, queue, and wait activities to **End Flow**.
 
-8. Validate and publish the flow:
+9. Validate and publish the flow:
 
     > Enable the **Validation** toggle in the bottom right corner of the flow designer to check for errors and recommendations.
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
-9. Map the flow to your inbound entry point:
+10. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
