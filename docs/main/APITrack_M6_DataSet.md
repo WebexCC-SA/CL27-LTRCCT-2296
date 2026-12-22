@@ -177,7 +177,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Destination Variable: **RouteQueue**<span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Fallback Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**
+    > Fallback Queue: **CCBU_Fallback_Queue**. That is needed to make sure the call will find an end queue in case API GET call fails.
     >
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-4.gif)
 
@@ -373,7 +373,9 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     > Connect the **false** output of the **Case** node to this **Play Message** node.
     >
     > Connect this **Play Message** node to **Disconnect** node.
-    
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-5.gif)
+
 10. Add a **Queue Contact** node.
 
     > Channel type: **Voice**
@@ -386,7 +388,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Connect **Play Message** that proceeds after **Set Contact Priority** node to this node. 
 
-    ![Profiles](../graphics/APIDataSet/API_Dataset_B-5.gif)
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-6.gif)
 
 9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
@@ -399,18 +401,6 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     > Text-to-Speech Message: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.**<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
     >
     > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
-
-    ![Profiles](../graphics/APIDataSet/API_Dataset_B-6.gif)
-
-10. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
-
-    > Connect the **Data not found** output of **Lookup_DNIS** to this **Play Message** node.
-    >
-    > Enable **Text-To-Speech** and select **Cisco Cloud Text-to-Speech** as the connector.
-    >
-    > Text-to-Speech Message: **Data has not been found. Good bye.**<span class="copy-static" data-copy-text="Data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > Connect this node to **Disconnect Contact**.
 
 11. Validate and publish the flow:
 
@@ -430,10 +420,35 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
 ### Test Option B
 
-1. Place a call that enters the flow with the matching DNIS and confirm the lookup returns the expected account data. With the provided test record, verify **AccountID** is `ACCT-1001`, **VIP** is true, **SupportTier** is `Premium`, **PreferredQueue** matches the record, and the VIP branch is taken.
-2. On Agent Desktop, verify the call's **Account ID** and **VIP Status** values are displayed and match the lookup results.
-3. In **Flow Designer Debug**, inspect **Lookup_Entitlement** and verify its **Modified Variables** include the expected AccountID, VIP, SupportTier, PreferredQueue, and initialPriority values.
-4. In Debug, inspect the **Case** activity inputs to confirm it evaluates **VIP**, and inspect the **Set Contact Priority** node activity input to confirm it uses **initialPriority**. Also verify the selected queue and the wait treatment path.
+1. Your Agent Desktop session should still be active. If it is not, launch **Desktop** using the cross-launch link in **Control Hub**.
+
+    **<details><summary>See how to run Agent Desktop from the Control Hub</summary>**
+
+    ![Profiles](../graphics/Lab1/RunAgentDesktop.gif)
+
+    </details>
+
+2. On your Agent Desktop, make your agent **Available** and you're ready to make a call.
+   ![Profiles](../graphics/Lab1_AI_Agent/3.15.png)
+
+
+3. . Open your Webex App and dial the Support Number provided to you, which is configured in your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** configuration.
+
+    ![profiles](../graphics/Lab1/WxApp_Test.gif)
+
+2. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
+
+3. Answer the call on and verify you see Flow variables are being populated to desktop.
+
+3. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
+
+4. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right conher of the debug pannel. 
+
+5. Scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
+
+6. Go through remaining nodes and review all the activities.
+ 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-9.gif)
 
 </details>
 
