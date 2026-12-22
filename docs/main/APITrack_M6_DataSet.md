@@ -171,13 +171,15 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
 8. Add a **Queue Contact** node.
 
+    > Channel type: **Voice**
+    >
     > Destination: select **Variable Queue**.
     >
     > Destination Variable: **RouteQueue**<span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span>
     >
     > Fallback Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**
     >
-    > Connect **Queue Contact**'s default output to the **WaitTreatment** subflow.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-4.gif)
 
 9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
@@ -191,17 +193,18 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-5.gif)
+
 10. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
 
-    > Connect the **dataNotFound** output of **Lookup_DNIS** to this **Play Message** node.
+    > Connect the **Data not found** output of **Lookup_DNIS** to this **Play Message** node.
     >
     > Enable **Text-To-Speech** and select **Cisco Cloud Text-to-Speech** as the connector.
     >
     > Text-to-Speech Message: **Data has not been found. Good bye.**<span class="copy-static" data-copy-text="Data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect this message to **Disconnect Contact**.
-    >
-    > Connect the **error** outputs from the lookup, Play Message nodes, Queue Contact, and WaitTreatment to **End Flow**.
+    > Connect this node to **Disconnect Contact**.
+
 
 11. Validate and publish the flow:
 
@@ -209,16 +212,31 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-6.gif)
+
 12. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
     > Select **DataSet_DNIS_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-7.gif)
+
 ### Test Option A
 
-1. Call using a DNIS that matches the personalized number in the Data Set. Confirm the lookup populates **RouteQueue** and **RouteLanguage**, and Queue Contact routes to the returned destination.
-2. In **Debug**, inspect the lookup outputs, Queue Contact destination, and repeating wait cycle.
+1. Open your Webex App and dial the Support Number provided to you, which is configured in your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** configuration.
+
+    ![profiles](../graphics/Lab1/WxApp_Test.gif)
+
+2. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
+
+3. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
+
+4. Click on **Lookup DNIS**, scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
+
+5. Click on **Play Message**. Verify promptsTts in **Activity Inputs**.
+ 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-8.gif)
 </details>
 
 
