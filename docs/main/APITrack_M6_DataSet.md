@@ -191,7 +191,7 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Text-to-Speech Message: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.**<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
+    > Connect the **Play Message** back to **WaitTreatment** to repeat the waiting cycle.
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-5.gif)
 
@@ -356,7 +356,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     ![Profiles](../graphics/APIDataSet/API_Dataset_B-4.gif)
 
 
-8. Add **Play Message** node.
+9. Add **Play Message** node.
 
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
@@ -364,7 +364,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     > Connect **Set Contact Priority** to this node. 
     
-9. Add one more **Play Message** and **Disconnect** nodes.
+10. Add one more **Play Message** and **Disconnect** nodes.
 
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
@@ -376,7 +376,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_B-5.gif)
 
-10. Add a **Queue Contact** node.
+11. Add a **Queue Contact** node.
 
     > Channel type: **Voice**
     >
@@ -390,7 +390,7 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_B-6.gif)
 
-9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
+12. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
     > Connect **Queue Contact** to **WaitTreatment**.
     >
@@ -400,9 +400,9 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >
     > Text-to-Speech Message: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.**<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
+    > Connect the **Play Message** back to **WaitTreatment** to repeat the waiting cycle.
 
-11. Validate and publish the flow:
+13. Validate and publish the flow:
 
     > Enable the **Validation** toggle in the bottom right corner of the flow designer to check for errors and recommendations.
     >
@@ -410,11 +410,11 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_B-7.gif)
 
-12. Map the flow to your inbound entry point:
+14. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
-    > Select **DataSet_DNIS_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
+    > Select **DataSet_Entitlement_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
 
     ![Profiles](../graphics/APIDataSet/API_Dataset_B-8.gif)
 
@@ -436,17 +436,17 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 
     ![profiles](../graphics/Lab1/WxApp_Test.gif)
 
-2. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
+4. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
 
-3. Answer the call on and verify you see Flow variables are being populated to desktop.
+5. Answer the call on and verify you see Flow variables are being populated to desktop.
 
-3. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
+6. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
 
-4. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right conher of the debug pannel. 
+7. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right conher of the debug pannel. 
 
-5. Scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
+8. Scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
 
-6. Go through remaining nodes and review all the activities.
+9. Go through remaining nodes and review all the activities.
  
     ![Profiles](../graphics/APIDataSet/API_Dataset_A-9.gif)
 
