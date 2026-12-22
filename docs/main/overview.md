@@ -19,7 +19,7 @@ icon: material/bullseye-arrow
 
         const passwordPage = new DOMParser().parseFromString(await response.text(), 'text/html');
         const passwordList = passwordPage.querySelector('.md-content__inner')?.textContent || '';
-        const passwordMatch = Array.from(passwordList.matchAll(/^\s*(\d{3})\s+(\S+)\s+(\+?\d+)\s*$/gm))
+        const passwordMatch = Array.from(passwordList.matchAll(/^\s*(\d{3})\s+(\S+)\s+(\+\d+)\s*$/gm))
             .find(([, listedAttendeeID]) => listedAttendeeID === attendeeID);
 
         if (!passwordMatch) {
