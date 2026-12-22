@@ -250,9 +250,11 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 2. Make sure **Flow** is selected. Choose **Start from scratch**, then click **Next**.
 3. Name the flow **<span class="attendee-id-container">DataSet_Entitlement_<span class="attendee-id-placeholder" data-prefix="DataSet_Entitlement_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
 
-    The flow canvas opens with the initial **NewContact** node.
+    The flow canvas opens with the initial **Start Flow** node.
 
 4. In flow properties toggle **Enable Decryption**, set **I agree** checkbox and click on **Save**.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-1.gif)
 
 5. Add these flow variables:
 
@@ -298,11 +300,13 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       >
       > Default Value: **0**
 
-6. Add a **Data Store Lookup** node.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-2.gif)
+
+6. Add a **Data Store Lookup** node:
 
     > Activity Label: **Lookup_Entitlement**<span class="copy-static" data-copy-text="Lookup_Entitlement"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **NewContact** to this node.
+    > Toggle **Enable Decryption** in **Decryption settings**
     >
     > Select the **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
     >
@@ -328,15 +332,30 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >>
     >> Target variable: **initialPriority**
     >
-    > Connect the **default** and **dataNotFound** outputs to the Case node, as shown in the flow export. Connect **error** to **End Flow**.
+    > Connect the **default** and **Data not found** outputs to the Case node, as shown in the flow export. Connect **error** to **End Flow**.
+    >
+    > Connect **Start Flow** to this node.
 
 7. Add a **Case** node.
 
     > Configure the expression to use **VIP** as a Boolean variable.
     >
-    > Connect the **true** branch to the VIP message. Connect the **false** branch to **Set Contact Priority**.
+    > Change **Case 0** to **true** and **Case 1** to **false**. 
     >
-    >
+    > Connect the **default** and **Data not found** of the **Lookup_Entitlement** outputs to the **Case** node
+
+
+8. Add **Set Contact Priority** node:
+
+     > 
+     > Connect the **true** branch to the VIP message. Connect the **false** branch to **Set Contact Priority**.
+     >
+     > Contact priority settings change to **Variable Priority** 
+     > 
+     > Select **initialPriority** from **Contact priority variable** drop down list
+
+
+
 
 8. Add two **Play Message** nodes, a **Set Contact Priority** node, a **Queue Contact** node, and a **Disconnect Contact** node.
 
