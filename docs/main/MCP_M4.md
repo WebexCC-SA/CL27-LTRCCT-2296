@@ -41,10 +41,11 @@ Your mission is to:
 2. Ask Codex to retrieve the two versions by ID. Use `latest` and a specific version identifier where supported; otherwise request the exact version labels shown for that flow.
 3. Compare the returned definitions. Use this prompt:
 
+    <span class="copy-static" data-copy-text="Compare versions &lt;older version&gt; and &lt;newer version&gt; of flow &lt;flow ID&gt;.&#10;Retrieve both versions using the wxcc MCP server. Report changed nodes, changed properties, added or removed nodes, and changed edges in a table with old value, new value, and node/activity. Also summarize the likely customer-impacting change. Cite the values from each retrieved version. If creator, timestamp, or reason is not present in the returned metadata, say it is unavailable; do not infer who changed it or why."><span class="copy" title="Click to copy!"></span></span>
     ```text
     Compare versions <older version> and <newer version> of flow <flow ID>.
     Retrieve both versions using the wxcc MCP server. Report changed nodes, changed properties, added or removed nodes, and changed edges in a table with old value, new value, and node/activity. Also summarize the likely customer-impacting change. Cite the values from each retrieved version. If creator, timestamp, or reason is not present in the returned metadata, say it is unavailable; do not infer who changed it or why.
-    ```<span class="copy-static" data-copy-text="Compare versions &lt;older version&gt; and &lt;newer version&gt; of flow &lt;flow ID&gt;.&#10;Retrieve both versions using the wxcc MCP server. Report changed nodes, changed properties, added or removed nodes, and changed edges in a table with old value, new value, and node/activity. Also summarize the likely customer-impacting change. Cite the values from each retrieved version. If creator, timestamp, or reason is not present in the returned metadata, say it is unavailable; do not infer who changed it or why."><span class="copy" title="Click to copy!"></span></span>
+    ```
 
 4. Verify one reported difference by retrieving each version again or inspecting the version in Flow Designer, if available.
 5. Save the comparison in your lab notes. Do not modify the flow during this audit.

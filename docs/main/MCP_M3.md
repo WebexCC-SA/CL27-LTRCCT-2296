@@ -40,13 +40,14 @@ Your mission is to:
 1. Ask Codex to discover the flow template and the definitions for the activities needed: Start Flow, Play Message, Menu, and Queue Contact. Ask it to inspect event specifications and resolve the available queues before authoring.
 2. Give Codex this requirement, replacing the queue placeholders with valid tenant queue names:
 
+    <span class="copy-static" data-copy-text="Create a new Voice flow draft named MCP_Welcome_&lt;your initials or attendee ID&gt;.&#10;It starts with a short text-to-speech welcome: &quot;Welcome to our support line.&quot;&#10;Then present a two-option menu: press 1 for Sales and press 2 for Support.&#10;Route option 1 to the existing &lt;Sales queue name&gt; queue and option 2 to the existing &lt;Support queue name&gt; queue.&#10;Use the flow template, discover the required activity schemas and output-port conditions, resolve organization-specific choices, and create the draft. Do not publish it. Report the flow ID and the activities and connections created."><span class="copy" title="Click to copy!"></span></span>
     ```text
     Create a new Voice flow draft named MCP_Welcome_<your initials or attendee ID>.
     It starts with a short text-to-speech welcome: "Welcome to our support line."
     Then present a two-option menu: press 1 for Sales and press 2 for Support.
     Route option 1 to the existing <Sales queue name> queue and option 2 to the existing <Support queue name> queue.
     Use the flow template, discover the required activity schemas and output-port conditions, resolve organization-specific choices, and create the draft. Do not publish it. Report the flow ID and the activities and connections created.
-    ```<span class="copy-static" data-copy-text="Create a new Voice flow draft named MCP_Welcome_&lt;your initials or attendee ID&gt;.&#10;It starts with a short text-to-speech welcome: &quot;Welcome to our support line.&quot;&#10;Then present a two-option menu: press 1 for Sales and press 2 for Support.&#10;Route option 1 to the existing &lt;Sales queue name&gt; queue and option 2 to the existing &lt;Support queue name&gt; queue.&#10;Use the flow template, discover the required activity schemas and output-port conditions, resolve organization-specific choices, and create the draft. Do not publish it. Report the flow ID and the activities and connections created."><span class="copy" title="Click to copy!"></span></span>
+    ```
 
 3. If Codex needs a connector, prompt, or queue choice that is not available, inspect the activity definition and choices, then revise the request using values returned by MCP.
 4. Ask Codex to validate the created flow and summarize any errors or warnings. Resolve validation errors before proceeding.

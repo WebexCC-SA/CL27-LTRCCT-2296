@@ -28,10 +28,12 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
 1. Open the [Webex Agentic Token page](https://developer.webex.com/agentic-token){target=_blank} and sign in with **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
 2. Generate and copy a WCIT token. Treat it as a secret: do not paste it into a shared document, screenshot, or source control.
-3. Open or create Codex's configuration file: `~/.codex/config.toml`.
-   - On Windows, `~` refers to your user profile directory (for example, `%USERPROFILE%\.codex\config.toml`).
-   - On macOS or Linux, it refers to the home directory's `.codex/config.toml`.
-4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated:
+3. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.priority"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
+
+    !!! Note
+        If you want to reproduce these steps on your private workstation/laptop, whether it's macOS or Linux, us home directory `.codex/config.toml` to access codex configuration file.
+
+4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated to the bottom of the config.toml file:
 
 ```toml
 [mcp_servers.wxcc]
@@ -40,9 +42,10 @@ url = "https://agentic-server-platform.produs1.ciscoccservice.com/mcp/webex-cont
 http_headers = {"Authorization" = "Bearer YOUR_TOKEN"}
 ```
 
-If the file already contains other settings, add this block without deleting them. Keep the token private.
+    !!! Note
+        The file already contains other settings, add this block to the bottom without deleting other configuration. Keep the token private.
 
-6. Save the file and restart Codex so it loads the MCP server configuration.
+6. Save the file and restart Codex so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work. 
 
 ## Verify the connection
 

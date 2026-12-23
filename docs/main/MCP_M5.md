@@ -42,13 +42,14 @@ Your mission is to:
 2. Ask Codex to describe the Play Message and Queue Contact activities. Resolve the target queue through the MCP choices tool so the patch uses an organization-valid value.
 3. Request a narrow patch. Replace the placeholders below with the actual draft ID and tenant queue:
 
+    <span class="copy-static" data-copy-text="Update the current draft of flow &lt;flow ID&gt; only.&#10;Change the welcome text to &quot;Welcome to the contact center demo.&quot;&#10;Change the destination of the Queue Contact activity reached from menu option 2 to the existing &lt;new queue name&gt; queue.&#10;Keep the menu options, other nodes, connections, and all unrelated properties unchanged.&#10;First retrieve the current draft, inspect the activity definitions and resolve the queue choice. Apply a minimal patch, then report exactly which node properties changed. Do not publish."><span class="copy" title="Click to copy!"></span></span>
     ```text
     Update the current draft of flow <flow ID> only.
     Change the welcome text to "Welcome to the contact center demo."
     Change the destination of the Queue Contact activity reached from menu option 2 to the existing <new queue name> queue.
     Keep the menu options, other nodes, connections, and all unrelated properties unchanged.
     First retrieve the current draft, inspect the activity definitions and resolve the queue choice. Apply a minimal patch, then report exactly which node properties changed. Do not publish.
-    ```<span class="copy-static" data-copy-text="Update the current draft of flow &lt;flow ID&gt; only.&#10;Change the welcome text to &quot;Welcome to the contact center demo.&quot;&#10;Change the destination of the Queue Contact activity reached from menu option 2 to the existing &lt;new queue name&gt; queue.&#10;Keep the menu options, other nodes, connections, and all unrelated properties unchanged.&#10;First retrieve the current draft, inspect the activity definitions and resolve the queue choice. Apply a minimal patch, then report exactly which node properties changed. Do not publish."><span class="copy" title="Click to copy!"></span></span>
+    ```
 
 4. Retrieve the draft again and compare it with the values recorded in step 1. Confirm the new prompt and queue are present and unrelated menu branches remain unchanged.
 5. Validate the persisted draft with MCP. If validation reports errors, inspect the details, make a corrective patch, and validate again.
