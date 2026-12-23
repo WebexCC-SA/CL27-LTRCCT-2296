@@ -131,7 +131,7 @@ Your mission is to:
     >
     > - Append message to transcript: **Enabled**
     >
-    > **Parse settings** section (press **+ Add new** button to add a variable):
+    > **Parse settings** section (press **+ Add parsed variable** button to add a variable):
     >
     > - Flow variable: **name**
     >
@@ -149,13 +149,15 @@ Your mission is to:
 
     ![Chat Channel - Flow - Receive Form](../graphics/Digital_Track/Chat_Channel_Flow_Receive_Form.gif)
 
-9. Add **Set Customer Identity** node from the **Activities** pane and set the following node settings:
+9. Add **Set Contact Identity** node from the **Activities** pane and set the following node settings:
     
-    >  **Customer identity settings** section:
+    > - Channel type: **Chat**
+    >
+    > - Contact details: **Both**
     >
     > - Customer contact information: **{{email}}**<span class="copy-static" data-copy-text="{{email}}"><span class="copy" title="Click to copy!"></span></span>
     >
-    > - Customer name: **{{name}}**<span class="copy-static" data-copy-text="{{name}}"><span class="copy" title="Click to copy!"></span></span>
+    > - Contact name: **{{name}}**<span class="copy-static" data-copy-text="{{name}}"><span class="copy" title="Click to copy!"></span></span>
     >
     > Connect **ReceiveForm** node output to this node.
 
@@ -207,13 +209,7 @@ Your mission is to:
 
     ![Chat Channel - Flow - Queue Contact](../graphics/Digital_Track/Chat_Channel_Flow_Queue_Contact.gif)
 
-13. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
-
-    **<details><summary>Check full Chat flow</summary>**
-    ![Work Item - Flow Overview](../graphics/Digital_Track/Chat_Channel_Flow_Overview.png)
-    </details>
-
-14. Validate and publish the flow:
+13. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node. Then validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -223,7 +219,11 @@ Your mission is to:
 
     ![Chat Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/Chat_Channel_Flow_End_Validate_Publish.gif)
 
-15. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+    **<details><summary>Check full Chat flow</summary>**
+    ![Chat Channel - Flow Overview](../graphics/Digital_Track/Chat_Channel_Flow_Overview.png)
+    </details>
+
+14. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Chat_Entry_Point">Your_Attendee_ID</span>_Chat_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: replace current value by **Chat_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
