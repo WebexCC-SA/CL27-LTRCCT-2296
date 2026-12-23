@@ -17,19 +17,21 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 ## Prerequisites
 
 - Codex is installed on the workstation.
-- Your Webex user has access to the target Webex Contact Center organization.
+- Your Webex user **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** has access to the target Webex Contact Center organization.
 - The organization administrator has enabled the Contact Center MCP server and the needed tools in Webex Agentic Platform or Control Hub Agentic Apps settings.
-- You can sign in to the Webex developer portal and generate a WCIT token.
+
+!!! Note
+    The current page contains steps for the shared Webex Contact center tenant we use in this lab. Although configuration steps are common and can be reused, we strongly recommend to use official guidance if you need to configure MCP server on production Webex CC orgs.
+    See [Contact Center MCP Server setup guide](https://developer.webex.com/mcp/docs/contact-center-mcp-server){target=_blank} for details.
 
 ## Configure the Contact Center MCP server
 
-1. Open the [Contact Center MCP Server setup guide](https://developer.webex.com/mcp/docs/contact-center-mcp-server). Review the server capabilities, organization prerequisites, and access requirements.
-2. Open the [Webex Agentic Token page](https://developer.webex.com/agentic-token) and sign in.
-3. Generate and copy a WCIT token. Treat it as a secret: do not paste it into a shared document, screenshot, or source control.
-4. Open or create Codex's configuration file: `~/.codex/config.toml`.
+1. Open the [Webex Agentic Token page](https://developer.webex.com/agentic-token){target=_blank} and sign in with **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
+2. Generate and copy a WCIT token. Treat it as a secret: do not paste it into a shared document, screenshot, or source control.
+3. Open or create Codex's configuration file: `~/.codex/config.toml`.
    - On Windows, `~` refers to your user profile directory (for example, `%USERPROFILE%\.codex\config.toml`).
    - On macOS or Linux, it refers to the home directory's `.codex/config.toml`.
-5. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated:
+4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated:
 
 ```toml
 [mcp_servers.wxcc]
@@ -46,12 +48,12 @@ If the file already contains other settings, add this block without deleting the
 
 In a new Codex conversation, enter:
 
-> use wxcc mcp server. List all the available tools.
+> use wxcc mcp server. List all the available tools.<span class="copy-static" data-copy-text="use wxcc mcp server. List all the available tools."><span class="copy" title="Click to copy!"></span></span>
 
 The setup is successful when Codex responds with tools provided by the `wxcc` server. The server documentation currently groups tools across flow management, activity discovery and choices, Contact Center configuration, real-time subscriptions, customer context, and historical analytics.
 
 If Codex cannot list tools, check that the server block is valid TOML, the URL is exact, the token is current and copied without extra characters, and the organization administrator has enabled MCP access. Restart Codex after correcting the configuration. If a tool later asks for additional authorization, review and approve the requested scope only if it matches the task and your organization's policy.
 
-## Completion
+---
+<p style="text-align:center"><strong>Congratulations, you have connected Codex to the Webex Contact Center MCP server and confirmed tool discovery. Continue to Mission 2 to search and navigate Contact Center flows. 🎉🎉 </strong></p>
 
-You have connected Codex to the Webex Contact Center MCP server and confirmed tool discovery. Continue to Mission 2 to search and navigate Contact Center flows.

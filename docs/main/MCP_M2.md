@@ -19,9 +19,15 @@ Your team needs to find where a queue is used and understand an unfamiliar flow 
 ## Prompts to try
 ```text
 Use the wxcc MCP server to search flows whose names contain "<term>". Return name, ID, flow type, and timestamps in a table.
+```<span class="copy-static" data-copy-text="Use the wxcc MCP server to search flows whose names contain &quot;&lt;term&gt;&quot;. Return name, ID, flow type, and timestamps in a table."><span class="copy" title="Click to copy!"></span></span>
+
+```text
 Find flows that reference the queue "<existing queue name>". Inspect matching flows and tell me the activity where it is used.
+```<span class="copy-static" data-copy-text="Find flows that reference the queue &quot;&lt;existing queue name&gt;&quot;. Inspect matching flows and tell me the activity where it is used."><span class="copy" title="Click to copy!"></span></span>
+
+```text
 Summarize flow <flow ID> as a numbered customer journey. Then trace the path when the caller selects option 0.
-```
+```<span class="copy-static" data-copy-text="Summarize flow &lt;flow ID&gt; as a numbered customer journey. Then trace the path when the caller selects option 0."><span class="copy" title="Click to copy!"></span></span>
 
 Use values that exist in your lab organization. Do not treat a name-only search as proof that a configuration value is referenced inside a flow.
 
