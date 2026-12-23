@@ -44,31 +44,32 @@ Your mission is to:
       "routingByDnis": {
         "__ATTENDEE_DNIS__": {
           "queue": "__ATTENDEE_QUEUE__",
-          "language": "en"
+          "language": "english"
         },
         "18005550102": {
           "queue": "TechnicalSupport",
-          "language": "en"
+          "language": "spanish"
         }
       },
       "entitlementsByAccount": {
         "__ATTENDEE_DNIS__": {
-	        "accountId": "ACCT-1001",
-          "vip": true,
-          "supportTier": "Premium",
-          "priority": 2,
-          "preferredQueue": "__ATTENDEE_QUEUE__"
+	       "accountId": "ACCT-1001",
+         "vip": true,
+         "supportTier": "Premium",
+         "priority": 2,
+         "preferredQueue": "__ATTENDEE_QUEUE__"
         },
         "+14694091111": {
-	        "accountId": "ACCT-1002",
-          "vip": false,
-          "supportTier": "Standard",
-          "priority": 9,
-          "preferredQueue": "GeneralSupport"
+	       "accountId": "ACCT-1002",
+         "vip": false,
+         "supportTier": "Standard",
+         "priority": 9,
+         "preferredQueue": "GeneralSupport"
         }
       }
     }
     ```
+    ![Profiles](../graphics/APIDataSet/API_Dataset_shared-1.gif)
 
 2. In Control Hub, open **Data Sets** under the flow tools and choose **Create/Upload Data Set**.
 3. Set the name to **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**, add a description, select your JSON file, and upload it.
@@ -76,7 +77,9 @@ Your mission is to:
 5. In the Data Set test tool, confirm these paths return values:
 
     - `$.routingByDnis.__ATTENDEE_DNIS__.queue`<span class="copy-static" data-copy-text="$.routingByDnis.__ATTENDEE_DNIS__.queue"><span class="copy" title="Click to copy!"></span></span> returns `__ATTENDEE_QUEUE__`.
-    - `$.entitlementsByAccount.ACCT-1001.supportTier` returns `Premium`.
+    - `$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier`<span class="copy-static" data-copy-text="$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier"><span class="copy" title="Click to copy!"></span></span> returns `Premium`.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_shared-2.gif)
 
 !!! Note
     Data Set limits and available controls may vary by tenant. Use the values and limits shown in your Control Hub environment.
@@ -93,7 +96,7 @@ Your mission is to:
 
 Complete **Option A**, **Option B**, or both. Each option below is independently usable. If you do both, you can add both lookup sequences to one flow or build a separate flow for each.
 
-<details markdown="1"><summary>**Option A: DNIS Routing Lookup**</summary>
+**<details markdown="1"><summary>Option A: DNIS Routing Lookup</summary>**
 
 Use the incoming contact's DNIS to look up the destination queue and language. This configuration uses the built-in `NewContact.DNIS` value directly, so no separate DNIS variable is needed.
 
@@ -105,7 +108,12 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
 
     The flow canvas opens with the initial **Start Flow** node.
 
-4. Add these flow variables:
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-1.gif)
+
+
+4. In flow properties toggle **Enable Decryption**, set **I agree** checkbox and click on **Save**.
+
+5. Add these flow variables:
 
     - RouteQueue variable:
 
@@ -123,7 +131,9 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
       >
       > Default Value: leave it empty
 
-5. Add a **Data Store Lookup** node.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-2.gif)
+
+6. Add a **Data Store Lookup** node.
 
     > Activity Label: **Lookup_DNIS**<span class="copy-static" data-copy-text="Lookup_DNIS"><span class="copy" title="Click to copy!"></span></span>
     >
@@ -141,9 +151,13 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >>
     >> Target variable: **RouteLanguage**<span class="copy-static" data-copy-text="RouteLanguage"><span class="copy" title="Click to copy!"></span></span>
     >
+    > Optionally, you can test out the expression against the selected data set by clicking on  **Preview data item** and pasting your DNIS number `__ATTENDEE_DNIS__`<span class="copy-static" data-copy-text="__ATTENDEE_DNIS__"><span class="copy" title="Click to copy!"></span></span> into **NewContact.DNIS**.
+    >
     > We will connect the lookup outputs in the following steps.
 
-6. Add a **Play Message** node for the lookup's **default** output.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-3.gif)
+
+7. Add a **Play Message** node for the lookup's **default** output.
 
     > Connect the **default** output of **Lookup_DNIS** to this node.
     >
@@ -155,17 +169,19 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Connect this **Play Message** node to **Queue Contact**.
 
-7. Add a **Queue Contact** node.
+8. Add a **Queue Contact** node.
 
+    > Channel type: **Voice**
+    >
     > Destination: select **Variable Queue**.
     >
     > Destination Variable: **RouteQueue**<span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Fallback Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Queue">Your_Attendee_ID</span>_Queue<span class="copy" title="Click to copy!"></span></span>**
+    > Fallback Queue: **CCBU_Fallback_Queue**. That is needed to make sure the call will find an end queue in case API GET call fails.
     >
-    > Connect **Queue Contact**'s default output to the **WaitTreatment** subflow.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-4.gif)
 
-8. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
+9. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
 
     > Connect **Queue Contact** to **WaitTreatment**.
     >
@@ -175,40 +191,56 @@ Use the incoming contact's DNIS to look up the destination queue and language. T
     >
     > Text-to-Speech Message: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.**<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect the wait announcement back to **WaitTreatment** to repeat the waiting cycle.
+    > Connect the **Play Message** back to **WaitTreatment** to repeat the waiting cycle.
 
-9. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-5.gif)
 
-    > Connect the **dataNotFound** output of **Lookup_DNIS** to this **Play Message** node.
+10. Add a **Play Message** node and a **Disconnect Contact** node for calls where no matching DNIS record is found.
+
+    > Connect the **Data not found** output of **Lookup_DNIS** to this **Play Message** node.
     >
     > Enable **Text-To-Speech** and select **Cisco Cloud Text-to-Speech** as the connector.
     >
     > Text-to-Speech Message: **Data has not been found. Good bye.**<span class="copy-static" data-copy-text="Data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect this message to **Disconnect Contact**.
-    >
-    > Connect the **error** outputs from the lookup, Play Message nodes, Queue Contact, and WaitTreatment to **End Flow**.
+    > Connect this node to **Disconnect Contact**.
 
-10. Validate and publish the flow:
+
+11. Validate and publish the flow:
 
     > Enable the **Validation** toggle in the bottom right corner of the flow designer to check for errors and recommendations.
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
-11. Map the flow to your inbound entry point:
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-6.gif)
+
+12. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
     > Select **DataSet_DNIS_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-7.gif)
+
 ### Test Option A
 
-1. Call using a DNIS that matches the personalized number in the Data Set. Confirm the lookup populates **RouteQueue** and **RouteLanguage**, and Queue Contact routes to the returned destination.
-2. In **Debug**, inspect the lookup outputs, Queue Contact destination, and repeating wait cycle.
+1. Open your Webex App and dial the Support Number provided to you, which is configured in your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** configuration.
+
+    ![profiles](../graphics/Lab1/WxApp_Test.gif)
+
+2. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
+
+3. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
+
+4. Click on **Lookup DNIS**, scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
+
+5. Click on **Play Message**. Verify promptsTts in **Activity Inputs**.
+ 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-8.gif)
 </details>
 
 
-<details markdown="1"><summary>**Option B: Customer Entitlements Lookup**</summary>
+**<details markdown="1"><summary>Option B: Customer Entitlements Lookup</summary>**
 
 Use the incoming contact's DNIS to look up the account record, then use its VIP status, support tier, preferred queue, and priority to control the contact's treatment.
 
@@ -218,9 +250,13 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
 2. Make sure **Flow** is selected. Choose **Start from scratch**, then click **Next**.
 3. Name the flow **<span class="attendee-id-container">DataSet_Entitlement_<span class="attendee-id-placeholder" data-prefix="DataSet_Entitlement_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Select **Voice** as the channel type and click **Create Flow**.
 
-    The flow canvas opens with the initial **NewContact** node.
+    The flow canvas opens with the initial **Start Flow** node.
 
-4. Add these flow variables:
+4. In flow properties toggle **Enable Decryption**, set **I agree** checkbox and click on **Save**.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-1.gif)
+
+5. Add these flow variables:
 
     - AccountID variable:
 
@@ -264,11 +300,13 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
       >
       > Default Value: **0**
 
-5. Add a **Data Store Lookup** node.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-2.gif)
+
+6. Add a **Data Store Lookup** node:
 
     > Activity Label: **Lookup_Entitlement**<span class="copy-static" data-copy-text="Lookup_Entitlement"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **NewContact** to this node.
+    > Toggle **Enable Decryption** in **Decryption settings**
     >
     > Select the **<span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Data Set.
     >
@@ -294,54 +332,123 @@ Use the incoming contact's DNIS to look up the account record, then use its VIP 
     >>
     >> Target variable: **initialPriority**
     >
-    > Connect the **default** and **dataNotFound** outputs to the Case node, as shown in the flow export. Connect **error** to **End Flow**.
+    > Connect **Start Flow** to this node.
 
-6. Add a **Case** node.
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-3.gif)
+
+7. Add a **Case** node.
 
     > Configure the expression to use **VIP** as a Boolean variable.
     >
-    > Connect the **true** branch to the VIP message. Connect the **false** branch to **Set Contact Priority**.
+    > Change **Case 0** to **true** and **Case 1** to **false**. 
     >
-    >
+    > Connect the **default** and **Data not found** of the **Lookup_Entitlement** outputs to the **Case** node
 
-7. Add two **Play Message** nodes, a **Set Contact Priority** node, a **Queue Contact** node, and a **Disconnect Contact** node.
+
+8. Add **Set Contact Priority** node:
+
+     > Connect the **true** branch to the VIP message. Connect the **false** branch to **Set Contact Priority**.
+     >
+     > Contact priority settings change to **Variable Priority** 
+     > 
+     > Select **initialPriority** from **Contact priority variable** drop down list
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-4.gif)
+
+
+9. Add **Play Message** node.
 
     > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
     >
-    > VIP message: **You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}.**<span class="copy-static" data-copy-text="You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}."><span class="copy" title="Click to copy!"></span></span>
-    >
-    > Standard message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.**
-    >
-    > Connect the VIP branch to the VIP message, then to **Disconnect Contact**. Continue the false branch from **Set Contact Priority** to the standard message.
-    >
-    > In **Set Contact Priority**, choose the variable priority option and select **initialPriority**.
-    >
-    > Connect **Set Contact Priority** to the standard message. Connect that message to **Queue Contact**. Set the destination to **Variable Queue**, use **PreferredQueue** as the destination variable, and select your fallback queue. Connect its default output to the **WaitTreatment** subflow.
-    >
-    > Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement. Connect **WaitTreatment**'s default output to the message, enable **Text-To-Speech** with **Cisco Cloud Text-to-Speech**, and use: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.** Connect the announcement back to **WaitTreatment**.
-    >
-    > Connect the Case node output to the VIP or standard treatment branch. The export routes **dataNotFound** to the Case node as well.
-    >
-    > Connect error/failure outputs from the lookup, Case, message, priority, queue, and wait activities to **End Flow**.
+    > Text-to-speech message: **You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}.**<span class="copy-static" data-copy-text="You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}."><span class="copy" title="Click to copy!"></span></span>
 
-8. Validate and publish the flow:
+    > Connect **Set Contact Priority** to this node. 
+    
+10. Add one more **Play Message** and **Disconnect** nodes.
+
+    > Enable **Text-To-Speech** for each message and select **Cisco Cloud Text-to-Speech** as the connector.
+    >
+    > Text-to-speech message: **Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.**<span class="copy-static" data-copy-text="Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again."><span class="copy" title="Click to copy!"></span></span>
+
+    > Connect the **false** output of the **Case** node to this **Play Message** node.
+    >
+    > Connect this **Play Message** node to **Disconnect** node.
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-5.gif)
+
+11. Add a **Queue Contact** node.
+
+    > Channel type: **Voice**
+    >
+    > Destination: select **Variable Queue**.
+    >
+    > Destination Variable: **PreferredQueue**<span class="copy-static" data-copy-text="PreferredQueue"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > Fallback Queue: **CCBU_Fallback_Queue**. That is needed to make sure the call will find an end queue in case API GET call fails.
+    >
+    > Connect **Play Message** that proceeds after **Set Contact Priority** node to this node. 
+
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-6.gif)
+
+12. Add the **WaitTreatment** subflow and a **Play Message** node for the wait announcement.
+
+    > Connect **Queue Contact** to **WaitTreatment**.
+    >
+    > Connect **WaitTreatment**'s default output to the **Play Message** node.
+    >
+    > Enable **Text-To-Speech** and select **Cisco Cloud Text-to-Speech** as the connector.
+    >
+    > Text-to-Speech Message: **We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.**<span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span>
+    >
+    > Connect the **Play Message** back to **WaitTreatment** to repeat the waiting cycle.
+
+13. Validate and publish the flow:
 
     > Enable the **Validation** toggle in the bottom right corner of the flow designer to check for errors and recommendations.
     >
     > If there are no **Flow Errors**, click **Publish Flow**. Keep the **Latest** version label selected and publish.
 
-9. Map the flow to your inbound entry point:
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-7.gif)
+
+14. Map the flow to your inbound entry point:
 
     > In Control Hub, open **Contact Center > Entry Points** and select your inbound channel: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span>**.
     >
     > Select **DataSet_Entitlement_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span>** as the routing flow and **Latest** as the version label, then save.
 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_B-8.gif)
+
 ### Test Option B
 
-1. Place a call that enters the flow with the matching DNIS and confirm the lookup returns the expected account data. With the provided test record, verify **AccountID** is `ACCT-1001`, **VIP** is true, **SupportTier** is `Premium`, **PreferredQueue** matches the record, and the VIP branch is taken.
-2. On Agent Desktop, verify the call's **Account ID** and **VIP Status** values are displayed and match the lookup results.
-3. In **Flow Designer Debug**, inspect **Lookup_Entitlement** and verify its **Modified Variables** include the expected AccountID, VIP, SupportTier, PreferredQueue, and initialPriority values.
-4. In Debug, inspect the **Case** activity inputs to confirm it evaluates **VIP**, and inspect the **Set Contact Priority** node activity input to confirm it uses **initialPriority**. Also verify the selected queue and the wait treatment path.
+1. Your Agent Desktop session should still be active. If it is not, launch **Desktop** using the cross-launch link in **Control Hub**.
+
+    **<details><summary>See how to run Agent Desktop from the Control Hub</summary>**
+
+    ![Profiles](../graphics/Lab1/RunAgentDesktop.gif)
+
+    </details>
+
+2. On your Agent Desktop, make your agent **Available** and you're ready to make a call.
+   ![Profiles](../graphics/Lab1_AI_Agent/3.15.png)
+
+
+3. . Open your Webex App and dial the Support Number provided to you, which is configured in your **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel** configuration.
+
+    ![profiles](../graphics/Lab1/WxApp_Test.gif)
+
+4. Verify if you hear a message built inside **Play Message** connected to **Lookup DNIS** node.
+
+5. Answer the call on and verify you see Flow variables are being populated to desktop.
+
+6. Switch to Flow Designer and click **Debug** tab at the bottom and select last interaction (the first in the list).
+
+7. Click on **Lookup DNIS** and decrypt all node values by clicking on the locker on top right corner of the debug pannel. 
+
+8. Scroll down to the bottom and verify **Modified Variables** have been populated with the data from JSON configuration.
+
+9. Go through remaining nodes and review all the activities.
+ 
+    ![Profiles](../graphics/APIDataSet/API_Dataset_A-9.gif)
 
 </details>
 
