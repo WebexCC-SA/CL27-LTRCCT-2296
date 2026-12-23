@@ -75,7 +75,7 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
 3. Rerurn back to Codex conversation window by clicking on **Back to app** in the top left corner of the application. Enter:
 
-> use wxcc mcp server. List all the available tools.<span class="copy-static" data-copy-text="use wxcc mcp server. List all the available tools."><span class="copy" title="Click to copy!"></span></span>
+    > use wxcc mcp server. List all the available tools.<span class="copy-static" data-copy-text="use wxcc mcp server. List all the available tools."><span class="copy" title="Click to copy!"></span></span>
 
     ![Profiles](../graphics/MCP_Track/MCP_1_setup4.gif)
 
