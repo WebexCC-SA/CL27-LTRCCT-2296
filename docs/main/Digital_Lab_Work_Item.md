@@ -139,13 +139,7 @@ Your mission is to:
 
     ![Work Item - Flow - Queue Contact](../graphics/Digital_Track/Work_Item_Flow_Queue_Contact.gif)
 
-12. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
-
-    **<details><summary>Check full Work Item flow</summary>**
-    ![Work Item - Flow Overview](../graphics/Digital_Track/Work_Item_Flow_Overview.png)
-    </details>
-
-13. Validate and publish the flow:
+12. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node. Then validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -155,7 +149,11 @@ Your mission is to:
 
     ![Work Item - Flow - End, Validate, Publish](../graphics/Digital_Track/Work_Item_Flow_End_Validate_Publish.gif)
 
-14. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Work_Item_Entry_Point">Your_Attendee_ID</span>_Work_Item_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+    **<details><summary>Check full Work Item flow</summary>**
+    ![Work Item - Flow Overview](../graphics/Digital_Track/Work_Item_Flow_Overview.png)
+    </details>
+
+13. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Work_Item_Entry_Point">Your_Attendee_ID</span>_Work_Item_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Work item routing flow: **Work_Item_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >

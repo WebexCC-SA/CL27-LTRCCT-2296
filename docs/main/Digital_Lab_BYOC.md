@@ -264,13 +264,7 @@ Your mission is to:
 
     ![BYOC Channel - Flow - Queue Contact](../graphics/Digital_Track/BYOC_Channel_Flow_Queue_Contact.gif)
 
-17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
-
-    **<details><summary>Check full Custom Messaging (BYOC) flow</summary>**
-    ![Work Item - Flow Overview](../graphics/Digital_Track/BYOC_Channel_Flow_Overview.png)
-    </details>
-
-18. Validate and publish the flow:
+17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node. Then Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -280,7 +274,11 @@ Your mission is to:
 
     ![BYOC Channel - Flow - End, Validate, Publish](../graphics/Digital_Track/BYOC_Channel_Flow_End_Validate_Publish.gif)
 
-19. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+    **<details><summary>Check full Custom Messaging (BYOC) flow</summary>**
+    ![BYOC Channel - Flow Overview](../graphics/Digital_Track/BYOC_Channel_Flow_Overview.png)
+    </details>
+
+18. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
