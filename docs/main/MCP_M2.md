@@ -1,43 +1,29 @@
 ---
-#icon: material/folder-open-outline
 icon: material/medal
 ---
 
-🚨 **<span style="color: red;">Important Lab Dependency</span>**
+# Mission 2: Search and Navigate Flows with MCP
 
- This mission requires configuration created in the following missions:
-
-1. **<span style="color: green;">NO DEPENDENCY</span>**
-
----
-
-# Mission 4: Routing Returning Callers
-
----
+## Goal
+Use Codex and the `wxcc` MCP server to locate flows, inspect their contents, and explain how a flow behaves without opening every flow manually.
 
 ## Story
-
----
-
-## Call Flow Overview
-
----
-
-## Mission Details
-
-Your mission is to:
-
----
-
-### Preconfigured Elements
-
----
+Your team needs to find where a queue is used and understand an unfamiliar flow before changing it. MCP can search the tenant, retrieve flow definitions, and summarize or trace a path through the flow.
 
 ## Build
+1. Ask Codex to list flows and return a compact table with flow name, ID, type, and available timestamps. Ask it to search for a distinctive name fragment and report the matching flows.
+2. Choose one result and retrieve its details. Ask Codex to summarize the customer journey, key activities, branches, and queues in plain language.
+3. Search the tenant for flows that reference a specific queue or other known value. Ask Codex to identify the matching flow and activity. Have it show evidence from the returned flow definitions rather than infer a match from names alone.
+4. Ask Codex to trace a sample path through the flow (for example, a caller selecting menu option 0). Record the resulting activities and destination.
 
----
-    
-## Testing
+## Prompts to try
+```text
+Use the wxcc MCP server to search flows whose names contain "<term>". Return name, ID, flow type, and timestamps in a table.
+Find flows that reference the queue "<existing queue name>". Inspect matching flows and tell me the activity where it is used.
+Summarize flow <flow ID> as a numbered customer journey. Then trace the path when the caller selects option 0.
+```
 
----
-<p style="text-align:center"><strong>Congratulations, you have succesfully completed Routing Returning Callers mission! 🎉🎉 </strong></p>
+Use values that exist in your lab organization. Do not treat a name-only search as proof that a configuration value is referenced inside a flow.
+
+## Checkpoint
+You can identify a matching flow, explain its important branches, and point to the activity using a specified queue or value. Capture the prompt and result for review.
