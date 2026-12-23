@@ -35,15 +35,16 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
 4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated to the bottom of the config.toml file:
 
+
+    !!! Note
+        The file already contains other settings, add this block to the bottom without deleting other configuration. Keep the token private.
+        
 ```toml
 [mcp_servers.wxcc]
 enabled = true
 url = "https://agentic-server-platform.produs1.ciscoccservice.com/mcp/webex-contactcenter"
 http_headers = {"Authorization" = "Bearer YOUR_TOKEN"}
 ```
-
-    !!! Note
-        The file already contains other settings, add this block to the bottom without deleting other configuration. Keep the token private.
 
 6. Save the file and restart Codex so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work. 
 
