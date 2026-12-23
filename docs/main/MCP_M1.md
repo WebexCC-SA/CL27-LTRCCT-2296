@@ -39,7 +39,7 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
     > MCP server: **Webex Contact Center**
     >
 
-4. Copy WCIT token to a text file. ***Treat it as a secret: do not paste it into a shared document, screenshot, or source control.***
+4. Copy WCIT token to a text file. ***Treat it as a secret: do not paste it into a shared document, screenshot, or source control.***<br>
 
     ![Profiles](../graphics/MCP_Track/MCP_1_setup2.gif)
 
