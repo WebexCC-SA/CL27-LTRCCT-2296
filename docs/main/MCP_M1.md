@@ -26,15 +26,27 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
 ## Configure the Contact Center MCP server
 
-1. Open the [Webex Agentic Token page](https://developer.webex.com/agentic-token){target=_blank} and sign in with **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
-2. Generate and copy a WCIT token. Treat it as a secret: do not paste it into a shared document, screenshot, or source control.
-3. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.priority"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
+1. Open the [Webex Agentic Token page](https://developer.webex.com){target=_blank} and sign in with **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
+
+3. Click on avatar logo at top right corner and select **Webex Agentic App token**.
+
+4. Click on **Generate now**. On new pop up window provide the following:
+
+    > Token name: **CL2027**<span class="copy-static" data-copy-text="CL2027"><span class="copy" title="Click to copy!"></span></span>.
+    >
+    > MCP server: **Webex Contact Center**
+    >
+
+5. Copy WCIT token to a text file. ***Treat it as a secret: do not paste it into a shared document, screenshot, or source control.***
+
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup1.gif)
+
+3. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="%USERPROFILE%\.codex\config.toml"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
 
     !!! Note
         If you want to reproduce these steps on your private workstation/laptop, whether it's macOS or Linux, us home directory `.codex/config.toml` to access codex configuration file.
 
 4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated to the bottom of the config.toml file:
-
 
     !!! Note
         The file already contains other settings, add this block to the bottom without deleting other configuration. Keep the token private.
@@ -46,13 +58,26 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
     http_headers = {"Authorization" = "Bearer YOUR_TOKEN"}
     ```
 
-6. Save the file and restart Codex so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work. 
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup2.gif)
 
-## Verify the connection
+5. Save the file and restart ChatGPT/Codex application so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work.
 
-In a new Codex conversation, enter:
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup3.gif)
+
+## Verify the Configuration and Connection
+
+1. Open ChatGPT/Codex application click on **Settings** on bottom left corner, then again **Settings**.
+
+2. Navigate to **Pluggins**. You should see **wxcc** under servers list. Click on gear icon to verify configuration of MCP server. You don't need to change anything in here. 
+
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup4-0.png)
+
+3. Rerurn back to Codex conversation window by clicking on **Back to app** on top left corner of the application. Enter:
 
 > use wxcc mcp server. List all the available tools.<span class="copy-static" data-copy-text="use wxcc mcp server. List all the available tools."><span class="copy" title="Click to copy!"></span></span>
+
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup4.gif)
+
 
 The setup is successful when Codex responds with tools provided by the `wxcc` server. The server documentation currently groups tools across flow management, activity discovery and choices, Contact Center configuration, real-time subscriptions, customer context, and historical analytics.
 
