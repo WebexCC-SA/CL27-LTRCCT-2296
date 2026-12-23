@@ -28,25 +28,27 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
 1. Open the [Webex Developer Portal](https://developer.webex.com){target=_blank} and sign in with **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**.
 
-3. Click on avatar logo in the top right corner and select **Webex Agentic App token**.
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup1.gif)
 
-4. Click on **Generate now**. On a new pop up window provide the following:
+2. Click on avatar logo in the top right corner and select **Webex Agentic App token**.
+
+3. Click on **Generate now**. On a new pop up window provide the following:
 
     > Token name: **CL2027**<span class="copy-static" data-copy-text="CL2027"><span class="copy" title="Click to copy!"></span></span>.
     >
     > MCP server: **Webex Contact Center**
     >
 
-5. Copy WCIT token to a text file. ***Treat it as a secret: do not paste it into a shared document, screenshot, or source control.***
+4. Copy WCIT token to a text file. ***Treat it as a secret: do not paste it into a shared document, screenshot, or source control.***
 
-    ![Profiles](../graphics/MCP_Track/MCP_1_setup1.gif)
+    ![Profiles](../graphics/MCP_Track/MCP_1_setup2.gif)
 
-3. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="%USERPROFILE%\.codex\config.toml"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
+5. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="%USERPROFILE%\.codex\config.toml"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
 
     !!! Note
         If you want to reproduce these steps on your private workstation/laptop, whether it's macOS or Linux, us home directory `.codex/config.toml` to access codex configuration file.
 
-4. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated to the bottom of the config.toml file:
+6. Add this server entry, replacing `YOUR_TOKEN` with the WCIT token you generated to the bottom of the config.toml file:
 
     !!! Note
         The file already contains other settings, add this block to the bottom without deleting other configuration. Keep the token private.
@@ -58,9 +60,8 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
     http_headers = {"Authorization" = "Bearer YOUR_TOKEN"}
     ```
 
-    ![Profiles](../graphics/MCP_Track/MCP_1_setup2.gif)
 
-5. Save the file and restart ChatGPT/Codex application so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work.
+7. Save the file and restart ChatGPT/Codex application so it loads the MCP server configuration. It is important to exit Codex application completely. Simply closing the window will not work.
 
     ![Profiles](../graphics/MCP_Track/MCP_1_setup3.gif)
 
