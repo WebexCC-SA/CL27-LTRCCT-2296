@@ -30,8 +30,7 @@ Your mission is to:
 
 1. Get webhook URL of the external message recipient and subscribe it to the messages and events from Webex CC. </br>
 2. Build a custom messaging flow in Webex Contact Center unified flow designer. </br>
-3. Set up chat request routing depending on the topic. </br>
-4. Test message exchange between the customer and the agent. </br>
+3. Initiate a chat via the custom channel using API and test message exchange between the customer and the agent. </br>
 
 ### Build
 

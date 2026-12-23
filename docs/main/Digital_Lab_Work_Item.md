@@ -26,7 +26,7 @@ Businesses need an ability to inject work items that are not necessarily tied to
 Your mission is to:
 
 1. Build a flow that routes Work Item task to the queue depending on task parameters in Webex Contact Center unified flow designer. </br>
-2. Create a Work Item task via API which triggers the flow. </br>
+2. Create a Work Item task via API to trigger the flow. </br>
 3. Take the task in agent desktop after it has been routed to the queue. </br>
 4. Update a Work Item task via API and make sure the agent receives the changes. </br>
 

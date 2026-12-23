@@ -18,9 +18,9 @@ For administrators, the unified flow designer makes chat flows easier to build, 
 
 Your mission is to:
 
-1. Build a web chat flow in the unified Flow Designer. </br>
-2. Create a pre-chat form. </br>
-3. Test message exchange between the customer and the agent. </br>
+1. Create a pre-chat form and build a web chat flow in Webex Contact center unified flow designer. </br>
+2. Embed chat widget script into the web page. </br>
+3. Initiate a chat and test message exchange between the customer and the agent. </br>
 
 ## Build
 
