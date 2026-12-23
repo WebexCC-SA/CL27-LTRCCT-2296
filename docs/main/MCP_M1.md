@@ -43,7 +43,7 @@ MCP is a connection to Contact Center capabilities, not a replacement for develo
 
     ![Profiles](../graphics/MCP_Track/MCP_1_setup2.gif)
 
-5. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="%USERPROFILE%\.codex\config.toml"><span class="copy" title="Click to copy!"></span></span>. Select eithre **Notepad++** or **Notepad** if asked to open the file
+5. On keyboard press **Win+R** or use **File Explorer** to open Codex's configuration file: `%USERPROFILE%\.codex\config.toml`<span class="copy-static" data-copy-text="%USERPROFILE%\.codex\config.toml"><span class="copy" title="Click to copy!"></span></span>. Select either **Notepad++** or **Notepad** if asked to open the file.
 
     !!! Note
         If you want to reproduce these steps on your private workstation/laptop, whether it's macOS or Linux, us home directory `.codex/config.toml` to access codex configuration file.
