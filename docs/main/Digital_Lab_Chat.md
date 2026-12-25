@@ -178,7 +178,7 @@ Your mission is to:
     >
     > - Append message to transcript: **Enabled**
     >
-    > Connect **Set Customer Identity** node output to this node.
+    > Connect **Set Contact Identity** node output to this node.
 
     ![Chat Channel - Flow - Send Success Response](../graphics/Digital_Track/Chat_Channel_Flow_Send_Success_Response.gif)
 
@@ -192,7 +192,7 @@ Your mission is to:
     >
     > - Append message to transcript: **Enabled**
     >
-    > Connect all **Timeout** and **Undefined Error** outputs of **SendForm**, **ReceiveForm** and **Set Customer Identity** nodes to this node.
+    > Connect all **Timeout** and **Undefined Error** outputs of **SendForm**, **ReceiveForm** and **Set Contact Identity** nodes to this node.
 
     ![Chat Channel - Flow - Send Error Response](../graphics/Digital_Track/Chat_Channel_Flow_Send_Error_Response.gif)
 

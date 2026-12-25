@@ -60,7 +60,7 @@ Your mission is to:
 
     > - Name - **menu**, Variable type - **String**
     >
-    > - Name - **id**, Variable type - **String**, Agent Viewable - **On**, Desktop label - **Account number**
+    > - Name - **id**, Variable type - **String**
     >
     > - Name - **status**, Variable type - **String**, Agent Viewable - **On**, Desktop label - **Account status** 
     >
@@ -118,11 +118,11 @@ Your mission is to:
     >
       ```
       Hello, Attendee {{id}}!
-      Welcome to account renewal system.
-      Please send us a digit to select one of menu options:
-      1 - chat with an agent;
-      2 - check account status;
-      0 - end chat.
+      Welcome to the account renewal system.
+      Please send us a digit to select one of the menu options:
+      1 - Chat with an agent;
+      2 - Check account status;
+      0 - End chat.
       ```
     >
     > - Append message to transcript: **Enabled**
@@ -130,3 +130,78 @@ Your mission is to:
     > Connect **Data Set Lookup** node output to this node.
 
     ![SMS Channel - Flow - Send Hello](../graphics/Digital_Track/SMS_Channel_Flow_Send_Hello.gif)
+
+9. Add **Receive Message** node to the flow and set the following node settings:
+
+    > - Activity label: **ReceiveOption**
+    >
+    > **Channel details** section:
+    >
+    > - Channel type: **Social**
+    >
+    > - Channel: **SMS**
+    >
+    > - Wait before timing out: **180** seconds
+    >
+    > - Append message to transcript: **Enabled**
+    >
+    > **Parse settings** section (press **+ Add parsed variable** button to add a variable):
+    >
+    > - Flow variable: **menu**
+    >
+    > - JSON path expression: **$.message.text**<span class="copy-static" data-copy-text="$.message.text"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > Connect **SendHello** node output to this node.
+
+    ![SMS Channel - Flow - Receive Option](../graphics/Digital_Track/SMS_Channel_Flow_Receive_Option.gif)
+
+10. Add **Case** node to the flow and set the following node settings:
+
+    > - Variable: **menu**
+    >
+    > **LINK DESCRIPTION** section:
+    >
+    > - Replace **Case 0** by **1**
+    >
+    > - Replace **Case 1** by **2**
+    >
+    > - Press **+ Add new** button to add one more link description and replace **Case 2** by **0**
+    >
+    > Connect **ReceiveOption** node output to this node.
+
+    ![SMS Channel - Flow - Menu](../graphics/Digital_Track/SMS_Channel_Flow_Menu.gif)
+
+11. Add **Set Contact Identity** node to the flow and set the following node settings:
+    
+    > - Channel type: **Social**
+    >
+    > - Contact name: **Attendee {{id}}**<span class="copy-static" data-copy-text="Attendee {{id}}"><span class="copy" title="Click to copy!"></span></span>
+    >
+    > Connect **Menu** node output **1** to this node.
+
+    !!! Note
+        Customer identity settings configured in this node will be presented to the agent once they accept SMS request in agent desktop.
+
+    ![SMS Channel - Flow - Set Identity](../graphics/Digital_Track/SMS_Channel_Flow_Set_Identity.gif)
+
+12. Add one more **Send SMS** node to the flow and set the following node settings:
+
+    > - Activity label: **SendSuccessResponse**
+    >
+    > - Destination information: **Inherit from Start Flow activity**
+    >
+    > - Origin information: **Inherit from Start Flow activity**
+    >
+    > - Message type: **Text**
+    >
+    > - Message content:
+    >
+      ```
+      Thank you. We appreciate your patience. One of our agents will contact you shortly to assist you.
+      ```
+    >
+    > - Append message to transcript: **Enabled**
+    >
+    > Connect **Set Contact Identity** node output to this node.
+
+    ![SMS Channel - Flow - Send Success Response](../graphics/Digital_Track/SMS_Channel_Flow_Send_Success_Response.gif)
