@@ -9,7 +9,7 @@ If the customer wants to use a custom channel, which is not supported by Webex C
 !!! Note
     We will use Bring Your Own Channel (BYOC) and Custom Messaging Channel definitions interchangeably in this lab.
 
-### Lab Topology and Call Flow Overview
+### Lab Topology and BYOC Flow Overview
 
 1. Acting as a Webex CC admin, lab attendee obtains external Webhook URL and subscribes it via Subscriptions API to receive the messages sent from the end user to Webex CC flow/agent and vice versa.
 2. Acting as a customer, lab attendee prepares and initiates new request via BYOC channel by creating a Webex CC task with initial text message via Create Task API. That task triggers BYOC flow in Webex CC. In addition, that initial message is copied by Webex CC and sent to Webhook URL registered at step #1.
@@ -279,7 +279,7 @@ Your mission is to:
 
 18. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_BYOC_Entry_Point">Your_Attendee_ID</span>_BYOC_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
-    > - Chat routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    > - Custom messaging routing flow: **BYOC_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
     > - Version label: **Latest**
 

@@ -6,7 +6,7 @@ icon: material/medal
 ## Story
 Businesses need an ability to inject work items that are not necessarily tied to a messaging channel, and allow contact center agents to handle them. Contact center should also provide reporting to track agent performance when handling those tasks. A new framework called Work Items proposed to manage such non-conversational tasks within Webex Contact Center, allowing businesses to manage, route, monitor, and report on custom work items such as CRM leads, faxes, or other backend tasks. It also allows customization by partners within the Webex Contact Center suite.
 
-### Lab Topology and Call Flow Overview
+### Lab Topology and Work Item Flow Overview
 
 1. Acting as an external CRM integrated with Webex CC, lab attendee prepares and initiates new Work Item by creating a Webex CC task with pre-populated form in JSON format via Create Task API. That task triggers Work Item flow in Webex CC.
 2. The flow parses provided data, sets proper task priority and routes the task (Work Item) to the queue.

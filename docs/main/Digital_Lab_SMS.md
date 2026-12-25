@@ -8,7 +8,7 @@ The SMS channel allows customers to communicate with an organization's contact c
 
 Administrator can map an SMS entry point in Control Hub to a published Webex Contact Center Flow Designer flow. An inbound text starts the flow. The flow can reply, wait for another message, and queue the contact for a human agent. The platform manages the conversation and task context.
 
-### Call Flow Overview
+### SMS Flow Overview
 1. A new SMS request is initiated by the customer and enters the flow.
 2. The flow fetches customer's details from the internal data set pre-uploaded into Webex Contact Center and sends a customized welcome message including menu options to the customer.
 3. The customer replies with the selected menu option.
@@ -120,14 +120,14 @@ Your mission is to:
       Hello, Attendee {{id}}!
       Welcome to the account renewal system.
       Please send us a digit to select one of the menu options:
-      1 - Chat with an agent;
-      2 - Check account status;
-      0 - End chat.
+      1 - chat with an agent;
+      2 - check account status;
+      0 - end chat.
       ```
     >
     > - Append message to transcript: **Enabled**
     >
-    > Connect **Data Set Lookup** node output to this node.
+    > Connect the top output of the **Data Set Lookup** node to this node.
 
     ![SMS Channel - Flow - Send Hello](../graphics/Digital_Track/SMS_Channel_Flow_Send_Hello.gif)
 
@@ -151,7 +151,7 @@ Your mission is to:
     >
     > - JSON path expression: **$.message.text**<span class="copy-static" data-copy-text="$.message.text"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **SendHello** node output to this node.
+    > Connect the top output of the **SendHello** node to this node.
 
     ![SMS Channel - Flow - Receive Option](../graphics/Digital_Track/SMS_Channel_Flow_Receive_Option.gif)
 
@@ -167,7 +167,7 @@ Your mission is to:
     >
     > - Press **+ Add new** button to add one more link description and replace **Case 2** by **0**
     >
-    > Connect **ReceiveOption** node output to this node.
+    > Connect the top output of the **ReceiveOption** node to this node.
 
     ![SMS Channel - Flow - Menu](../graphics/Digital_Track/SMS_Channel_Flow_Menu.gif)
 
@@ -202,6 +202,196 @@ Your mission is to:
     >
     > - Append message to transcript: **Enabled**
     >
-    > Connect **Set Contact Identity** node output to this node.
+    > Connect the top output of the **Set Contact Identity** node to this node.
 
     ![SMS Channel - Flow - Send Success Response](../graphics/Digital_Track/SMS_Channel_Flow_Send_Success_Response.gif)
+
+13. Add **Queue Contact** node to the flow and configure it in the following way:
+
+    > - Channel type: **Social**
+    >
+    > - **Static queue**
+    >
+    > - Queue: **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Social_Queue">Your_Attendee_ID</span>_Social_Queue<span class="copy" title="Click to copy!"></span></span>** from the drop-down list
+    >
+    > Connect **all** outputs of **SendSuccessResponse** node to this node.
+
+    !!! Note
+        As mentioned in **Getting Started**, all queues have been preconfigured so you don't need to change any of them at this step.
+
+    ![SMS Channel - Flow - Queue Contact](../graphics/Digital_Track/SMS_Channel_Flow_Queue_Contact.gif)
+
+14. Add one more **Send SMS** node to the flow and set the following node settings:
+
+    > - Activity label: **SendStatus**
+    >
+    > - Destination information: **Inherit from Start Flow activity**
+    >
+    > - Origin information: **Inherit from Start Flow activity**
+    >
+    > - Message type: **Text**
+    >
+    > - Message content:
+    >
+      ```
+      Your account details:
+      - Number: {{id}}
+      - Valid till: {{expiry}}
+      - Status: {{status}}
+      - Balance: ${{balance}}
+
+      Please send us a digit to select one of menu options:
+      1 - chat with an agent;
+      2 - check account status;
+      0 - end chat.
+      ```
+    >
+    > - Append message to transcript: **Enabled**
+    >
+    > Connect **Menu** node output **2** to this node.
+    >
+    > Connect the top output of this node to the input of **ReceiveOption** node.
+
+    ![SMS Channel - Flow - Send Status](../graphics/Digital_Track/SMS_Channel_Flow_Send_Status.gif)
+
+15. Add one more **Send SMS** node to the flow and set the following node settings:
+
+    > - Activity label: **SendErrorResponse**
+    >
+    > - Destination information: **Inherit from Start Flow activity**
+    >
+    > - Origin information: **Inherit from Start Flow activity**
+    >
+    > - Message type: **Text**
+    >
+    > - Message content:
+    >
+      ```
+      It looks like an issue may have occurred. One of our agents will contact you shortly to investigate and assist you. Thank you for your patience.
+      ```
+    >
+    > - Append message to transcript: **Enabled**
+    >
+    > Connect **Data not found** and **Undefined error** outputs of the **Data Set Lookup** node to this node.
+    >
+    > Connect **Timeout** and **Undefined error** outputs of the **SendHello** and **ReceiveOption** nodes to this node.
+    >
+    > Connect **Default** and **Undefined error** outputs of the **Case** node to this node.
+    >
+    > Connect **Undefined error** output of the **Set Contact Identity** and **SendStatus** nodes to this node.
+    >
+    > Connect **all** outputs of this node to the input of **Queue Contact** node.
+
+    ![SMS Channel - Flow - Send Error Response](../graphics/Digital_Track/SMS_Channel_Flow_Send_Error_Response.gif)
+
+16. Add one more **Send SMS** node to the flow and set the following node settings:
+
+    > - Activity label: **SendGoodbye**
+    >
+    > - Destination information: **Inherit from Start Flow activity**
+    >
+    > - Origin information: **Inherit from Start Flow activity**
+    >
+    > - Message type: **Text**
+    >
+    > - Message content:
+    >
+      ```
+      Thank you for reaching out to us.
+      Have a great day. Goodbye!
+      ```
+    >
+    > - Append message to transcript: **Enabled**
+    >
+    > Connect **Menu** node output **0** to this node.
+    >
+    > Connect **Timeout** output of the **SendStatus** node to this node.
+
+    ![SMS Channel - Flow - Send Goodbye](../graphics/Digital_Track/SMS_Channel_Flow_Send_Goodbye.gif)
+
+17. Add **End Flow** node and connect **all** outputs of **Queue Contact** and **SendGoodbye** nodes to this node.
+
+    **<details><summary>Check full SMS flow</summary>**
+    ![SMS Channel - Flow Overview](../graphics/Digital_Track/SMS_Channel_Flow_Overview.png)
+    </details>
+
+18. Validate and publish the flow:
+
+    > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
+    >
+    > - If there are no **Flow Errors** after validation is complete, click on **Publish Flow** next to it.
+    >
+    > - In the pop-up window, ensure that the **Latest** label is selected in the **Add Version Label(s)** list, then click **Publish Flow**.
+
+    ![SMS Channel - Flow - Validate and Publish](../graphics/Digital_Track/SMS_Channel_Flow_Validate_Publish.gif)
+
+19. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_SMS_Entry_Point">Your_Attendee_ID</span>_SMS_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+
+    > - SMS routing flow: replace current value by **SMS_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
+    >
+    > - Version label: **Latest**
+
+    ![SMS Channel - Map Flow to Entry Point](../graphics/Digital_Track/SMS_Channel_Map_Flow_To_Entry_Point.gif)
+
+## Testing
+
+
+**<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from step #1.</span>**
+
+1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
+
+    ![Common - Login to Agent Desktop](../graphics/Lab1/RunAgentDesktop.gif)
+
+2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
+
+3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
+
+4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
+
+    !!! Note
+        - Remember that your **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>** admin user has a Premium Agent license assigned, hence can play 2 roles in your lab - an admin and an agent.<br>
+        - You need to log in to **Webex Contact Center Desktop** only one time during the lab. The system is configured to keep your agent session active for the entire duration of the lab.<br>
+        - If you are logged out for any reason (for example, due to a network issue, manual logout, or closing the browser tab), launch **Desktop** using the cross-launch link from **Control Hub**, as described above.<br>
+
+5. Send an SMS from your mobile phone to the **SMS Number** specified on the **Credentials** tab of the lab guide and make sure you received the welcome message defined in the **SendHello** node in the flow.
+  
+    !!! Note
+        - For lab task simplicity we do not check the content of your initial SMS message within the flow, so you can send any text just to trigger the flow in Webex Contact Center. In production environment, the content of each SMS message should be analyzed to check which information has been provided by the customer and asking for only additional relevant details.
+        - Depending on your mobile provider and the country where your mobile number is registered, you might receive a welcome message from the anonymous number rather than the **SMS Number** specified on the **Credentials** tab of the lab guide.
+
+    For example, here is the text of welcome message for the lab participant with attendee ID **113**:
+
+    ```
+    Hello, Attendee 113!
+    Welcome to the account renewal system.
+    Please send us a digit to select one of the menu options:
+    1 - chat with an agent;
+    2 - check account status;
+    0 - end chat.
+    ```
+
+6. Send digit **2** to the **SMS Number** specified on the **Credentials** tab of the lab guide to receive account status.
+   
+   For example, here is the text of account status message for the lab participant with attendee ID **113**:
+
+    ```
+    Your account details:
+    - Number: 113
+    - Valid till: 28.02.2027
+    - Status: Pending
+    - Balance: $11.02
+    
+    Please send us a digit to select one of menu options:
+    1 - chat with an agent;
+    2 - check account status;
+    0 - end chat.
+    ```
+
+7. Send digit **1** to the **SMS Number** specified on the **Credentials** tab of the lab guide to engage human agent. Switch to the browser tab with the agent desktop and accept incoming SMS request. Then send SMS messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly.
+
+    ![SMS Channel - Accept SMS Request](../graphics/Digital_Track/SMS_Channel_Accept_SMS_Request.gif)
+
+8.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+
+---
+<p style="text-align:center"><strong>Congratulations, you have successfully completed SMS Channel mission! 🎉🎉 </strong></p>

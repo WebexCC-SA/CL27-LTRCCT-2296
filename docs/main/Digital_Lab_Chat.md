@@ -8,7 +8,7 @@ The chat channel gives customers a convenient way to contact Webex Contact Cente
 
 For administrators, the unified flow designer makes chat flows easier to build, manage, and troubleshoot. Its flexible messaging options help administrators tailor each flow to the needs of their business and its customers.
 
-### Call Flow Overview
+### Chat Flow Overview
 1. A new chat request is initiated by the customer and enters the flow.
 2. The flow sends a special pre-chat form to the customer asking about their contact details and request topic. *(These details ensure the agent will receive proper information about the customer.)*
 3. The customer fills in and submits the pre-chat form.
@@ -281,4 +281,4 @@ Your mission is to:
 11.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
 ---
-<p style="text-align:center"><strong>Congratulations, you have successfully completed Web Chat Channel mission! 🎉🎉 </strong></p>
+<p style="text-align:center"><strong>Congratulations, you have successfully completed Livechat Channel mission! 🎉🎉 </strong></p>
