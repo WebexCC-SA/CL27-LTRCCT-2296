@@ -1,4 +1,4 @@
---
+---
 #icon: material/folder-open-outline
 icon: material/medal
 ---
@@ -372,7 +372,7 @@ Your mission is to:
 
 6. Send digit **2** to the **SMS Number** specified on the **Credentials** tab of the lab guide to receive account status.
    
-   For example, here is the text of account status message for the lab participant with attendee ID **113**:
+    For example, here is the text of account status message for the lab participant with attendee ID **113**:
 
     ```
     Your account details:
