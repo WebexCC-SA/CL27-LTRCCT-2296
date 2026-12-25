@@ -281,4 +281,4 @@ Your mission is to:
 11.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 
 ---
-<p style="text-align:center"><strong>Congratulations, you have successfully completed Livechat Channel mission! 🎉🎉 </strong></p>
+<p style="text-align:center"><strong>Congratulations, you have successfully completed Web Chat Channel mission! 🎉🎉 </strong></p>
