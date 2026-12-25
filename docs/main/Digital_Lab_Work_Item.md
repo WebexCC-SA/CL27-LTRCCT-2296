@@ -47,7 +47,7 @@ Your mission is to:
 
 3. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Work_Item_Flow_<span class="attendee-id-placeholder" data-prefix="Work_Item_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_Work_Item_Channel** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Work_Item_Flow_<span class="attendee-id-placeholder" data-prefix="Work_Item_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Common_Work_Item_Channel** as a channel type and click on **Create flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.

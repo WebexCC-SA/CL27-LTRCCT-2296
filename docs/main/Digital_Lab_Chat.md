@@ -19,8 +19,10 @@ For administrators, the unified flow designer makes chat flows easier to build, 
 Your mission is to:
 
 1. Create a pre-chat form and build a web chat flow in Webex Contact center unified flow designer. </br>
-2. Embed chat widget script into the web page. </br>
-3. Initiate a chat and test message exchange between the customer and the agent. </br>
+2. Map the flow to the chat Entry Point. 
+3. Embed chat widget script into the web page. </br>
+4. Initiate a chat conversation from the web page, fill in and submit pre-chat form.
+5. Accept chat request in agent desktop and test message exchange between the customer and the agent. </br>
 
 ## Build
 
@@ -39,7 +41,7 @@ Your mission is to:
 
 3. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create Flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**Chat_Flow_<span class="attendee-id-placeholder" data-prefix="Chat_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **Chat (web & mobile)** as a channel type and click on **Create flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
