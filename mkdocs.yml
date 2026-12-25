@@ -126,7 +126,7 @@ nav:
       - Conclusion: ./main/APITrack_Conclusion.md
   - MCP FLOW TRACK:
       - Lab Guide:
-            - "Mission 1: Setup MCP for Webex Contact Cente": ./main/MCP_M1.md
+            - "Mission 1: Setup MCP for Webex Contact Center": ./main/MCP_M1.md
             - "Mission 2: Use MCP Search and navigate.": ./main/MCP_M2.md
             - "Mission 3: Create a brand new flow wit MCP": ./main/MCP_M3.md
             - "Mission 4: Audit Version Changes": ./main/MCP_M4.md
