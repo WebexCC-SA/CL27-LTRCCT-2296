@@ -289,7 +289,7 @@ Your mission is to:
     - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
     - Scroll down and press the **Run** button.
 
-    ![BYOC Channel - Create Task](../graphics/Digital_Track/Work_Item_Create_Task.gif)
+    ![Work Item - Create Task](../graphics/Digital_Track/Work_Item_Create_Task.gif)
 
     - Make sure your task has been successfully created, and you received **Response code - 201**.
     - <span style="color: red;">Please copy <strong>data.id</strong> (also known as <strong>Task ID</strong>) value from the API response and save it in a notepad, as you will need it to update the task later. If you miss this value, you will not be able to update Work Item task anymore.</span>
@@ -373,7 +373,7 @@ Your mission is to:
     - Disable **Use personal access token** toggle and paste **API Access Token** you copied from the **Credentials** page to the **Bearer** field.
     - Scroll down and press the **Run** button.
 
-    ![BYOC Channel - Append Task](../graphics/Digital_Track/Work_Item_Append_Task.gif)
+    ![Work Item - Append Task](../graphics/Digital_Track/Work_Item_Append_Task.gif)
 
     - Make sure your task has been successfully updated, and you received **Response code - 201**.
     
@@ -396,7 +396,7 @@ Your mission is to:
 
 9. Switch to the agent desktop browser tab and make sure you see the notification about the task has been updated. Then click on the link to refresh task parameters and ensure that **Order Status** has been changed from **Booked** to **Provisioned**.
 
-    ![Work Item - Append Task](../graphics/Digital_Track/Work_Item_Append_Task.gif)
+    ![Work Item - Refresh Task](../graphics/Digital_Track/Work_Item_Refresh_Task.gif)
 
 10. Try to update other parameters of the Work Item task via **Append Task Message API** and make sure you see proper notifications for all such updates in the agent desktop. Then end the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
 

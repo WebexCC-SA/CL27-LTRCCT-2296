@@ -107,9 +107,15 @@ Your mission is to:
 
     > - Activity label: **SendHello**
     >
-    > - Destination information: **Inherit from Start Flow activity**
+    > **Destination information** section:
     >
-    > - Origin information: **Inherit from Start Flow activity**
+    > - To number: **Inherit from Start Flow activity**
+    >
+    > **Origin information** section:
+    >
+    > - Entry Point: **Inherit from Start Flow activity**
+    >
+    > **Message configuration** section:
     >
     > - Message type: **Text**
     >
@@ -117,7 +123,7 @@ Your mission is to:
     >
       ```
       Hello, Attendee {{id}}!
-      Welcome to the account renewal system.
+      Welcome to SMS account lookup.
       Please send us a digit to select one of the menu options:
       1 - chat with an agent;
       2 - check account status;
@@ -176,10 +182,10 @@ Your mission is to:
     >
     > - Contact name: **Attendee {{id}}**<span class="copy-static" data-copy-text="Attendee {{id}}"><span class="copy" title="Click to copy!"></span></span>
     >
-    > Connect **Menu** node output **1** to this node.
+    > Connect **Case** node output **1** to this node.
 
     !!! Note
-        Customer identity settings configured in this node will be presented to the agent once they accept SMS request in agent desktop.
+        Customer name configured in this node will be presented to the agent once they accept SMS request in agent desktop.
 
     ![SMS Channel - Flow - Set Identity](../graphics/Digital_Track/SMS_Channel_Flow_Set_Identity.gif)
 
@@ -187,9 +193,15 @@ Your mission is to:
 
     > - Activity label: **SendSuccessResponse**
     >
-    > - Destination information: **Inherit from Start Flow activity**
+    > **Destination information** section:
     >
-    > - Origin information: **Inherit from Start Flow activity**
+    > - To number: **Inherit from Start Flow activity**
+    >
+    > **Origin information** section:
+    >
+    > - Entry Point: **Inherit from Start Flow activity**
+    >
+    > **Message configuration** section:
     >
     > - Message type: **Text**
     >
@@ -224,9 +236,15 @@ Your mission is to:
 
     > - Activity label: **SendStatus**
     >
-    > - Destination information: **Inherit from Start Flow activity**
+    > **Destination information** section:
     >
-    > - Origin information: **Inherit from Start Flow activity**
+    > - To number: **Inherit from Start Flow activity**
+    >
+    > **Origin information** section:
+    >
+    > - Entry Point: **Inherit from Start Flow activity**
+    >
+    > **Message configuration** section:
     >
     > - Message type: **Text**
     >
@@ -247,7 +265,7 @@ Your mission is to:
     >
     > - Append message to transcript: **Enabled**
     >
-    > Connect **Menu** node output **2** to this node.
+    > Connect **Case** node output **2** to this node.
     >
     > Connect the top output of this node to the input of **ReceiveOption** node.
 
@@ -257,9 +275,15 @@ Your mission is to:
 
     > - Activity label: **SendErrorResponse**
     >
-    > - Destination information: **Inherit from Start Flow activity**
+    > **Destination information** section:
     >
-    > - Origin information: **Inherit from Start Flow activity**
+    > - To number: **Inherit from Start Flow activity**
+    >
+    > **Origin information** section:
+    >
+    > - Entry Point: **Inherit from Start Flow activity**
+    >
+    > **Message configuration** section:
     >
     > - Message type: **Text**
     >
@@ -287,17 +311,23 @@ Your mission is to:
 
     > - Activity label: **SendGoodbye**
     >
-    > - Destination information: **Inherit from Start Flow activity**
+    > **Destination information** section:
     >
-    > - Origin information: **Inherit from Start Flow activity**
+    > - To number: **Inherit from Start Flow activity**
+    >
+    > **Origin information** section:
+    >
+    > - Entry Point: **Inherit from Start Flow activity**
+    >
+    > **Message configuration** section:
     >
     > - Message type: **Text**
     >
     > - Message content:
     >
       ```
-      Thank you for reaching out to us.
-      Have a great day. Goodbye!
+      Thank you for reaching out!
+      Have a great rest of your day.
       ```
     >
     > - Append message to transcript: **Enabled**
@@ -309,6 +339,8 @@ Your mission is to:
     ![SMS Channel - Flow - Send Goodbye](../graphics/Digital_Track/SMS_Channel_Flow_Send_Goodbye.gif)
 
 17. Add **End Flow** node and connect **all** outputs of **Queue Contact** and **SendGoodbye** nodes to this node.
+
+    ![SMS Channel - Flow - End](../graphics/Digital_Track/SMS_Channel_Flow_End.gif)
 
     **<details><summary>Check full SMS flow</summary>**
     ![SMS Channel - Flow Overview](../graphics/Digital_Track/SMS_Channel_Flow_Overview.png)
