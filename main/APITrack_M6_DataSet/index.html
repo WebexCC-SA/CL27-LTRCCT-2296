@@ -1,0 +1,2756 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer">
+      
+      
+        <meta name="author" content="Yaroslav Bondar, Yurii Ulianov">
+      
+      
+      
+        <link rel="prev" href="../APITrack_M5_Func2/">
+      
+      
+        <link rel="next" href="../APITrack_Conclusion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../template_assets/webex75.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Mission 6: Manage and use Data Sets (BRE Legacy) - LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mission-6a6b-manage-and-use-data-sets" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer" class="md-header__button md-logo" aria-label="LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer" data-md-component="logo">
+      
+  <img src="../../template_assets/webexLogo91.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mission 6: Manage and use Data Sets (BRE Legacy)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../CoreTrack_Mission1/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CORE TRACK
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../APITrack_DeveloperPortal_M1/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API TRACK
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../MCP_M1/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  MCP FLOW TRACK
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Digital_Lab_Chat/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  DIGITAL CHANNEL TRACK
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Credentials/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Credentials
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer" class="md-nav__button md-logo" aria-label="LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer" data-md-component="logo">
+      
+  <img src="../../template_assets/webexLogo91.png" alt="logo">
+
+    </a>
+    LTRCCT-2296 From Good to Great: Enhancing Customer Experience with the Webex Contact Center Flow Designer
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-1.16-.21-2.31-.61-3.39l-1.6 1.6c.14.59.21 1.19.21 1.79a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8c.6 0 1.2.07 1.79.21L15.4 2.6C14.31 2.21 13.16 2 12 2m7 0-4 4v1.5l-2.55 2.55C12.3 10 12.15 10 12 10a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-.15 0-.3-.05-.45L16.5 9H18l4-4h-3zm-7 4a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6h-2a4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PreRequisites/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-1.16-.21-2.31-.61-3.39l-1.6 1.6c.14.59.21 1.19.21 1.79a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8c.6 0 1.2.07 1.79.21L15.4 2.6C14.31 2.21 13.16 2 12 2m7 0-4 4v1.5l-2.55 2.55C12.3 10 12.15 10 12 10a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-.15 0-.3-.05-.45L16.5 9H18l4-4h-3zm-7 4a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6h-2a4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting to know your environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Choose_Your_Adventure/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-1.16-.21-2.31-.61-3.39l-1.6 1.6c.14.59.21 1.19.21 1.79a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8c.6 0 1.2.07 1.79.21L15.4 2.6C14.31 2.21 13.16 2 12 2m7 0-4 4v1.5l-2.55 2.55C12.3 10 12.15 10 12 10a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-.15 0-.3-.05-.45L16.5 9H18l4-4h-3zm-7 4a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6h-2a4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Choose Your Adventure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CodexAPISetup/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10c0-1.16-.21-2.31-.61-3.39l-1.6 1.6c.14.59.21 1.19.21 1.79a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8c.6 0 1.2.07 1.79.21L15.4 2.6C14.31 2.21 13.16 2 12 2m7 0-4 4v1.5l-2.55 2.55C12.3 10 12.15 10 12 10a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2c0-.15 0-.3-.05-.45L16.5 9H18l4-4h-3zm-7 4a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6h-2a4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CORE TRACK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CORE TRACK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1">
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 1: Basic Call Routing (Flow Template, TTS, Language)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 2: Skill-Based Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 3: Using Business Hours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission4/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 4: Work with Event Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission5/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 5: Real Time Transcript  
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission6/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 6: Subflow and Variable Override
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Mission7/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 7: Using Flow Designer Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CoreTrack_Conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API TRACK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API TRACK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_DeveloperPortal_M1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 1: Introduction to Developer Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_M2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 2: Emergency config change
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_M3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 3: Routing facilitation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_M4/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 4: Routing Returning Callers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_M5_Func2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 6: Manage and use Data Sets (BRE Legacy)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 6: Manage and use Data Sets (BRE Legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#story" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Story
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call-flow-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Call Flow Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mission-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission Details
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-setup-create-the-data-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared Setup: Create the Data Set
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-your-use-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose Your Use Case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choose Your Use Case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-option-a" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Option A
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-flow_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-option-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Option B
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optional-complete-both-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional: Complete Both Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../APITrack_Conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP FLOW TRACK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MCP FLOW TRACK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 1: Setup MCP for Webex Contact Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 2: Use MCP Search and navigate.
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 3: Create a brand new flow wit MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M4/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 4: Audit Version Changes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M5/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 5: Design Flows by Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_M6/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 6: Flow AI Assistant (Canvas-Native Copilot)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCP_FlowTrack_Conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIGITAL CHANNEL TRACK
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DIGITAL CHANNEL TRACK
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1">
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Digital_Lab_Chat/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 1: Web Chat Channel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Digital_Lab_SMS/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 2: SMS Channel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Digital_Lab_BYOC/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 3: Bring Your Own Channel (BYOC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Digital_Lab_Work_Item/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4v2l5.81 4.36a7.004 7.004 0 0 0-4.46 8.84 6.996 6.996 0 0 0 8.84 4.46 7 7 0 0 0 0-13.3L20 4zm-5.06 17.5L12 17.78 9.06 19.5l.78-3.33-2.59-2.24 3.41-.29L12 10.5l1.34 3.14 3.41.29-2.59 2.24z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 4: Work Items
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Digital_Lab_Conclusion.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Credentials/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.1 10 4 18V8h17a2 2 0 0 0-2-2h-7l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h15c.9 0 1.7-.6 1.9-1.5l2.3-8.5zM19 18H6l1.6-6h13z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Credentials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>🚨 <strong><span style="color: red;">Important Lab Dependency</span></strong></p>
+<p>This mission requires configuration created in the following missions:</p>
+<ol>
+<li><strong><span style="color: green;">NO DEPENDENCY</span></strong></li>
+</ol>
+<hr>
+<h1 id="mission-6a6b-manage-and-use-data-sets">Mission 6A/6B: Manage and Use Data Sets</h1>
+<h2 id="story">Story</h2>
+<p>Flows often need reference data to make a routing decision. A Data Set lets an administrator manage that data as a JSON document and lets a flow read values through the <strong>Data Store Lookup</strong> activity.</p>
+<p>In this mission, you will upload one Data Set and choose between two use cases: route by DNIS or look up a customer's entitlements. Each path has its own JSONPath, variables, and flow configuration. You may complete either path or both.</p>
+<h2 id="call-flow-overview">Call Flow Overview</h2>
+<p>Choose one or both paths:</p>
+<ol>
+<li><strong>DNIS routing:</strong> Look up the dialed number and return its queue and language.</li>
+<li><strong>Customer entitlements:</strong> Look up an account ID and return its VIP flag, support tier, and preferred queue.</li>
+</ol>
+<h2 id="mission-details">Mission Details</h2>
+<p>Your mission is to:</p>
+<ol>
+<li>Create and upload one JSON Data Set containing data for both use cases.</li>
+<li>Test the lookup expressions for the path or paths you choose.</li>
+<li>Configure and run a flow lookup for either DNIS routing, customer entitlements, or both.</li>
+<li>Inspect the lookup result in Flow Designer Debug.</li>
+</ol>
+<h2 id="shared-setup-create-the-data-set">Shared Setup: Create the Data Set</h2>
+<ol>
+<li>
+<p>Create a UTF-8 JSON file named <strong><span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span>.json<span class="copy" title="Click to copy!"></span></span></strong> with this content:</p>
+<p></p><div class="language-json highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"routingByDnis"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">"__ATTENDEE_DNIS__"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="nt">"queue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"__ATTENDEE_QUEUE__"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"english"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">"18005550102"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">"queue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TechnicalSupport"</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spanish"</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="nt">"entitlementsByAccount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="nt">"__ATTENDEE_DNIS__"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">       </span><span class="nt">"accountId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACCT-1001"</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">     </span><span class="nt">"vip"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">     </span><span class="nt">"supportTier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Premium"</span><span class="p">,</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">     </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">     </span><span class="nt">"preferredQueue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"__ATTENDEE_QUEUE__"</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nt">"+14694091111"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">       </span><span class="nt">"accountId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACCT-1002"</span><span class="p">,</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">     </span><span class="nt">"vip"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">     </span><span class="nt">"supportTier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Standard"</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">     </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">     </span><span class="nt">"preferredQueue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GeneralSupport"</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="p">}</span>
+</span></code></pre></div>
+<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_shared-1.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_shared-1.gif"></a><p></p>
+</li>
+<li>
+<p>In Control Hub, open <strong>Data Sets</strong> under the flow tools and choose <strong>Create/Upload Data Set</strong>.</p>
+</li>
+<li>Set the name to <strong><span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span></strong>, add a description, select your JSON file, and upload it.</li>
+<li>Wait for validation and malware scanning to finish. If upload fails, verify the JSON syntax, file type, and size.</li>
+<li>
+<p>In the Data Set test tool, confirm these paths return values:</p>
+<ul>
+<li><code>$.routingByDnis.__ATTENDEE_DNIS__.queue</code><span class="copy-static" data-copy-text="$.routingByDnis.__ATTENDEE_DNIS__.queue"><span class="copy" title="Click to copy!"></span></span> returns <code>__ATTENDEE_QUEUE__</code>.</li>
+<li><code>$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.__ATTENDEE_DNIS__.supportTier"><span class="copy" title="Click to copy!"></span></span> returns <code>Premium</code>.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_shared-2.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_shared-2.gif"></a></p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Data Set limits and available controls may vary by tenant. Use the values and limits shown in your Control Hub environment.</p>
+</div>
+<p><strong></strong></p><details><summary><strong>Good to Know <span style="color: orange;">[Optional]</span></strong></summary><p></p>
+<ul>
+<li>The Data Set is one JSON document, but its sections can represent different lookup use cases.</li>
+<li>JSONPath syntax and variable insertion controls can differ by Flow Designer release. Use the expression builder/typeahead and test paths before publishing.</li>
+<li>Handle missing keys deliberately. For example, an unknown account should go to a safe default path rather than relying on an empty lookup result.</li>
+<li>Data Sets are intended for managed reference data and runtime reads; this lab does not use flow runtime writes or record-level editing.
+</li></ul></details>
+
+<h2 id="choose-your-use-case">Choose Your Use Case</h2>
+<p>Complete <strong>Option A</strong>, <strong>Option B</strong>, or both. Each option below is independently usable. If you do both, you can add both lookup sequences to one flow or build a separate flow for each.</p>
+<p><strong></strong></p><details markdown="1"><summary><strong>Option A: DNIS Routing Lookup</strong></summary><p></p>
+<p>Use the incoming contact's DNIS to look up the destination queue and language. This configuration uses the built-in <code>NewContact.DNIS</code> value directly, so no separate DNIS variable is needed.</p>
+<h3 id="configure-the-flow">Configure the Flow</h3>
+<ol>
+<li>Create a new flow by navigating to <strong>Flows</strong>, opening <strong>Manage Flows</strong>, and selecting <strong>Create Flows</strong>.</li>
+<li>Make sure <strong>Flow</strong> is selected. Choose <strong>Start from scratch</strong>, then click <strong>Next</strong>.</li>
+<li>
+<p>Name the flow <strong><span class="attendee-id-container">DataSet_DNIS_<span class="attendee-id-placeholder" data-prefix="DataSet_DNIS_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span></strong>. Select <strong>Voice</strong> as the channel type and click <strong>Create Flow</strong>.</p>
+<p>The flow canvas opens with the initial <strong>Start Flow</strong> node.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-1.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-1.gif"></a></p>
+</li>
+<li>
+<p>In flow properties toggle <strong>Enable Decryption</strong>, set <strong>I agree</strong> checkbox and click on <strong>Save</strong>.</p>
+</li>
+<li>
+<p>Add these flow variables:</p>
+<ul>
+<li>RouteQueue variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>RouteQueue</strong><span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>String</strong></p>
+<p>Default Value: leave it empty</p>
+</blockquote>
+<ul>
+<li>RouteLanguage variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>RouteLanguage</strong><span class="copy-static" data-copy-text="RouteLanguage"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>String</strong></p>
+<p>Default Value: leave it empty</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-2.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-2.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Data Store Lookup</strong> node.</p>
+<blockquote>
+<p>Activity Label: <strong>Lookup_DNIS</strong><span class="copy-static" data-copy-text="Lookup_DNIS"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect <strong>Start Flow</strong> to this node.</p>
+<p>Select the <strong><span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span></strong> Data Set.</p>
+<p>In the lookup configuration, add these two lookup paths. Use the variable picker to insert <strong>NewContact.DNIS</strong> in each path, and map each result to its flow variable:</p>
+<blockquote>
+<p>Queue path: <code>$.routingByDnis.{{NewContact.DNIS}}.queue</code><span class="copy-static" data-copy-text="$.routingByDnis.{{NewContact.DNIS}}.queue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>RouteQueue</strong><span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Language path: <code>$.routingByDnis.{{NewContact.DNIS}}.language</code><span class="copy-static" data-copy-text="$.routingByDnis.{{NewContact.DNIS}}.language"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>RouteLanguage</strong><span class="copy-static" data-copy-text="RouteLanguage"><span class="copy" title="Click to copy!"></span></span></p>
+</blockquote>
+<p>Optionally, you can test out the expression against the selected data set by clicking on  <strong>Preview data item</strong> and pasting your DNIS number <code>__ATTENDEE_DNIS__</code><span class="copy-static" data-copy-text="__ATTENDEE_DNIS__"><span class="copy" title="Click to copy!"></span></span> into <strong>NewContact.DNIS</strong>.</p>
+<p>We will connect the lookup outputs in the following steps.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-3.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-3.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Play Message</strong> node for the lookup's <strong>default</strong> output.</p>
+<blockquote>
+<p>Connect the <strong>default</strong> output of <strong>Lookup_DNIS</strong> to this node.</p>
+<p>Enable <strong>Text-To-Speech</strong> and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-Speech Message: <strong>Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}.</strong><span class="copy-static" data-copy-text="Your call will be routed to {{RouteQueue}}. The language is {{RouteLanguage}}."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Insert <strong>RouteQueue</strong> and <strong>RouteLanguage</strong> using the variable picker where available.</p>
+<p>Connect this <strong>Play Message</strong> node to <strong>Queue Contact</strong>.</p>
+</blockquote>
+</li>
+<li>
+<p>Add a <strong>Queue Contact</strong> node.</p>
+<blockquote>
+<p>Channel type: <strong>Voice</strong></p>
+<p>Destination: select <strong>Variable Queue</strong>.</p>
+<p>Destination Variable: <strong>RouteQueue</strong><span class="copy-static" data-copy-text="RouteQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Fallback Queue: <strong>CCBU_Fallback_Queue</strong>. That is needed to make sure the call will find an end queue in case API GET call fails.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-4.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-4.gif"></a></p>
+</blockquote>
+</li>
+<li>
+<p>Add the <strong>WaitTreatment</strong> subflow and a <strong>Play Message</strong> node for the wait announcement.</p>
+<blockquote>
+<p>Connect <strong>Queue Contact</strong> to <strong>WaitTreatment</strong>.</p>
+<p>Connect <strong>WaitTreatment</strong>'s default output to the <strong>Play Message</strong> node.</p>
+<p>Enable <strong>Text-To-Speech</strong> and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-Speech Message: <strong>We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.</strong><span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect the <strong>Play Message</strong> back to <strong>WaitTreatment</strong> to repeat the waiting cycle.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-5.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-5.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Play Message</strong> node and a <strong>Disconnect Contact</strong> node for calls where no matching DNIS record is found.</p>
+<blockquote>
+<p>Connect the <strong>Data not found</strong> output of <strong>Lookup_DNIS</strong> to this <strong>Play Message</strong> node.</p>
+<p>Enable <strong>Text-To-Speech</strong> and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-Speech Message: <strong>Data has not been found. Good bye.</strong><span class="copy-static" data-copy-text="Data has not been found. Good bye."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect this node to <strong>Disconnect Contact</strong>.</p>
+</blockquote>
+</li>
+<li>
+<p>Validate and publish the flow:</p>
+<blockquote>
+<p>Enable the <strong>Validation</strong> toggle in the bottom right corner of the flow designer to check for errors and recommendations.</p>
+<p>If there are no <strong>Flow Errors</strong>, click <strong>Publish Flow</strong>. Keep the <strong>Latest</strong> version label selected and publish.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-6.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-6.gif"></a></p>
+</li>
+<li>
+<p>Map the flow to your inbound entry point:</p>
+<blockquote>
+<p>In Control Hub, open <strong>Contact Center &gt; Entry Points</strong> and select your inbound channel: <strong><span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span></strong>.</p>
+<p>Select <strong>DataSet_DNIS_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span></strong> as the routing flow and <strong>Latest</strong> as the version label, then save.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-7.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-7.gif"></a></p>
+</li>
+</ol>
+<h3 id="test-option-a">Test Option A</h3>
+<ol>
+<li>
+<p>Open your Webex App and dial the Support Number provided to you, which is configured in your <strong><span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel</strong> configuration.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/Lab1/WxApp_Test.gif" data-title="profiles" data-desc-position="top"><img alt="profiles" src="../../graphics/Lab1/WxApp_Test.gif"></a></p>
+</li>
+<li>
+<p>Verify if you hear a message built inside <strong>Play Message</strong> connected to <strong>Lookup DNIS</strong> node.</p>
+</li>
+<li>
+<p>Switch to Flow Designer and click <strong>Debug</strong> tab at the bottom and select last interaction (the first in the list).</p>
+</li>
+<li>
+<p>Click on <strong>Lookup DNIS</strong>, scroll down to the bottom and verify <strong>Modified Variables</strong> have been populated with the data from JSON configuration.</p>
+</li>
+<li>
+<p>Click on <strong>Play Message</strong>. Verify promptsTts in <strong>Activity Inputs</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-8.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-8.gif"></a>
+</p></li></ol></details><p></p>
+
+
+<p><strong></strong></p><details markdown="1"><summary><strong>Option B: Customer Entitlements Lookup</strong></summary><p></p>
+<p>Use the incoming contact's DNIS to look up the account record, then use its VIP status, support tier, preferred queue, and priority to control the contact's treatment.</p>
+<h3 id="configure-the-flow_1">Configure the Flow</h3>
+<ol>
+<li>Create a new flow by navigating to <strong>Flows</strong>, opening <strong>Manage Flows</strong>, and selecting <strong>Create Flows</strong>.</li>
+<li>Make sure <strong>Flow</strong> is selected. Choose <strong>Start from scratch</strong>, then click <strong>Next</strong>.</li>
+<li>
+<p>Name the flow <strong><span class="attendee-id-container">DataSet_Entitlement_<span class="attendee-id-placeholder" data-prefix="DataSet_Entitlement_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span></strong>. Select <strong>Voice</strong> as the channel type and click <strong>Create Flow</strong>.</p>
+<p>The flow canvas opens with the initial <strong>Start Flow</strong> node.</p>
+</li>
+<li>
+<p>In flow properties toggle <strong>Enable Decryption</strong>, set <strong>I agree</strong> checkbox and click on <strong>Save</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-1.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-1.gif"></a></p>
+</li>
+<li>
+<p>Add these flow variables:</p>
+<ul>
+<li>AccountID variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>AccountID</strong><span class="copy-static" data-copy-text="AccountID"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>String</strong></p>
+<p>Select <strong>Available in Agent Desktop</strong> and set the desktop label to <strong>Account ID</strong><span class="copy-static" data-copy-text="Account ID"><span class="copy" title="Click to copy!"></span></span>.</p>
+</blockquote>
+<ul>
+<li>VIP variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>VIP</strong><span class="copy-static" data-copy-text="VIP"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>Boolean</strong></p>
+<p>Default Value: <strong>False</strong></p>
+<p>Select <strong>Available in Agent Desktop</strong> and set the desktop label to <strong>VIP Status</strong><span class="copy-static" data-copy-text="VIP Status"><span class="copy" title="Click to copy!"></span></span>.</p>
+</blockquote>
+<ul>
+<li>SupportTier variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>SupportTier</strong><span class="copy-static" data-copy-text="SupportTier"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>String</strong></p>
+<p>Default Value: leave it empty</p>
+</blockquote>
+<ul>
+<li>PreferredQueue variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>PreferredQueue</strong><span class="copy-static" data-copy-text="PreferredQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>String</strong></p>
+<p>Default Value: leave it empty</p>
+</blockquote>
+<ul>
+<li>initialPriority variable:</li>
+</ul>
+<blockquote>
+<p>Name: <strong>initialPriority</strong><span class="copy-static" data-copy-text="initialPriority"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Type: <strong>Integer</strong></p>
+<p>Default Value: <strong>0</strong></p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-2.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-2.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Data Store Lookup</strong> node:</p>
+<blockquote>
+<p>Activity Label: <strong>Lookup_Entitlement</strong><span class="copy-static" data-copy-text="Lookup_Entitlement"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Toggle <strong>Enable Decryption</strong> in <strong>Decryption settings</strong></p>
+<p>Select the <strong><span class="attendee-id-container">SupportLookup_<span class="attendee-id-placeholder" data-prefix="SupportLookup_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span></strong> Data Set.</p>
+<p>Add these lookup paths and target variables. Insert <strong>NewContact.DNIS</strong> using the variable picker in each path, as shown in the flow export:</p>
+<blockquote>
+<p>Account ID path: <code>$.entitlementsByAccount.{{NewContact.DNIS}}.accountId</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.accountId"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>AccountID</strong></p>
+<p>Support tier path: <code>$.entitlementsByAccount.{{NewContact.DNIS}}.supportTier</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.supportTier"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>SupportTier</strong></p>
+<p>Preferred queue path: <code>$.entitlementsByAccount.{{NewContact.DNIS}}.preferredQueue</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.preferredQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>PreferredQueue</strong></p>
+<p>VIP path: <code>$.entitlementsByAccount.{{NewContact.DNIS}}.vip</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.vip"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>VIP</strong></p>
+<p>Priority path: <code>$.entitlementsByAccount.{{NewContact.DNIS}}.priority</code><span class="copy-static" data-copy-text="$.entitlementsByAccount.{{NewContact.DNIS}}.priority"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Target variable: <strong>initialPriority</strong></p>
+</blockquote>
+<p>Connect <strong>Start Flow</strong> to this node.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-3.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-3.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Case</strong> node.</p>
+<blockquote>
+<p>Configure the expression to use <strong>VIP</strong> as a Boolean variable.</p>
+<p>Change <strong>Case 0</strong> to <strong>true</strong> and <strong>Case 1</strong> to <strong>false</strong>. </p>
+<p>Connect the <strong>default</strong> and <strong>Data not found</strong> of the <strong>Lookup_Entitlement</strong> outputs to the <strong>Case</strong> node</p>
+</blockquote>
+</li>
+<li>
+<p>Add <strong>Set Contact Priority</strong> node:</p>
+<blockquote>
+<p>Connect the <strong>true</strong> branch to the VIP message. Connect the <strong>false</strong> branch to <strong>Set Contact Priority</strong>.</p>
+<p>Contact priority settings change to <strong>Variable Priority</strong> </p>
+<p>Select <strong>initialPriority</strong> from <strong>Contact priority variable</strong> drop down list</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-4.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-4.gif"></a></p>
+</li>
+<li>
+<p>Add <strong>Play Message</strong> node.</p>
+<blockquote>
+<p>Enable <strong>Text-To-Speech</strong> for each message and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-speech message: <strong>You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}.</strong><span class="copy-static" data-copy-text="You qualify for {{SupportTier}} support. Your preferred queue is {{PreferredQueue}}."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect <strong>Set Contact Priority</strong> to this node. </p>
+</blockquote>
+</li>
+<li>
+<p>Add one more <strong>Play Message</strong> and <strong>Disconnect</strong> nodes.</p>
+<blockquote>
+<p>Enable <strong>Text-To-Speech</strong> for each message and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-speech message: <strong>Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again.</strong><span class="copy-static" data-copy-text="Your support tier is {{SupportTier}}. Your preferred queue is {{PreferredQueue}}. That means your Data Set was configured incorrectly. Please fix your flow and call again."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect the <strong>false</strong> output of the <strong>Case</strong> node to this <strong>Play Message</strong> node.</p>
+<p>Connect this <strong>Play Message</strong> node to <strong>Disconnect</strong> node.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-5.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-5.gif"></a></p>
+</li>
+<li>
+<p>Add a <strong>Queue Contact</strong> node.</p>
+<blockquote>
+<p>Channel type: <strong>Voice</strong></p>
+<p>Destination: select <strong>Variable Queue</strong>.</p>
+<p>Destination Variable: <strong>PreferredQueue</strong><span class="copy-static" data-copy-text="PreferredQueue"><span class="copy" title="Click to copy!"></span></span></p>
+<p>Fallback Queue: <strong>CCBU_Fallback_Queue</strong>. That is needed to make sure the call will find an end queue in case API GET call fails.</p>
+<p>Connect <strong>Play Message</strong> that proceeds after <strong>Set Contact Priority</strong> node to this node. </p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-6.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-6.gif"></a></p>
+</li>
+<li>
+<p>Add the <strong>WaitTreatment</strong> subflow and a <strong>Play Message</strong> node for the wait announcement.</p>
+<blockquote>
+<p>Connect <strong>Queue Contact</strong> to <strong>WaitTreatment</strong>.</p>
+<p>Connect <strong>WaitTreatment</strong>'s default output to the <strong>Play Message</strong> node.</p>
+<p>Enable <strong>Text-To-Speech</strong> and select <strong>Cisco Cloud Text-to-Speech</strong> as the connector.</p>
+<p>Text-to-Speech Message: <strong>We apologize, but all our agents are currently busy. Your waiting time may be longer than expected.</strong><span class="copy-static" data-copy-text="We apologize, but all our agents are currently busy. Your waiting time may be longer than expected."><span class="copy" title="Click to copy!"></span></span></p>
+<p>Connect the <strong>Play Message</strong> back to <strong>WaitTreatment</strong> to repeat the waiting cycle.</p>
+</blockquote>
+</li>
+<li>
+<p>Validate and publish the flow:</p>
+<blockquote>
+<p>Enable the <strong>Validation</strong> toggle in the bottom right corner of the flow designer to check for errors and recommendations.</p>
+<p>If there are no <strong>Flow Errors</strong>, click <strong>Publish Flow</strong>. Keep the <strong>Latest</strong> version label selected and publish.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-7.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-7.gif"></a></p>
+</li>
+<li>
+<p>Map the flow to your inbound entry point:</p>
+<blockquote>
+<p>In Control Hub, open <strong>Contact Center &gt; Entry Points</strong> and select your inbound channel: <strong><span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_Channel">Your_Attendee_ID</span>_Channel<span class="copy" title="Click to copy!"></span></span></strong>.</p>
+<p>Select <strong>DataSet_Entitlement_<span class="attendee-id-container"><span class="attendee-id-placeholder" data-prefix="">Your_Attendee_ID</span></span></strong> as the routing flow and <strong>Latest</strong> as the version label, then save.</p>
+</blockquote>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_B-8.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_B-8.gif"></a></p>
+</li>
+</ol>
+<h3 id="test-option-b">Test Option B</h3>
+<ol>
+<li>
+<p>Your Agent Desktop session should still be active. If it is not, launch <strong>Desktop</strong> using the cross-launch link in <strong>Control Hub</strong>.</p>
+<p><strong></strong></p><details><summary><strong>See how to run Agent Desktop from the Control Hub</strong></summary><p></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/Lab1/RunAgentDesktop.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/Lab1/RunAgentDesktop.gif"></a></p>
+</details>
+</li>
+<li>
+<p>On your Agent Desktop, make your agent <strong>Available</strong> and you're ready to make a call.
+   <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/Lab1_AI_Agent/3.15.png" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/Lab1_AI_Agent/3.15.png"></a></p>
+</li>
+<li>
+<p>. Open your Webex App and dial the Support Number provided to you, which is configured in your <strong><span class="attendee-id-placeholder">Your_Attendee_ID</span>_Channel</strong> configuration.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/Lab1/WxApp_Test.gif" data-title="profiles" data-desc-position="top"><img alt="profiles" src="../../graphics/Lab1/WxApp_Test.gif"></a></p>
+</li>
+<li>
+<p>Verify if you hear a message built inside <strong>Play Message</strong> connected to <strong>Lookup DNIS</strong> node.</p>
+</li>
+<li>
+<p>Answer the call on and verify you see Flow variables are being populated to desktop.</p>
+</li>
+<li>
+<p>Switch to Flow Designer and click <strong>Debug</strong> tab at the bottom and select last interaction (the first in the list).</p>
+</li>
+<li>
+<p>Click on <strong>Lookup DNIS</strong> and decrypt all node values by clicking on the locker on top right corner of the debug pannel. </p>
+</li>
+<li>
+<p>Scroll down to the bottom and verify <strong>Modified Variables</strong> have been populated with the data from JSON configuration.</p>
+</li>
+<li>
+<p>Go through remaining nodes and review all the activities.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../graphics/APIDataSet/API_Dataset_A-9.gif" data-title="Profiles" data-desc-position="top"><img alt="Profiles" src="../../graphics/APIDataSet/API_Dataset_A-9.gif"></a></p>
+</li>
+</ol>
+</details>
+<h2 id="optional-complete-both-options">Optional: Complete Both Options</h2>
+<p>If you want to do both use cases in one flow, complete both Option A and Option B sections, then add both sets of input/output variables and lookup sequences after <strong>Start Flow</strong>. You can test each with a separate flow variable or add a menu that selects which path to run. Keep the DNIS and account lookup configuration distinct so each expression uses the correct input variable and output mappings.</p>
+<hr>
+<h2 id="feature-references">Feature References</h2>
+<ul>
+<li><a href="https://developer-portal-intb.ciscospark.com/webex-contact-center/docs/api/guides/flow-data-set-store">Data Sets API guide</a></li>
+</ul>
+<p style="text-align:center"><strong>Congratulations, you have completed your selected Data Set lookup path! 🎉</strong></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../APITrack_M5_Func2/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Mission 5: The Zen of Simplicity (UI vs. Code). Using Functions to simplify flow logic.
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../APITrack_Conclusion/" class="md-footer__link md-footer__link--next" aria-label="Next: Conclusion">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Conclusion
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2027 Cisco Systems Inc. All Rights Reserved.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.instant", "navigation.top", "navigation.footer", "search.suggest", "content.code.copy", "toc.integrate", "content.tooltips", "content.footnote.tooltips", "codehilite"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/copy-button.js"></script>
+      
+        <script src="../../js/attendee-id.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": false, "openEffect": "fade", "closeEffect": "fade", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
