@@ -6,30 +6,29 @@ icon: material/medal
 ## Story
 The SMS channel allows customers to communicate with an organization's contact center through text messages rather than traditional voice calls. It introduces an asynchronous, text-based communication channel that allows customers to contact businesses, receive notifications, ask questions, and resolve issues using their mobile phones. Unlike voice interactions, SMS conversations do not necessarily require the customer and agent to be available simultaneously. This gives both parties greater flexibility
 
-Administrator can map an SMS entry point in Control Hub to a published Webex Contact Center Flow Designer flow. An inbound text starts the flow. The flow can reply, wait for another message, and queue the contact for a human agent. The platform manages the conversation and task context.
+An administrator can map an SMS entry point in Control Hub to a published SMS flow created in Webex Contact Center unified flow designer. An inbound text starts the flow. The flow can reply, wait for another message, and queue the contact for a human agent. The platform manages the conversation and task context.
 
 ### SMS Flow Overview
 1. A new SMS request is initiated by the customer and enters the flow.
-2. The flow fetches customer's details from the internal data set pre-uploaded into Webex Contact Center and sends a customized welcome message including menu options to the customer.
+2. The flow fetches the customer's details from the internal data set pre-uploaded into Webex Contact Center and sends a customized welcome message including menu options to the customer.
 3. The customer replies with the selected menu option.
 4. The contact center takes one of the following actions depending on the option selected by the customer:
     - Provides account details to the customer (account number, status, expiration date and balance).
     - Routes the request to the queue for further assistance.
-    - Ends SMS conversation.
+    - Ends the SMS conversation.
 
 ### Mission Details
 
 Your mission is to:
 
-1. Create an SMS flow in Webex Contact center unified flow designer. </br>
+1. Create an SMS flow in Webex Contact Center Unified Flow Designer. </br>
 2. Map the flow to the SMS Entry Point. </br>
 3. Initiate an SMS conversation by sending a text message to the SMS number associated with the Entry Point. </br>
-4. Request account status by sending SMS with the proper menu option. </br>
+4. Request account status by sending an SMS with the proper menu option. </br>
 5. Request to communicate with a human agent. </br>
-6. Accept SMS request in agent desktop and test message exchange between the customer and the agent. </br>
+6. Accept the SMS request in the agent desktop and test message exchange between the customer and the agent. </br>
 
 ## Build
-
 
 1. Log in to [Collaboration Control Hub](https://admin.webex.com){:target="_blank"} by using your admin account. 
    Your login will be of the format **<span class="attendee-id-container">wxcclabs+admin_ID<span class="attendee-id-placeholder" data-prefix="wxcclabs+admin_ID" data-suffix="@gmail.com">Your_Attendee_ID</span>@gmail.com<span class="copy" title="Click to copy!"></span></span>**
@@ -44,9 +43,9 @@ Your mission is to:
 
     ![Create Chat Flow in Collaboration Control Hub](../graphics/Common/Common_CH_Create_Flow.gif)
 
-3. New **Flow creation** tab will be opened. Select **Flow** and **Start from scratch** in that tab and press **Next**.
+3. A new **Flow creation** tab will open. Select **Flow** and **Start from scratch** in that tab and press **Next**.
 
-4. On the **Flow configuration** tab name your flow as <span class="attendee-id-container">**SMS_Flow_<span class="attendee-id-placeholder" data-prefix="SMS_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>** Then select **SMS** as a channel type and click on **Create flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
+4. On the **Flow configuration** tab, name your flow <span class="attendee-id-container">**SMS_Flow_<span class="attendee-id-placeholder" data-prefix="SMS_Flow_">Your_Attendee_ID</span><span class="copy" title="Click to copy!"></span></span>**. Then select **SMS** as a channel type and click on **Create flow**. The new flow with the only **Start Flow** node on the flow canvas will be created.
 
     !!! Note
         - **Edit** toggle at the top center of the page should be turned on when you create a new flow. If the toggle is off, switch it to on.
@@ -54,9 +53,9 @@ Your mission is to:
 
     ![SMS Channel - Flow Canvas](../graphics/Digital_Track/SMS_Channel_Flow_Canvas.gif)
 
-5.  Click on any empty point at the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Set **I agree** checkbox in appeared **Important: Debug details data disclosure** window and press **Save**.
+5.  Click on any empty point on the flow canvas to see **Global flow properties** tab on the right-hand side. Then go to that pane, scroll down and turn on **Enable decryption** toggle. Select the **I agree** checkbox in the displayed **Important: Debug details data disclosure** window and press **Save**.
 
-6. Scroll down to the **Configuration - Flow Variables** and create the following variables by pressing **Create flow variable** button:
+6. Scroll down to the **Configuration - Flow Variables** and create the following variables by clicking the **Create flow variable** button:
 
     > - Name - **menu**, Variable type - **String**
     >
@@ -70,7 +69,7 @@ Your mission is to:
 
     ![SMS Channel - Flow - Create Variables](../graphics/Digital_Track/SMS_Channel_Flow_Create_Variables.gif)
 
-7. Add **Data Set Lookup** node from the **Activities** pane on the left to the main flow canvas and set the following node settings:
+7. Add **Data Set Lookup** node from the **Activities** pane on the left onto the main flow canvas and set the following node settings:
 
     > - Choose data set: **Static**
     >
@@ -100,7 +99,7 @@ Your mission is to:
     >
     > - Path expression: **$["{{NewContact.Destination}}"].balance**
     >
-    > Connect **Start Flow** node output to this node.
+    > Connect the **Start Flow** node output to this node.
 
     ![SMS Channel - Flow - Data Set Lookup](../graphics/Digital_Track/SMS_Channel_Flow_Data_Set_Lookup.gif)
 
@@ -240,7 +239,7 @@ Your mission is to:
       - Status: {{status}}
       - Balance: ${{balance}}
 
-      Please send us a digit to select one of menu options:
+      Please send us a digit to select one of the menu options:
       1 - chat with an agent;
       2 - check account status;
       0 - end chat.
@@ -336,7 +335,7 @@ Your mission is to:
 ## Testing
 
 
-**<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1–4 below. Otherwise, kindly proceed from step #1.</span>**
+**<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1�4 below. Otherwise, kindly proceed from step #1.</span>**
 
 1. Launch agent desktop by clicking on **Desktop** cross-launch link in **Quick Links** section **Control Hub**.
 
@@ -344,7 +343,7 @@ Your mission is to:
 
 2. Select team **<span class="attendee-id-placeholder">Your_Attendee_ID</span>_Team**. Click **Submit**. 
 
-3. Allow notifications and browser to access Microphone by clicking **Allow** in the relevant pop-up prompts.<br>
+3. Allow notifications and browser to access the microphone by clicking **Allow** in the relevant pop-up prompts.<br>
 
 4. Make your agent **Available** for all channels so you can accept digital channel requests or answer voice calls.
 
@@ -356,10 +355,10 @@ Your mission is to:
 5. Send an SMS from your mobile phone to the **SMS Number** specified on the **Credentials** tab of the lab guide and make sure you received the welcome message defined in the **SendHello** node in the flow.
   
     !!! Note
-        - For lab task simplicity we do not check the content of your initial SMS message within the flow, so you can send any text just to trigger the flow in Webex Contact Center. In production environment, the content of each SMS message should be analyzed to check which information has been provided by the customer and asking for only additional relevant details.
+        - For simplicity we do not check the content of your initial SMS message within the flow, so you can send any text just to trigger the flow in Webex Contact Center. In a production environment, the content of each SMS message should be analyzed to check which information has been provided by the customer and determine which additional relevant details to request.
         - Depending on your mobile provider and the country where your mobile number is registered, you might receive a welcome message from the anonymous number rather than the **SMS Number** specified on the **Credentials** tab of the lab guide.
 
-    For example, here is the text of welcome message for the lab participant with attendee ID **113**:
+    For example, here is the text of the welcome message for the lab participant with attendee ID **113**:
 
     ```
     Hello, Attendee 113!
@@ -381,17 +380,17 @@ Your mission is to:
     - Status: Pending
     - Balance: $11.02
     
-    Please send us a digit to select one of menu options:
+    Please send us a digit to select one of the menu options:
     1 - chat with an agent;
     2 - check account status;
     0 - end chat.
     ```
 
-7. Send digit **1** to the **SMS Number** specified on the **Credentials** tab of the lab guide to engage human agent. Switch to the browser tab with the agent desktop and accept incoming SMS request. Then send SMS messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly.
+7. Send digit **1** to the **SMS Number** specified on the **Credentials** tab of the lab guide to engage a human agent. Switch to the browser tab with the agent desktop and accept incoming SMS request. Then send SMS messages from the customer to the agent and vice versa to make sure bidirectional message exchange works correctly.
 
     ![SMS Channel - Accept SMS Request](../graphics/Digital_Track/SMS_Channel_Accept_SMS_Request.gif)
 
-8.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** dropdown list on the right-hand side, and press the **Submit Wrap Up** button.
+8.  End the conversation in **agent desktop**, select any value from the **Wrap Up Reasons** drop-down list on the right-hand side, and press the **Submit Wrap Up** button.
 
 ---
-<p style="text-align:center"><strong>Congratulations, you have successfully completed SMS Channel mission! 🎉🎉 </strong></p>
+<p style="text-align:center"><strong>Congratulations, you have successfully completed the SMS Channel mission! 🎉🎉 </strong></p>
