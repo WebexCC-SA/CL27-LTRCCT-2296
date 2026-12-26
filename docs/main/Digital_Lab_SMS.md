@@ -79,25 +79,25 @@ Your mission is to:
     >
     > - Variable: **id**
     >
-    > - Path expression: **$["{{NewContact.Destination}}"].id**<span class="copy-static" data-copy-text="$[\"{{NewContact.Destination}}\"].id"><span class="copy" title="Click to copy!"></span></span>
+    > - Path expression: **$["{{NewContact.Destination}}"].id**<span class="copy-static" data-copy-text="$['{{NewContact.Destination}}'].id"><span class="copy" title="Click to copy!"></span></span>
     >
     > Click **+ Add new** button below to add **Data item 2** section and configure it:
     >
     > - Variable: **status**
     >
-    > - Path expression: **$["{{NewContact.Destination}}"].status**<span class="copy-static" data-copy-text="$[\"{{NewContact.Destination}}\"].status"><span class="copy" title="Click to copy!"></span></span>
+    > - Path expression: **$["{{NewContact.Destination}}"].status**<span class="copy-static" data-copy-text="this is a text"><span class="copy" title="Click to copy!"></span></span>
     >
     > Click **+ Add new** button below to add **Data item 3** section and configure it:
     >
     > - Variable: **expiry**
     >
-    > - Path expression: **$["{{NewContact.Destination}}"].expiry**<span class="copy-static" data-copy-text="$[\"{{NewContact.Destination}}\"].expiry"><span class="copy" title="Click to copy!"></span></span>
+    > - Path expression: **$["{{NewContact.Destination}}"].expiry**<span class="copy-static" data-copy-text="$[{{NewContact.Destination}}].expiry"><span class="copy" title="Click to copy!"></span></span>
     >
     > Click **+ Add new** button below to add **Data item 4** section and configure it:
     >
     > - Variable: **balance**
     >
-    > - Path expression: **$["{{NewContact.Destination}}"].balance**<span class="copy-static" data-copy-text="$[\"{{NewContact.Destination}}\"].balance"><span class="copy" title="Click to copy!"></span></span>
+    > - Path expression: **$["{{NewContact.Destination}}"].balance
     >
     > Connect the **Start Flow** node output to this node.
 
