@@ -338,15 +338,15 @@ Your mission is to:
 
     ![SMS Channel - Flow - Send Goodbye](../graphics/Digital_Track/SMS_Channel_Flow_Send_Goodbye.gif)
 
-17. Add **End Flow** node and connect **all** outputs of **Queue Contact** and **SendGoodbye** nodes to this node.
+17. Add **End Flow** node and connect **all** outputs of **Queue Contact** node to this node.
 
     ![SMS Channel - Flow - End](../graphics/Digital_Track/SMS_Channel_Flow_End.gif)
 
-    **<details><summary>Check full SMS flow</summary>**
-    ![SMS Channel - Flow Overview](../graphics/Digital_Track/SMS_Channel_Flow_Overview.png)
-    </details>
+18. Add **Disconnect Contact** node and connect **all** outputs of **SendGoodbye** node to this node.
 
-18. Validate and publish the flow:
+    ![SMS Channel - Flow - Disconnect](../graphics/Digital_Track/SMS_Channel_Flow_Disconnect.gif)
+
+19. Validate and publish the flow:
 
     > - Enable the **Validation** toggle in the bottom right corner of the flow designer window to check for any potential flow errors and recommendations.
     >
@@ -356,7 +356,7 @@ Your mission is to:
 
     ![SMS Channel - Flow - Validate and Publish](../graphics/Digital_Track/SMS_Channel_Flow_Validate_Publish.gif)
 
-19. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_SMS_Entry_Point">Your_Attendee_ID</span>_SMS_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
+20. Return to the **Contact Center** on Collaboration Control Hub. Go to **Entry Points**, search for your entry point **<span class="attendee-id-container"><span class="attendee-id-placeholder" data-suffix="_SMS_Entry_Point">Your_Attendee_ID</span>_SMS_Entry_Point<span class="copy" title="Click to copy!"></span></span>** and click on it. In **Entry Point** settings section change the following, then click **Save** button:
 
     > - SMS routing flow: replace current value by **SMS_Flow_<span class="attendee-id-placeholder">Your_Attendee_ID</span>**
     >
@@ -365,7 +365,6 @@ Your mission is to:
     ![SMS Channel - Map Flow to Entry Point](../graphics/Digital_Track/SMS_Channel_Map_Flow_To_Entry_Point.gif)
 
 ## Testing
-
 
 **<span style="color: red;">Note: If you have already logged in to Webex CC agent desktop, please skip steps 1�4 below. Otherwise, kindly proceed from step #1.</span>**
 
@@ -388,13 +387,13 @@ Your mission is to:
   
     !!! Note
         - For simplicity we do not check the content of your initial SMS message within the flow, so you can send any text just to trigger the flow in Webex Contact Center. In a production environment, the content of each SMS message should be analyzed to check which information has been provided by the customer and determine which additional relevant details to request.
-        - Depending on your mobile provider and the country where your mobile number is registered, you might receive a welcome message from the anonymous number rather than the **SMS Number** specified on the **Credentials** tab of the lab guide.
+        - Depending on your mobile provider and the country where your mobile number is registered, SMS messages from Webex Contact Center may arrive from an anonymous number. **Don’t reply to that number.** Send your messages **only** to the **SMS Number** listed on the **Credentials** tab of this lab guide.
 
     For example, here is the text of the welcome message for the lab participant with attendee ID **113**:
 
     ```
     Hello, Attendee 113!
-    Welcome to the account renewal system.
+    Welcome to SMS account lookup.
     Please send us a digit to select one of the menu options:
     1 - chat with an agent;
     2 - check account status;
